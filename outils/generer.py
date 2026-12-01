@@ -25,25 +25,31 @@ ETOILE = icone('<path d="M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.
 NAV = [("index.html","Accueil"),("soins.html","Les soins"),("a-propos.html","À propos"),("contact.html","Contact")]
 
 SOINS = [
-  # SOINS : d'après l'entretien et Nj (nov. 2026). Tarifs : 80 € toutes séances, sauf déprogrammation de magie 100 €.
-  ("Soin énergétique", "1 h en présence · 20 min d’échange à distance",
+  # SOINS : d'après Nj (1er déc. 2026). (nom, durée, lieu, texte, points). Tarifs : 80 €, sauf déprogrammation de magie 100 €.
+  ("Soin énergétique", "1 h en présentiel ou en visio · à distance : 20 min d’échange, puis le soin", "À Brunoy, en visio ou à distance",
    "Je perçois votre état émotionnel, les chocs vécus, les blocages et les douleurs, puis je travaille à les apaiser et à rééquilibrer vos énergies. Rien à préparer : nous décidons ensemble, au moment de la séance, de ce qui est juste pour vous.",
-   ["Échange sur ce que vous traversez", "Lecture de votre état énergétique", "Libération des blocages et apaisement", "Ce que j’ai perçu et conseils pour la suite"]),
-  ("Guidance médiumnique", "1 h en présence · 20 min d’échange à distance",
+   ["Échange sur ce que vous traversez", "Lecture de votre état énergétique et émotionnel", "Libération des blocages et apaisement", "Ce que j’ai perçu et conseils pour la suite"]),
+  ("Guidance médiumnique", "1 h en présentiel ou en visio", "À Brunoy ou en visio",
    "Médium depuis l’enfance, je perçois et j’entends ce qui ne se voit pas. Tirage de cartes, messages, contact avec un proche disparu : une guidance pour éclairer une situation ou une décision.",
-   ["Votre question ou votre situation", "Tirage et canalisation", "Messages reçus, transmis avec tact"]),
-  ("DTMA", "1 h en présence · 20 min d’échange à distance",
+   ["Votre question ou votre situation", "Tirage et canalisation", "Contact avec un proche disparu", "Messages reçus, transmis avec tact"]),
+  ("DTMA", "1 h en présentiel", "À Brunoy uniquement",
    "La désensibilisation des traumatismes par les mouvements alternatifs aide à apaiser la charge émotionnelle d’un événement difficile : choc, accident, perte, peur qui revient.",
    ["Choix de l’événement à travailler", "Mouvements alternatifs guidés", "Apaisement et intégration"]),
-  ("Nettoyage énergétique des lieux", "20 min d’échange, puis je travaille à distance",
-   "Une maison, un appartement ou un local peut garder des mémoires lourdes. Je nettoie le lieu de ce qui l’encombre pour retrouver une atmosphère légère. Ce travail se fait uniquement à distance.",
-   ["Ressenti du lieu", "Nettoyage des mémoires", "Protection et harmonisation"]),
-  ("Libération des karmas", "1 h en présence · 20 min d’échange à distance",
+  ("Nettoyage énergétique des lieux", "Je travaille à distance", "À distance uniquement",
+   "Un local ou un terrain peut garder des mémoires lourdes. Je nettoie les mémoires, les karmas et les magies qui l’encombrent, et je libère les âmes ou autres entités encore présentes, pour retrouver un lieu apaisé.",
+   ["Nettoyage des mémoires du lieu", "Libération des karmas et des magies", "Libération des âmes et autres entités"]),
+  ("Libération des karmas", "1 h en présentiel · à distance : 20 min d’échange, puis le soin", "À Brunoy ou à distance",
    "Certains schémas se répètent d’une vie ou d’une génération à l’autre. Je travaille à libérer les karmas personnels, familiaux et collectifs, ainsi que les liens karmiques qui vous attachent à une personne ou à un lieu.",
    ["Ce qui se répète dans votre vie", "Lecture des liens karmiques", "Libération et apaisement"]),
-  ("Déprogrammation de magie", "1 h en présence · 20 min d’échange à distance",
+  ("Déprogrammation de magie", "1 h en présentiel · à distance : 20 min d’échange, puis le soin", "À Brunoy ou à distance",
    "Vous avez le sentiment que tout se bloque sans raison, qu’on vous veut du mal, ou qu’un travail de magie pèse sur vous, votre famille ou votre maison ? Je recherche et je déprogramme ces travaux pour vous en libérer.",
-   ["Écoute de ce que vous vivez", "Recherche des travaux de magie", "Déprogrammation et protection"]),
+   ["Écoute de ce que vous vivez et validation de vos symptômes", "Recherche des travaux de magie", "Déprogrammation et protection"]),
+  ("Hypnose régressive", "1 h en présentiel", "À Brunoy uniquement",
+   "Dans un état de relaxation profonde, je vous accompagne pour revenir à l’origine d’une peur, d’un blocage ou d’un schéma qui se répète, afin de le comprendre et de le libérer.",
+   ["Échange sur ce que vous souhaitez travailler", "Relaxation profonde guidée", "Retour à l’origine du blocage", "Intégration et apaisement"]),
+  ("Reprogrammation cellulaire", "1 h en présentiel ou à distance", "À Brunoy ou à distance",
+   "Certaines mémoires et croyances restent inscrites dans le corps et entretiennent un mal-être. La reprogrammation cellulaire aide à les transformer pour installer des informations plus justes pour vous.",
+   ["Ce que vous souhaitez transformer", "Repérage des mémoires et croyances", "Reprogrammation et ancrage"]),
 ]
 
 FILTRES = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -137,7 +143,8 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
   <div class="conteneur">
     <div>
       <h3>Marie Eve Lopez</h3>
-      <p>Énergéticienne et médium depuis 2010. Séances à Brunoy (Essonne) et à distance, partout dans le monde.</p>
+      <p class="pied__metier">Énergéticienne et médium</p>
+      <p>Depuis 2010. Séances à Brunoy (Essonne), en visio et à distance, partout dans le monde.</p>
       <button class="haut" type="button" data-curseur="Haut">Revenir en haut ↑</button>
     </div>
     <div>
@@ -147,7 +154,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
     <div>
       <h3>Rendez-vous</h3>
       <ul>
-        <li>Sur WhatsApp uniquement</li>
+        <li>De préférence sur WhatsApp</li>
         <li>À Brunoy ou à distance</li>
         <li><a href="contact.html" data-lien>Écrire un message</a></li>
       </ul>
@@ -215,7 +222,7 @@ def scene_portrait(texte=True, cercle=True):
 # ---------------------------------------------------------------- ACCUEIL
 cartes_soins = "".join(f'''
       <article class="carte" data-r="{'gauche' if i%2==0 else 'droite'}" data-relief data-curseur="Détails">
-        <i class="carte__reflet"></i><span class="num">0{i+1}</span><h3>{s[0]}</h3><p>{s[2].split(". ")[0].rstrip(".")}.</p>
+        <i class="carte__reflet"></i><span class="num">0{i+1}</span><h3>{s[0]}</h3><p>{s[3].split(". ")[0].rstrip(".")}.</p>
         <button class="ouvrir" type="button" data-modale="{i}">En savoir plus →</button>
       </article>''' for i,s in enumerate(SOINS))
 
@@ -350,7 +357,7 @@ accueil = f'''
       <canvas class="etincelles" aria-hidden="true"></canvas>
       <div class="conteneur etroit">
         <span class="surtitre" style="color:#FFF3DA">Prendre rendez-vous</span>
-        <h2>Et si vous preniez <em>un moment pour vous</em> ?</h2>
+        <h2>Et si vous preniez <em>un moment pour vous&nbsp;?</em></h2>
         <p class="chapeau">Écrivez-moi directement sur WhatsApp. Je vous réponds personnellement pour convenir d’un créneau.</p>
         <div class="actions">{wa()}</div>
       </div>
@@ -361,7 +368,7 @@ accueil = f'''
 
 # ---------------------------------------------------------------- SOINS
 def bloc_soin(i, s):
-    nom, duree, texte, points = s
+    nom, duree, lieu, texte, points = s
     lis = "".join(f"<li>{p}</li>" for p in points)
     return f'''
     <article class="soin soin--pile" id="soin-{i+1}">
@@ -374,7 +381,7 @@ def bloc_soin(i, s):
       <aside class="soin__infos">
         <dl>
           <dt>Durée</dt><dd>{duree}</dd>
-          <dt>Lieu</dt><dd>{'À distance uniquement' if 'lieux' in nom else 'À Brunoy ou à distance'}</dd>
+          <dt>Lieu</dt><dd>{lieu}</dd>
           <dt>Tarif</dt><dd>{'100 €' if 'magie' in nom else '80 €'}</dd>
         </dl>
         {wa("Réserver ce soin", soin=nom, curseur="Réserver")}
@@ -387,7 +394,7 @@ FAQ = [
   ("Combien coûte une séance ?", "Toutes les séances sont à 80 €, en présence comme à distance, sauf la déprogrammation de magie à 100 €. En présence, une séance dure environ une heure."),
   ("Où ont lieu les séances ?", "Je vous reçois chez moi, à Brunoy. Je ne me déplace pas à domicile. Si vous ne pouvez pas venir, la séance peut se faire à distance."),
   ("Recevez-vous les enfants ?", "Oui. Pour les enfants de moins de 7 ans, les séances se font uniquement à distance. À partir de 7 ans, en présence à Brunoy ou à distance."),
-  ("Comment prendre rendez-vous ?", "Uniquement sur WhatsApp : chaque bouton « Prendre rendez-vous » du site ouvre la conversation avec un message déjà prêt."),
+  ("Comment prendre rendez-vous ?", "De préférence sur WhatsApp : chaque bouton « Prendre rendez-vous » du site ouvre la conversation avec un message déjà prêt."),
   ("Les soins remplacent-ils un suivi médical ?", "Non. Mon accompagnement est complémentaire, y compris pendant un parcours de PMA ou après une opération. Ne modifiez jamais un traitement sans l’avis de votre médecin."),
 ]
 faq = "".join(f'<details data-r="monte"><summary data-curseur="Ouvrir">{q}<span class="plus" aria-hidden="true"></span></summary><div class="faq__corps"><p>{r}</p></div></details>' for q,r in FAQ)
@@ -403,13 +410,12 @@ soins = f'''
   </div>
 </section>
 
-{defile(["Soin énergétique","Médiumnité","DTMA","Nettoyage des lieux","Karmas","Magie","À distance"])}
+{defile(["Soin énergétique","Voyance","DTMA","Hypnose régressive","Reprogrammation cellulaire","Nettoyage des lieux","Karmas","Magie","À distance"])}
 
 <section class="section" style="padding-top:60px" data-repere="Le détail">
   <div class="conteneur pile">{"".join(bloc_soin(i,s) for i,s in enumerate(SOINS))}
   </div>
   <div class="conteneur">
-    <div class="bientot" data-r="monte"><span class="surtitre">Bientôt</span><p>Je termine ma formation en <strong>hypnose régressive</strong> et je me forme à la <strong>reprogrammation cellulaire</strong> : ces accompagnements rejoindront bientôt la liste.</p></div>
     <p class="avertissement" data-r="gauche">Les soins énergétiques sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
   </div>
 </section>
@@ -426,7 +432,7 @@ soins = f'''
   <div class="rayons" aria-hidden="true"></div>
   <canvas class="etincelles" aria-hidden="true"></canvas>
   <div class="conteneur etroit">
-    <h2 data-titre>Vous hésitez entre <em>deux soins</em> ?</h2>
+    <h2 data-titre>Vous hésitez entre <em>deux soins&nbsp;?</em></h2>
     <p class="chapeau" data-r="monte">Décrivez-moi simplement ce que vous ressentez, je vous orienterai vers le soin le plus adapté.</p>
     <div class="actions" data-r="zoom">{wa("Me demander conseil sur WhatsApp")}</div>
   </div>
@@ -481,8 +487,8 @@ apropos = f'''
           <li>Bases de l’énergie <span>48 h</span></li>
           <li>Canalisation <span>48 h</span></li>
           <li>DTMA, désensibilisation des traumatismes</li>
-          <li>Hypnose régressive <span>en fin de formation</span></li>
-          <li>Reprogrammation cellulaire <span>en cours</span></li>
+          <li>Hypnose régressive</li>
+          <li>Reprogrammation cellulaire</li>
         </ul>
         <p class="note">Depuis une dizaine d’années, je forme à mon tour des praticiens en énergie au sein de l’école New Paradigm MDT.</p>
       </div>
@@ -550,9 +556,9 @@ contact = f'''
         <h2 style="font-size:2rem" data-titre>Informations <em>pratiques</em></h2>
         <ul class="coordonnees">
           <!-- >>> COORDONNÉES : lieu et horaires à confirmer -->
-          <li data-r="droite"><strong>Rendez-vous</strong>Sur WhatsApp uniquement</li>
+          <li data-r="droite"><strong>Rendez-vous</strong>De préférence sur WhatsApp</li>
           <li data-r="droite"><strong>Lieu des séances</strong>Chez moi, à Brunoy (Essonne). Je ne me déplace pas à domicile.</li>
-          <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance.</li>
+          <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance. La DTMA et l’hypnose régressive se font uniquement en présentiel.</li>
           <li data-r="droite"><strong>Enfants</strong>Moins de 7 ans : à distance uniquement</li>
           <li data-r="droite"><strong>Horaires</strong>Sur rendez-vous, du lundi au samedi</li>
           <li data-r="droite"><strong>Réponse</strong>Je vous réponds personnellement, au plus vite</li>
@@ -605,5 +611,5 @@ for id_,f,t,d,c in pages:
     (OUT/f).write_text(re.sub(r" ([?!:;»])(?=[^<>]*<)", " \\1", page(id_,f,t,d,c)), encoding="utf-8")
 
 # Données des soins pour la fenêtre de détail
-(OUT/"assets"/"soins-data.js").write_text("window.SOINS = " + json.dumps([{"nom":s[0],"duree":s[1],"texte":s[2],"points":s[3],"tarif":("100 €" if "magie" in s[0] else "80 €")} for s in SOINS], ensure_ascii=False) + ";\n", encoding="utf-8")
+(OUT/"assets"/"soins-data.js").write_text("window.SOINS = " + json.dumps([{"nom":s[0],"duree":s[1],"lieu":s[2],"texte":s[3],"points":s[4],"tarif":("100 €" if "magie" in s[0] else "80 €")} for s in SOINS], ensure_ascii=False) + ";\n", encoding="utf-8")
 print("ok")
