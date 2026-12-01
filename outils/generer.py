@@ -546,10 +546,13 @@ contact = f'''
         </div>
         <div class="champ"><label for="soin">Soin souhaité</label>
           <select id="soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
-        <div class="champ champ--flottant"><input id="dispos" name="dispos" placeholder=" "><label for="dispos">Vos disponibilités (ex. mardi après-midi)</label><i class="champ__ligne"></i>{OK}</div>
+        <div class="champs-2">
+          <div class="champ champ--flottant"><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><label for="telephone">Votre numéro WhatsApp</label><i class="champ__ligne"></i>{OK}</div>
+          <div class="champ champ--flottant"><input id="dispos" name="dispos" placeholder=" "><label for="dispos">Vos disponibilités (ex. mardi après-midi)</label><i class="champ__ligne"></i>{OK}</div>
+        </div>
         <div class="champ champ--flottant"><textarea id="message" name="message" placeholder=" "></textarea><label for="message">Quelques mots sur ce que vous traversez</label><i class="champ__ligne"></i></div>
         <button class="bouton bouton--wa" type="submit" data-aimant data-curseur="Envoyer">{WA_ICON}<span class="roule"><span>Envoyer sur WhatsApp</span><span>Envoyer sur WhatsApp</span></span></button>
-        <p class="note" style="margin-top:14px">Aucune donnée n’est enregistrée sur ce site : le formulaire ouvre simplement WhatsApp avec votre message prêt à envoyer.</p>
+        <p class="note" style="margin-top:14px">Le formulaire ouvre WhatsApp avec votre message prêt à envoyer. Votre prénom, votre numéro et votre demande sont aussi transmis à Marie Eve pour qu’elle n’oublie pas de vous répondre (voir les mentions légales).</p>
       </form>
       <div>
         <div class="recit__lotus" data-lotus style="width:140px;margin:-20px 0 10px" aria-hidden="true"></div>
@@ -591,7 +594,9 @@ mentions = f'''
     <h2>Hébergement</h2>
     <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. vercel.com</p>
     <h2>Données personnelles</h2>
-    <p>Ce site ne collecte ni n’enregistre aucune donnée. Le formulaire de contact prépare simplement un message dans WhatsApp, que vous choisissez d’envoyer ou non. Les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
+    <p>Lorsque vous utilisez le formulaire de contact, votre prénom, votre numéro de téléphone, le soin souhaité et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
+    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <p>Le formulaire ouvre ensuite WhatsApp avec votre message prêt à envoyer ; les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
     <h2>Avertissement</h2>
     <p>Les soins énergétiques et la guidance proposés sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
     <h2>Propriété intellectuelle</h2>
