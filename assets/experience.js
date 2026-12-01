@@ -11,7 +11,7 @@
   const $1 = (s, c) => (c || D).querySelector(s);
   const borne = (v, a, b) => Math.max(a, Math.min(b, v));
   const g = window.gsap, ST = window.ScrollTrigger;
-  const NOMS = { "index.html": "Accueil", "soins.html": "Les soins", "a-propos.html": "À propos", "contact.html": "Contact" };
+  const NOMS = { "index.html": window.t("index.html"), "soins.html": window.t("soins.html"), "a-propos.html": window.t("a-propos.html"), "contact.html": window.t("contact.html") };
 
   let lenis = null, ctx = null, nettoyages = [];
   const etat = { mx: innerWidth / 2, my: innerHeight / 2, vitesse: 0, enTransition: false, son: false };
@@ -61,10 +61,10 @@
   let modaleTl = null;
   function ouvrirModale(i) {
     const s = (window.SOINS || [])[i]; if (!s || !modale) return;
-    const btn = '<a class="bouton bouton--wa" data-wa="' + s.nom.replace(/"/g, "&quot;") + '" data-aimant data-curseur="WhatsApp" href="contact.html">Réserver ce soin sur WhatsApp</a>';
+    const btn = '<a class="bouton bouton--wa" data-wa="' + s.nom.replace(/"/g, "&quot;") + '" data-aimant data-curseur="WhatsApp" href="contact.html">' + window.t("reserverSoin") + '</a>';
     $1(".modale__contenu", modale).innerHTML =
-      '<span class="surtitre">' + (s.lieu || 'À Brunoy ou à distance') + ' · ' + s.duree + (s.tarif ? ' · ' + s.tarif : '') + '</span><h2 id="modale-titre" style="font-size:2.2rem">' + s.nom + '</h2><p>' + s.texte + '</p><ul>' +
-      s.points.map(p => "<li>" + p + "</li>").join("") + '</ul><p class="note">Tarif communiqué sur WhatsApp.</p><div class="actions">' + btn + '</div>';
+      '<span class="surtitre">' + (s.lieu || window.t("lieuDefaut")) + ' · ' + s.duree + (s.tarif ? ' · ' + s.tarif : '') + '</span><h2 id="modale-titre" style="font-size:2.2rem">' + s.nom + '</h2><p>' + s.texte + '</p><ul>' +
+      s.points.map(p => "<li>" + p + "</li>").join("") + '</ul><p class="note">' + window.t("tarifWhatsApp") + '</p><div class="actions">' + btn + '</div>';
     if (window.Site) Site.relierWhatsApp(modale);
     modale.style.visibility = "visible";
     if (lenis) lenis.stop();
@@ -109,7 +109,7 @@
   if (btnSon) btnSon.addEventListener("click", () => {
     etat.son = !etat.son;
     btnSon.setAttribute("aria-pressed", etat.son ? "true" : "false");
-    btnSon.setAttribute("aria-label", etat.son ? "Couper les sons" : "Activer les sons");
+    btnSon.setAttribute("aria-label", etat.son ? window.t("couperSons") : window.t("activerSons"));
     if (etat.son) noteClic();
   });
 
@@ -124,7 +124,7 @@
       .set(menuMob, { visibility: "visible" })
       .to(menuMob, { clipPath: "circle(150% at calc(100% - 40px) 38px)", duration: .9, ease: "expo.inOut" })
       .from($("a[data-lien] > span", menuMob), { yPercent: 120, rotate: 6, stagger: .07, duration: .8, ease: "expo.out" }, "-=.4")
-      .from($(".bouton, p", menuMob), { y: 30, opacity: 0, stagger: .08, duration: .6 }, "-=.5");
+      .from($(".bouton, p, .menu-mobile__langues", menuMob), { y: 30, opacity: 0, stagger: .08, duration: .6 }, "-=.5");
   }
   function ouvrirMenu() {
     menuOuvert = true; burger.classList.add("ouvert"); burger.setAttribute("aria-expanded", "true");
@@ -246,7 +246,7 @@
       if (t.closest("input, textarea")) curseur.classList.add("saisie");
       else if (lab) { curseur.classList.add("texte"); texteC.textContent = lab.getAttribute("data-curseur"); }
       else if (t.closest("a, button, summary, select")) curseur.classList.add("lien");
-      if (H.classList.contains("survol-cristal") && !lab) { curseur.classList.add("texte"); texteC.textContent = "Améthyste"; }
+      if (H.classList.contains("survol-cristal") && !lab) { curseur.classList.add("texte"); texteC.textContent = window.t("amethyste"); }
       const ai = t.closest("[data-aimant], .outil, .burger");
       if (ai !== aimantCible) { aimantCible = ai; if (ai) noteSurvol(); }
     });
@@ -693,7 +693,7 @@
       main.innerHTML = nouveau.innerHTML;
       main.setAttribute("data-page", nouveau.getAttribute("data-page"));
       D.title = doc.title;
-      $(".menu a, .menu-mobile a").forEach(a => { if (fichierDe(a.getAttribute("href")) === fichier) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+      $(".menu a[data-lien], .menu-mobile a[data-lien]").forEach(a => { if (fichierDe(a.getAttribute("href")) === fichier) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
       if (pousser) { try { history.pushState({ f: fichier }, "", fichier); } catch (e) {} }
       lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); entete.classList.remove("cachee");
       g.set(main, { clearProps: "filter" });
@@ -773,7 +773,7 @@
       const auDefil = () => {
         if (scrollY < innerHeight * .9) return;
         removeEventListener("scroll", auDefil);
-        notifier("Bienvenue", "Les rendez-vous se prennent sur WhatsApp. Marie Eve vous répond au plus vite.", 6);
+        notifier(window.t("bienvenue"), window.t("bienvenueTexte"), 6);
         sessionStorage.setItem("me-notif", "1");
       };
       addEventListener("scroll", auDefil, { passive: true });

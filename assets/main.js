@@ -12,9 +12,9 @@ window.Site = (function () {
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
   }
   function messageSoin(soin) {
-    var base = "Bonjour Marie Eve, je vous contacte depuis votre site. ";
-    if (soin) return base + "Je souhaiterais prendre rendez-vous pour le soin « " + soin + " ». Quelles sont vos disponibilités ?";
-    return base + "Je souhaiterais prendre rendez-vous pour un soin énergétique. Quelles sont vos disponibilités ?";
+    var base = t("bonjour") + " ";
+    if (soin) return base + t("rdvSoin").replace("{soin}", soin);
+    return base + t("rdv");
   }
 
   /* Tous les liens [data-wa] ouvrent WhatsApp avec un message prérempli. */
@@ -58,22 +58,47 @@ window.Site = (function () {
         form.querySelector("#prenom").focus();
         return;
       }
-      var lignes = ["Bonjour Marie Eve, je vous contacte depuis votre site.", ""];
-      lignes.push("Prénom : " + v("prenom"));
-      if (v("soin")) lignes.push("Soin souhaité : " + v("soin"));
-      if (v("commune")) lignes.push("Ville ou pays : " + v("commune"));
-      if (v("dispos")) lignes.push("Disponibilités : " + v("dispos"));
+      /* Le message WhatsApp est écrit dans la langue de la page ; le suivi
+         de Marie Eve reste en français (nom du soin en français, langue indiquée). */
+      var deux = LANGUE === "fr" ? "\u00a0: " : ": ";
+      var selSoin = form.querySelector("#soin"), soinLu = selSoin && selSoin.value ? selSoin.options[selSoin.selectedIndex].text : "";
+      var lignes = [t("bonjour"), ""];
+      lignes.push(t("prenom") + deux + v("prenom"));
+      if (soinLu) lignes.push(t("soin") + deux + soinLu);
+      if (v("commune")) lignes.push(t("villePays") + deux + v("commune"));
+      if (v("dispos")) lignes.push(t("dispos") + deux + v("dispos"));
       if (v("message")) { lignes.push(""); lignes.push(v("message")); }
-      if (v("telephone")) lignes.splice(3, 0, "Téléphone : " + v("telephone"));
+      if (v("telephone")) lignes.splice(3, 0, t("telephone") + deux + v("telephone"));
+      var NOMS_LANGUES = { en: "anglais", es: "espagnol", pt: "portugais" };
       envoyerAuSuivi({ prenom: v("prenom"), telephone: v("telephone"), soin: v("soin"),
-        message: [v("commune") && "Ville ou pays : " + v("commune"), v("dispos") && "Disponibilités : " + v("dispos"), v("message")].filter(Boolean).join("\n") });
+        message: [NOMS_LANGUES[LANGUE] && "Langue\u00a0: " + NOMS_LANGUES[LANGUE], v("commune") && "Ville ou pays : " + v("commune"), v("dispos") && "Disponibilités : " + v("dispos"), v("message")].filter(Boolean).join("\n") });
       var url = lienWhatsApp(lignes.join("\n"));
-      if (window.Experience) Experience.notifier("Message prêt", "WhatsApp s’ouvre avec votre message. Il ne reste qu’à l’envoyer.");
+      if (window.Experience) Experience.notifier(t("messagePret"), t("messagePretTexte"));
       var a = document.createElement("a");
       a.href = url; a.target = "_blank"; a.rel = "noopener";
       document.body.appendChild(a); a.click(); a.remove();
     });
   }
+
+  /* Sélecteur de langue : menu déroulant dans l'en-tête, choix mémorisé */
+  function langues() {
+    var bloc = document.querySelector(".langues");
+    if (bloc) {
+      var btn = bloc.querySelector(".outil--langue");
+      var ouvrir = function (o) { bloc.classList.toggle("ouvert", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); };
+      btn.addEventListener("click", function (e) { e.stopPropagation(); ouvrir(!bloc.classList.contains("ouvert")); });
+      document.addEventListener("click", function (e) { if (!bloc.contains(e.target)) ouvrir(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") ouvrir(false); });
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-langue]");
+      if (!a) return;
+      try { localStorage.setItem("me-langue", a.getAttribute("data-langue")); } catch (x) {}
+      var f = location.pathname.split("/").pop() || "index.html";
+      a.href = a.getAttribute("href").replace(/[\w-]+\.html$/, f) + location.hash;
+    }, true);
+  }
+  langues();
 
   function initPage(racine) {
     relierWhatsApp(racine);
