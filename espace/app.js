@@ -260,7 +260,8 @@
         '<p class="carte__sous">' + esc(r.soin || "Séance") + " · " + esc(MODALITES[r.modalite]) + (r.prix != null ? " · " + r.prix + " €" : "") + "</p>" +
         (c && c.telephone ? "" : "") + "</article></div>";
     }).join("");
-    h += '<div style="margin-top:16px"><button class="btn btn--plein btn--large" data-action="nouveau-rdv">Ajouter un rendez-vous</button></div>';
+    h += '<div class="menu-actions" style="margin-top:16px"><button class="btn btn--plein btn--large" data-action="nouveau-rdv">Ajouter un rendez-vous</button>' +
+      '<button class="btn btn--large" data-action="imprimer"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Imprimer ou télécharger (PDF)</button></div>';
     return h;
   }
 
@@ -542,6 +543,62 @@
     );
   }
 
+  /* ---------------- Impression du planning ---------------- */
+  function choixImpression() {
+    var l = lundi(etat.jour);
+    var P = [
+      ["jour", "Le jour choisi", dateLongue(etat.jour)],
+      ["semaine", "La semaine", "du " + fmt(l, { day: "numeric", month: "long" }) + " au " + fmt(ajouterJours(l, 6), { day: "numeric", month: "long" })],
+      ["mois", "Le mois", fmt(etat.jour, { month: "long", year: "numeric" })]
+    ];
+    feuille(
+      '<h2>Imprimer le <em>planning</em></h2><p class="discret">Sur l’iPhone, choisissez ensuite « Imprimer », ou touchez Partager puis « Enregistrer dans Fichiers » pour garder un PDF.</p>' +
+      '<div class="menu-actions">' + P.map(function (p) { return '<button class="modele" data-p="' + p[0] + '"><b>' + p[1] + "</b><span>" + esc(p[2]) + "</span></button>"; }).join("") + "</div>" +
+      '<label class="choix-case"><input type="checkbox" id="i-tel" checked> Inclure les numéros de téléphone</label>',
+      function (x) {
+        x.querySelectorAll("[data-p]").forEach(function (b) {
+          b.onclick = function () { imprimer(b.dataset.p, x.querySelector("#i-tel").checked); };
+        });
+      }
+    );
+  }
+
+  function imprimer(periode, avecTel) {
+    var debut, fin, titre;
+    if (periode === "jour") { debut = debutJour(etat.jour); fin = ajouterJours(debut, 1); titre = dateLongue(debut); }
+    else if (periode === "semaine") { debut = lundi(etat.jour); fin = ajouterJours(debut, 7); titre = "Semaine du " + fmt(debut, { day: "numeric", month: "long" }) + " au " + fmt(ajouterJours(debut, 6), { day: "numeric", month: "long", year: "numeric" }); }
+    else { debut = new Date(etat.jour.getFullYear(), etat.jour.getMonth(), 1); fin = new Date(etat.jour.getFullYear(), etat.jour.getMonth() + 1, 1); titre = fmt(debut, { month: "long", year: "numeric" }); }
+    var liste = etat.rdv.filter(function (r) { var d = new Date(r.debut); return d >= debut && d < fin; })
+      .sort(function (a, b) { return new Date(a.debut) - new Date(b.debut); });
+    var total = liste.reduce(function (t, r) { return t + (r.prix || 0); }, 0);
+    var jours = [];
+    liste.forEach(function (r) {
+      var k = debutJour(r.debut).getTime();
+      var j = jours[jours.length - 1];
+      if (!j || j.k !== k) jours.push(j = { k: k, rdv: [] });
+      j.rdv.push(r);
+    });
+    var h = '<header><p class="i-sur">Marie Eve Lopez · Planning</p><h1>' + esc(titre) + "</h1>" +
+      "<p>" + liste.length + " rendez-vous" + (total ? " · " + total + " € prévus" : "") + " · imprimé le " + esc(fmt(new Date(), { day: "numeric", month: "long", year: "numeric" })) + "</p></header>";
+    if (!jours.length) h += '<p class="i-vide">Aucun rendez-vous sur cette période.</p>';
+    jours.forEach(function (j) {
+      h += '<section><h2>' + esc(dateLongue(j.k)) + "</h2><table class=\"" + (avecTel ? "avec-tel" : "sans-tel") + "\"><thead><tr><th>Heure</th><th>Cliente</th>" + (avecTel ? "<th>Téléphone</th>" : "") + "<th>Soin</th><th>Lieu</th><th>Tarif</th><th>Notes</th></tr></thead><tbody>" +
+        j.rdv.map(function (r) {
+          var c = cliente(r.cliente_id);
+          var f = new Date(new Date(r.debut).getTime() + r.duree_min * 60e3);
+          return "<tr><td class=\"i-h\">" + esc(hhmm(r.debut)) + "–" + esc(hhmm(f)) + "</td><td><b>" + esc(nomRdv(r)) + "</b></td>" +
+            (avecTel ? "<td>" + esc(c ? telAffiche(c.telephone) : "") + "</td>" : "") +
+            "<td>" + esc(r.soin || "") + "</td><td>" + esc(MODALITES[r.modalite]) + "</td><td>" + (r.prix != null ? r.prix + " €" : "") + "</td><td>" + esc(r.notes || "") + "</td></tr>";
+        }).join("") + "</tbody></table></section>";
+    });
+    var zone = $("#impression");
+    zone.innerHTML = h;
+    var ancien = document.title;
+    document.title = "Planning " + titre;
+    fermer();
+    setTimeout(function () { window.print(); document.title = ancien; }, 300);
+  }
+
   function confirmer(texte, bouton, fn) {
     feuille('<h2>' + esc(texte) + '</h2><p class="discret">Cette action ne peut pas être annulée.</p><button class="btn btn--danger btn--large" id="ok">' + esc(bouton) + '</button><button class="btn btn--large" id="non">Garder</button>', function (x) {
       x.querySelector("#non").onclick = fermer;
@@ -586,6 +643,7 @@
         }).catch(oups);
       });
     },
+    imprimer: function () { choixImpression(); },
     "supprimer-rdv": function (id) {
       confirmer("Supprimer ce rendez-vous ?", "Supprimer", function () {
         sb.from("rendez_vous").delete().eq("id", id).then(function (y) {
