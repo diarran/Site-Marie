@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon espace · Marie Eve</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF8F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon espace">
+<link rel="manifest" href="/espace/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/espace/icone-180.png">
+<link rel="icon" href="/espace/icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/espace/app.css">
+</head>
+<body>
+
+<!-- Connexion -->
+<section class="ecran-connexion" id="connexion" hidden>
+  <div class="connexion__halo" aria-hidden="true"></div>
+  <form class="connexion__carte" id="form-connexion">
+    <div class="connexion__logo" aria-hidden="true">ME</div>
+    <h1>Mon <em>espace</em></h1>
+    <p class="discret" id="connexion-sous-titre">Réservé à Marie Eve.</p>
+    <label class="champ"><span>Adresse e-mail</span><input type="email" id="email" autocomplete="username" required></label>
+    <label class="champ"><span>Mot de passe</span><input type="password" id="mdp" autocomplete="current-password" required minlength="8"></label>
+    <p class="erreur" id="connexion-erreur" hidden></p>
+    <button class="btn btn--plein btn--large" type="submit" id="btn-connexion">Se connecter</button>
+    <button class="lien" type="button" id="bascule-inscription">Première fois ? Créer mon compte</button>
+  </form>
+</section>
+
+<!-- Application -->
+<div class="appli" id="appli" hidden>
+  <header class="haut">
+    <div>
+      <p class="haut__date" id="haut-date"></p>
+      <h1 class="haut__titre" id="haut-titre">Bonjour</h1>
+    </div>
+    <button class="rond" type="button" id="btn-reglages" aria-label="Réglages">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <main class="contenu" id="contenu"></main>
+
+  <nav class="onglets" aria-label="Sections">
+    <a href="#repondre" data-onglet="repondre"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><span>À répondre</span><b class="pastille" id="pastille-repondre" hidden></b></a>
+    <a href="#planning" data-onglet="planning"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Planning</span></a>
+    <button type="button" class="onglets__plus" id="btn-plus" aria-label="Ajouter"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <a href="#clientes" data-onglet="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg><span>Clientes</span></a>
+    <a href="#messages" data-onglet="messages"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Messages</span></a>
+  </nav>
+</div>
+
+<!-- Feuille (fenêtre du bas) -->
+<div class="voile" id="voile" hidden></div>
+<section class="feuille" id="feuille" role="dialog" aria-modal="true" hidden>
+  <div class="feuille__poignee" aria-hidden="true"></div>
+  <div class="feuille__corps" id="feuille-corps"></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/espace/supabase.js"></script>
+<script src="/espace/app.js"></script>
+</body>
+</html>

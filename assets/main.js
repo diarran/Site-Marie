@@ -26,6 +26,18 @@ window.Site = (function () {
     });
   }
 
+  /* La demande est aussi notée dans l'espace privé de Marie Eve (« À répondre »),
+     pour qu'aucun message ne soit oublié. Silencieux en cas d'échec. */
+  function envoyerAuSuivi(d) {
+    try {
+      fetch("https://wtzyrdeqndeyydudbilw.supabase.co/rest/v1/rpc/nouvelle_demande", {
+        method: "POST", keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: "sb_publishable_HyCL3GTVsMQD0-as9raqdQ_PKdpSQt7" },
+        body: JSON.stringify({ p_prenom: d.prenom, p_telephone: d.telephone || null, p_soin: d.soin || null, p_message: d.message || null })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* Formulaire de contact : validation animée, puis ouverture de WhatsApp. */
   function formulaire(racine) {
     var form = (racine || document).querySelector("#formulaire");
@@ -52,6 +64,9 @@ window.Site = (function () {
       if (v("commune")) lignes.push("Ville ou pays : " + v("commune"));
       if (v("dispos")) lignes.push("Disponibilités : " + v("dispos"));
       if (v("message")) { lignes.push(""); lignes.push(v("message")); }
+      if (v("telephone")) lignes.splice(3, 0, "Téléphone : " + v("telephone"));
+      envoyerAuSuivi({ prenom: v("prenom"), telephone: v("telephone"), soin: v("soin"),
+        message: [v("commune") && "Ville ou pays : " + v("commune"), v("dispos") && "Disponibilités : " + v("dispos"), v("message")].filter(Boolean).join("\n") });
       var url = lienWhatsApp(lignes.join("\n"));
       if (window.Experience) Experience.notifier("Message prêt", "WhatsApp s’ouvre avec votre message. Il ne reste qu’à l’envoyer.");
       var a = document.createElement("a");
