@@ -613,7 +613,7 @@
       /* ---------- Image qui se dévoile et zoome progressivement ---------- */
       $("[data-devoile]", racine).forEach(d => {
         g.fromTo(d, { clipPath: "inset(30% 22% 30% 22% round 200px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: d, start: "top 95%", end: "center 55%", scrub: true } });
-        g.fromTo($1(".portrait", d), { scale: 1.35 }, { scale: 1, ease: "none", scrollTrigger: { trigger: d, start: "top bottom", end: "bottom top", scrub: true } });
+        g.fromTo($1(".portrait", d), { scale: $1(".portrait--photo", d) ? 1.08 : 1.35 }, { scale: 1, ease: "none", scrollTrigger: { trigger: d, start: "top bottom", end: "bottom top", scrub: true } });
       });
 
       /* ---------- Pied de page animé ---------- */

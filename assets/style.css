@@ -1102,5 +1102,5 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
 
 /* Photo de Marie Eve */
 .portrait--photo picture{position:absolute;inset:0;}
-.portrait--photo .portrait__image{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:50% 18%;background:none;}
+.portrait--photo .portrait__image{position:absolute;inset:auto 0 0 0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%;background:none;transform-origin:50% 100%;}
 .portrait--photo{z-index:4;}
