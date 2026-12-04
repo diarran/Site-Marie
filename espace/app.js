@@ -257,6 +257,23 @@
     return h;
   }
 
+  /* Jours off : repos chaque semaine (dimanche toujours) ou congé à une date. */
+  function reglagesResa() { return etat.resa || { actif: true, jours: [1, 4], heures: ["10:00", "11:30", "14:00", "15:30", "17:00"], duree_min: 60, delai_h: 24, semaines: 6, repos: [7], dates_off: [] }; }
+  function jourOff(d) {
+    var g = reglagesResa(), dow = (new Date(d).getDay() + 6) % 7 + 1;
+    if (dow === 7 || (g.repos || []).indexOf(dow) >= 0) return "repos";
+    return (g.dates_off || []).indexOf(iso2input(d)) >= 0 ? "conge" : null;
+  }
+  function sauverResa(champs) {
+    var g = reglagesResa();
+    var tout = { owner: etat.user.id, actif: g.actif, jours: g.jours, heures: g.heures, duree_min: g.duree_min, delai_h: g.delai_h, semaines: g.semaines || 6,
+      repos: g.repos || [7], dates_off: g.dates_off || [], updated_at: new Date().toISOString() };
+    Object.keys(champs).forEach(function (k) { tout[k] = champs[k]; });
+    return sb.from("reglages_reservation").upsert(tout, { onConflict: "owner" }).select().single().then(function (y) {
+      if (y.error) throw y.error; etat.resa = y.data; return y.data;
+    });
+  }
+
   /* ---------------- Vue : Planning ---------------- */
   function vuePlanning() {
     var l = lundi(etat.jour);
@@ -267,12 +284,16 @@
       '<button class="rond" data-action="semaine" data-id="7" aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button></div>';
     h += '<div class="jours">' + jours.map(function (d) {
       var a = etat.rdv.some(function (r) { return memeJour(r.debut, d); });
-      return '<button class="jour' + (memeJour(d, etat.jour) ? " choisi" : "") + (memeJour(d, new Date()) ? " aujourdhui" : "") + (a ? " a-rdv" : "") + '" data-action="jour" data-id="' + d.toISOString() + '"><small>' + esc(fmt(d, { weekday: "short" }).replace(".", "")) + "</small><b>" + d.getDate() + "</b><i></i></button>";
+      return '<button class="jour' + (jourOff(d) ? " off" : "") + (memeJour(d, etat.jour) ? " choisi" : "") + (memeJour(d, new Date()) ? " aujourdhui" : "") + (a ? " a-rdv" : "") + '" data-action="jour" data-id="' + d.toISOString() + '"><small>' + esc(fmt(d, { weekday: "short" }).replace(".", "")) + "</small><b>" + d.getDate() + "</b><i></i></button>";
     }).join("") + "</div>";
     var duJour = etat.rdv.filter(function (r) { return memeJour(r.debut, etat.jour); });
     h += '<div class="section-titre"><h2 style="text-transform:capitalize">' + esc(dateLongue(etat.jour)) + "</h2>" +
       (memeJour(etat.jour, new Date()) ? "" : '<button class="lien" data-action="aujourdhui">Aujourd’hui</button>') + "</div>";
-    if (!duJour.length) h += '<div class="vide"><div class="vide__icone">☾</div><h3>Journée libre</h3><p>Aucun rendez-vous ce jour-là.</p></div>';
+    var off = jourOff(etat.jour);
+    if (off === "repos") h += '<div class="encart encart--off"><p><b>Jour de repos.</b> Les clients ne peuvent ni réserver ni demander ce jour. Les jours de repos se changent dans les Réglages.</p></div>';
+    else if (off === "conge") h += '<div class="encart encart--off"><p><b>Jour off.</b> Les clients ne peuvent ni réserver ni demander ce jour.</p><button class="btn" data-action="jour-off" data-id="' + iso2input(etat.jour) + '">Rouvrir ce jour</button></div>';
+    else if (etat.jour >= debutJour(new Date())) h += '<button class="lien lien--off" data-action="jour-off" data-id="' + iso2input(etat.jour) + '">Mettre ce jour en jour off</button>';
+    if (!duJour.length) h += '<div class="vide"><div class="vide__icone">☾</div><h3>' + (off ? "Jour off" : "Journée libre") + "</h3><p>Aucun rendez-vous ce jour-là.</p></div>";
     h += duJour.map(function (r) {
       var fin = new Date(new Date(r.debut).getTime() + r.duree_min * 60e3);
       var c = cliente(r.cliente_id);
@@ -666,6 +687,12 @@
       });
     },
     imprimer: function () { choixImpression(); },
+    "jour-off": function (j) {
+      var liste = (reglagesResa().dates_off || []).slice(), i = liste.indexOf(j);
+      if (i >= 0) liste.splice(i, 1); else liste.push(j);
+      liste.sort();
+      sauverResa({ dates_off: liste }).then(function () { afficher(); toast(i >= 0 ? "Jour rouvert ✓" : "Jour off enregistré ✓"); }).catch(oups);
+    },
     "valider-resa": function (id) {
       sb.from("rendez_vous").update({ statut: "confirme" }).eq("id", id).select().single().then(function (y) {
         if (y.error) throw y.error;
@@ -755,20 +782,48 @@
   }
 
   /* Réglages de la réservation en ligne (jours et heures proposés sur le site) */
-  var JOURS_SEM = [[1, "Lun"], [2, "Mar"], [3, "Mer"], [4, "Jeu"], [5, "Ven"], [6, "Sam"], [7, "Dim"]];
+  var JOURS_SEM = [[1, "Lun"], [2, "Mar"], [3, "Mer"], [4, "Jeu"], [5, "Ven"], [6, "Sam"]];
+  function listeOff(dates) {
+    var auj = iso2input(new Date());
+    var futures = (dates || []).filter(function (d) { return d >= auj; });
+    return futures.length ? futures.map(function (d) {
+      return '<button type="button" class="actif" data-off="' + d + '" aria-label="Retirer">' + esc(fmt(new Date(d + "T12:00:00"), { weekday: "short", day: "numeric", month: "short" })) + " ×</button>";
+    }).join("") : '<p class="aide">Aucun jour off à venir.</p>';
+  }
   function blocResa() {
-    var g = etat.resa || { actif: true, jours: [1, 4], heures: ["10:00", "11:30", "14:00", "15:30", "17:00"], duree_min: 60, delai_h: 24, semaines: 6 };
+    var g = reglagesResa();
     return '<div class="section-titre" style="margin:6px 0 0"><h2>Réservation en ligne</h2></div>' +
       '<div class="encart"><p>Les clientes choisissent un créneau sur le site ; il arrive ici « à confirmer ».</p></div>' +
       '<label class="choix-case"><input type="checkbox" id="g-resa-actif"' + (g.actif ? " checked" : "") + "> Proposer des créneaux sur le site</label>" +
-      '<div><p class="aide" style="margin-bottom:6px">Jours proposés</p><div class="choix" id="g-resa-jours">' + JOURS_SEM.map(function (j) { return '<button type="button" data-j="' + j[0] + '" class="' + (g.jours.indexOf(j[0]) >= 0 ? "actif" : "") + '">' + j[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div><p class="aide" style="margin-bottom:6px">Jours réservables directement en ligne (les autres jours sont visibles sur le site, sur demande)</p><div class="choix" id="g-resa-jours">' + JOURS_SEM.map(function (j) { return '<button type="button" data-j="' + j[0] + '" class="' + (g.jours.indexOf(j[0]) >= 0 ? "actif" : "") + '">' + j[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div><p class="aide" style="margin-bottom:6px">Jours de repos chaque semaine (le dimanche est toujours fermé)</p><div class="choix" id="g-resa-repos">' + JOURS_SEM.map(function (j) { return '<button type="button" data-j="' + j[0] + '" class="' + ((g.repos || []).indexOf(j[0]) >= 0 ? "actif" : "") + '">' + j[1] + "</button>"; }).join("") + "</div></div>" +
+      '<div><p class="aide" style="margin-bottom:6px">Jours off (congés, absences) : personne ne peut réserver ni demander ces jours</p>' +
+      '<div class="ligne"><label class="champ"><span>Ajouter un jour off</span><input type="date" id="g-off-date" min="' + iso2input(new Date()) + '"></label><button class="btn" id="g-off-ajout" type="button" style="align-self:end">Ajouter</button></div>' +
+      '<div class="choix" id="g-off-liste">' + listeOff(g.dates_off) + "</div></div>" +
       '<label class="champ"><span>Heures de début (séparées par des virgules)</span><input id="g-resa-heures" value="' + esc(g.heures.join(", ")) + '" placeholder="10:00, 14:00"></label>' +
       '<div class="ligne"><label class="champ"><span>Durée (min)</span><input type="number" id="g-resa-duree" min="15" max="240" step="5" value="' + g.duree_min + '"></label>' +
       '<label class="champ"><span>Réserver au moins (h) avant</span><input type="number" id="g-resa-delai" min="0" max="336" value="' + g.delai_h + '"></label></div>' +
       '<button class="btn btn--plein btn--large" id="g-resa-ok" type="button">Enregistrer les créneaux</button>';
   }
   function lierResa(x) {
-    x.querySelectorAll("#g-resa-jours button").forEach(function (b) { b.onclick = function () { b.classList.toggle("actif"); }; });
+    x.querySelectorAll("#g-resa-jours button, #g-resa-repos button").forEach(function (b) { b.onclick = function () { b.classList.toggle("actif"); }; });
+    function lierOff() {
+      x.querySelectorAll("#g-off-liste [data-off]").forEach(function (b) {
+        b.onclick = function () {
+          sauverResa({ dates_off: (reglagesResa().dates_off || []).filter(function (d) { return d !== b.dataset.off; }) })
+            .then(function (g) { x.querySelector("#g-off-liste").innerHTML = listeOff(g.dates_off); lierOff(); toast("Jour rouvert ✓"); }).catch(oups);
+        };
+      });
+    }
+    lierOff();
+    x.querySelector("#g-off-ajout").onclick = function () {
+      var v = x.querySelector("#g-off-date").value;
+      if (!v) { toast("Choisissez une date."); return; }
+      var liste = (reglagesResa().dates_off || []).slice();
+      if (liste.indexOf(v) < 0) liste.push(v);
+      liste.sort();
+      sauverResa({ dates_off: liste }).then(function (g) { x.querySelector("#g-off-date").value = ""; x.querySelector("#g-off-liste").innerHTML = listeOff(g.dates_off); lierOff(); toast("Jour off enregistré ✓"); }).catch(oups);
+    };
     x.querySelector("#g-resa-ok").onclick = function () {
       var heures = x.querySelector("#g-resa-heures").value.split(/[,;\s]+/).map(function (h) {
         var m = h.replace("h", ":").match(/^(\d{1,2})(?::(\d{2}))?$/); if (!m) return null;
@@ -777,12 +832,12 @@
       }).filter(Boolean).filter(function (h, i, a) { return a.indexOf(h) === i; }).sort();
       var jours = Array.prototype.map.call(x.querySelectorAll("#g-resa-jours button.actif"), function (b) { return Number(b.dataset.j); });
       if (!heures.length || !jours.length) { toast("Choisissez au moins un jour et une heure."); return; }
-      var champs = { owner: etat.user.id, actif: x.querySelector("#g-resa-actif").checked, jours: jours, heures: heures.slice(0, 16),
+      var repos = Array.prototype.map.call(x.querySelectorAll("#g-resa-repos button.actif"), function (b) { return Number(b.dataset.j); }).concat([7]);
+      if (jours.some(function (j) { return repos.indexOf(j) >= 0; })) { toast("Un jour de repos ne peut pas être réservable."); return; }
+      var champs = { actif: x.querySelector("#g-resa-actif").checked, jours: jours, heures: heures.slice(0, 16), repos: repos,
         duree_min: Math.min(240, Math.max(15, Number(x.querySelector("#g-resa-duree").value) || 60)),
         delai_h: Math.min(336, Math.max(0, Number(x.querySelector("#g-resa-delai").value) || 0)), updated_at: new Date().toISOString() };
-      sb.from("reglages_reservation").upsert(champs, { onConflict: "owner" }).select().single().then(function (y) {
-        if (y.error) throw y.error; etat.resa = y.data; toast("Créneaux enregistrés ✓");
-      }).catch(oups);
+      sauverResa(champs).then(function () { toast("Créneaux enregistrés ✓"); afficher(); }).catch(oups);
     };
   }
 

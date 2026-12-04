@@ -1082,3 +1082,20 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
 [data-theme=sombre] .dispo-grille__case{background:#221A33;}
 [data-theme=sombre] .dispo-grille__case[aria-pressed=true]{background:var(--violet);border-color:var(--violet);}
 @media (max-width:480px){.dispo-grille__entete{font-size:.62rem;letter-spacing:.04em;}}
+
+/* Planning de la semaine : jours sur demande (consultation) et jours fermés */
+.agenda__jours{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));}
+.agenda__jour{min-width:0;}
+.agenda__date{flex-wrap:wrap;column-gap:6px;row-gap:0;}
+@media (min-width:1000px){.agenda__jours{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;}.agenda__jour{padding:14px 12px;}.agenda__heures{grid-template-columns:1fr;}}
+.agenda__jour.consult{background:#F7F4FA;border-style:dashed;}
+.agenda__jour.consult .agenda__date b{color:var(--encre-3);}
+.creneau--info{display:block;text-align:center;cursor:default;color:var(--encre-3);background:transparent;border:1px dashed rgba(141,107,203,.3);}
+.creneau--info.pris{background:#EEE9F3;border-color:transparent;text-decoration:line-through;opacity:.6;}
+.agenda__info{margin:12px 0 0;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--encre-3);font-weight:600;}
+.agenda__jour.ferme{background:repeating-linear-gradient(135deg,#F7F4FA 0 8px,#F1ECF6 8px 16px);opacity:.75;}
+.agenda__ferme{margin:6px 0 0;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--encre-3);font-weight:600;}
+.agenda__legende i.demande{background:transparent;border-style:dashed;}
+.agenda__legende{flex-wrap:wrap;}
+[data-theme=sombre] .agenda__jour.consult,[data-theme=sombre] .agenda__jour.ferme{background:#140F1D;}
+@media (max-width:700px){.agenda__jours{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.agenda__jour{padding:12px;}.agenda__heures{grid-template-columns:1fr 1fr;gap:6px;}.creneau{font-size:.84rem;padding:9px 4px;}}

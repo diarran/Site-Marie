@@ -206,3 +206,11 @@ em{font-style:italic;color:var(--violet);}
 .rdv__carte.a-confirmer{border-left-style:dashed;border-left-color:var(--orange);background:#FFFCF6;}
 .encart--resa{background:linear-gradient(120deg,#FFF8EA,#FBF0DD);border-color:rgba(201,130,43,.3);}
 .encart--resa .rangee{margin-top:10px;}
+
+/* Jours off */
+.jour.off{opacity:.55;background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(124,115,148,.12) 6px 12px);}
+.jour.off.choisi{opacity:1;}
+.encart--off{border-left:3px solid var(--or, #B8954A);}
+.encart--off .btn{margin-top:10px;}
+.lien--off{display:block;margin:0 0 12px;font-size:.88rem;}
+#g-off-liste{margin-top:10px;}
