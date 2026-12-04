@@ -10,10 +10,15 @@ from traductions import TR, GARDER
 # Les textes se traduisent dans outils/traductions.py (une ligne par phrase française).
 LANGUES = [("fr","fr","fr_FR","Français"),("en","en","en_GB","English"),("es","es","es_ES","Español"),("pt","pt-BR","pt_BR","Português")]
 DOMAINE = "https://www.marieevelopez.com"
+# Référencement : image d'aperçu des partages (1200 × 630), communes proches citées dans les données structurées.
+IMAGE_PARTAGE = DOMAINE + "/assets/partage.jpg"
+COMMUNES = ["Brunoy", "Yerres", "Montgeron", "Épinay-sous-Sénart", "Boussy-Saint-Antoine", "Quincy-sous-Sénart",
+            "Varennes-Jarcy", "Draveil", "Vigneux-sur-Seine", "Crosne", "Villecresnes", "Combs-la-Ville", "Mandres-les-Roses"]
 WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.94-4.69-4.12-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>'
 
-def wa(label="Prendre rendez-vous sur WhatsApp", soin="", cls="bouton bouton--wa", curseur="WhatsApp"):
-    return (f'<a class="{cls}" href="contact.html" data-wa="{soin}" data-curseur="{curseur}" data-aimant>{WA_ICON}'
+def wa(label="Prendre rendez-vous sur WhatsApp", soin="", cls="bouton bouton--wa", curseur="WhatsApp", aria=""):
+    attr = f' aria-label="{aria}"' if aria else ""
+    return (f'<a class="{cls}" href="contact.html" data-wa="{soin}" data-curseur="{curseur}"{attr} data-aimant>{WA_ICON}'
             f'<span class="roule"><span>{label}</span><span>{label}</span></span></a>')
 
 def defile(mots, sens=1):
@@ -67,6 +72,51 @@ FILTRES = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 
 LOGO = '''<svg class="volets__logo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M30 84V38l18 30 18-30v46"/><path d="M90 38H74v46h16M74 61h13M80 28l6-6"/></svg>'''
 
+def adresse(fichier, lang="fr"):
+    """Adresse publique d'une page (l'accueil s'écrit / et non /index.html)."""
+    return f'{DOMAINE}/{"" if lang=="fr" else lang+"/"}{"" if fichier=="index.html" else fichier}'
+
+def donnees_structurees(id_, fichier, titre, description, lang, url):
+    """Données structurées schema.org (JSON-LD) : entreprise locale, site, page, fil d'Ariane, FAQ."""
+    code = next(l[1] for l in LANGUES if l[0]==lang)
+    accueil = adresse("index.html", lang)
+    entreprise = {
+      "@type": "HealthAndBeautyBusiness", "@id": DOMAINE + "/#entreprise",
+      "name": "Marie Eve Lopez", "alternateName": "Marie Eve Lopez — " + t(lang, "Énergéticienne et médium"),
+      "description": t(lang, "Soins énergétiques et guidance médiumnique à Brunoy (Essonne) et à distance. Rendez-vous sur WhatsApp avec Marie Eve Lopez."),
+      "url": accueil, "image": IMAGE_PARTAGE, "logo": DOMAINE + "/assets/icones/icone-512.png",
+      "telephone": "+33663282830", "email": "contact@marieevelopez.com", "priceRange": "80 € – 100 €", "currenciesAccepted": "EUR",
+      "address": {"@type": "PostalAddress", "addressLocality": "Brunoy", "postalCode": "91800", "addressRegion": "Île-de-France", "addressCountry": "FR"},
+      "geo": {"@type": "GeoCoordinates", "latitude": 48.6979, "longitude": 2.5044},
+      "areaServed": [{"@type": "City", "name": c} for c in COMMUNES] + [{"@type": "AdministrativeArea", "name": "Essonne"}, {"@type": "Country", "name": "France"}],
+      "founder": {"@id": DOMAINE + "/#marie-eve"},
+      "hasOfferCatalog": {"@type": "OfferCatalog", "name": t(lang, "Les soins"), "itemListElement": [
+        {"@type": "Offer", "price": "100" if "magie" in s[0] else "80", "priceCurrency": "EUR",
+         "url": adresse("soins.html", lang) + f"#soin-{i+1}",
+         "itemOffered": {"@type": "Service", "name": t(lang, s[0]), "description": t(lang, s[3]), "provider": {"@id": DOMAINE + "/#entreprise"}}}
+        for i, s in enumerate(SOINS)]},
+    }
+    personne = {"@type": "Person", "@id": DOMAINE + "/#marie-eve", "name": "Marie Eve Lopez",
+                "jobTitle": t(lang, "Énergéticienne et médium"), "worksFor": {"@id": DOMAINE + "/#entreprise"},
+                "url": adresse("a-propos.html", lang), "address": {"@type": "PostalAddress", "addressLocality": "Brunoy", "postalCode": "91800", "addressCountry": "FR"}}
+    site = {"@type": "WebSite", "@id": DOMAINE + "/#site", "url": DOMAINE + "/", "name": "Marie Eve Lopez",
+            "inLanguage": [l[1] for l in LANGUES], "publisher": {"@id": DOMAINE + "/#entreprise"}}
+    page_web = {"@type": {"apropos": "AboutPage", "contact": "ContactPage"}.get(id_, "WebPage"), "@id": url + "#page", "url": url,
+                "name": titre, "description": description, "inLanguage": code, "isPartOf": {"@id": DOMAINE + "/#site"},
+                "about": {"@id": DOMAINE + "/#entreprise"}, "primaryImageOfPage": IMAGE_PARTAGE}
+    graphe = [entreprise, personne, site, page_web]
+    if id_ != "accueil":
+        nom = next((t(lang, n) for h, n in NAV if h == fichier), t(lang, "Mentions légales"))
+        page_web["breadcrumb"] = {"@id": url + "#ariane"}
+        graphe.append({"@type": "BreadcrumbList", "@id": url + "#ariane", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": t(lang, "Accueil"), "item": accueil},
+            {"@type": "ListItem", "position": 2, "name": nom, "item": url}]})
+    if id_ == "apropos": page_web["mainEntity"] = {"@id": DOMAINE + "/#marie-eve"}
+    if id_ == "soins":
+        graphe.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": code, "mainEntity": [
+            {"@type": "Question", "name": t(lang, q), "acceptedAnswer": {"@type": "Answer", "text": t(lang, r)}} for q, r in FAQ]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graphe}, ensure_ascii=False).replace("</", "<\\/")
+
 def page(id_, fichier, titre, description, corps, lang="fr"):
     liens = "\n".join(
         f'      <a href="{h}" data-lien{" aria-current=\"page\"" if h==fichier else ""}><span class="roule"><span>{t}</span><span>{t}</span></span></a>' for h,t in NAV)
@@ -77,7 +127,10 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
     def vers(cible):  # lien vers la même page dans une autre langue
         if lang == "fr": return (f"{cible}/" if cible!="fr" else "") + fichier
         return ("../" if cible=="fr" else f"../{cible}/") + fichier
-    alternates = "\n".join(f'<link rel="alternate" hreflang="{l[1]}" href="{DOMAINE}/{"" if l[0]=="fr" else l[0]+"/"}{fichier}">' for l in LANGUES)
+    url = adresse(fichier, lang)
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l[1]}" href="{adresse(fichier, l[0])}">' for l in LANGUES)
+    alternates += f'\n<link rel="alternate" hreflang="x-default" href="{adresse(fichier, "fr")}">'
+    autres_locales = "\n".join(f'<meta property="og:locale:alternate" content="{l[2]}">' for l in LANGUES if l[0] != lang)
     choix = "".join(f'<li><a href="{vers(l[0])}" hreflang="{l[1]}" lang="{l[1]}" data-langue="{l[0]}"{" aria-current=\"true\"" if l[0]==lang else ""}><b>{l[0].upper()}</b>{l[3]}</a></li>' for l in LANGUES)
     choix_mob = "".join(f'<a href="{vers(l[0])}" hreflang="{l[1]}" lang="{l[1]}" data-langue="{l[0]}"{" aria-current=\"true\"" if l[0]==lang else ""}>{l[0].upper()}</a>' for l in LANGUES)
     redirection = "" if lang != "fr" else 'try{if(!localStorage.getItem("me-langue")){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();if(/^(en|es|pt)$/.test(n)&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace(n+"/"+(location.pathname.split("/").pop()||"index.html")+location.hash);}}}catch(e){}\n'
@@ -96,11 +149,22 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marie Eve">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="Marie Eve Lopez">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{IMAGE_PARTAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{titre}">
 <meta property="og:locale" content="{locale}">
+{autres_locales}
+<meta name="twitter:card" content="summary_large_image">
 {alternates}
+<script type="application/ld+json">{donnees_structurees(id_, fichier, titre, description, lang, url)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -151,7 +215,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
       </div>
       <button class="outil outil--theme" type="button" aria-label="Changer de mode clair ou sombre" data-curseur="Mode"><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
       <button class="outil outil--son" type="button" aria-pressed="false" aria-label="Activer les sons" data-curseur="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="onde-son" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
-      {wa("Rendez-vous", cls="bouton bouton--wa bouton--entete")}
+      {wa("Rendez-vous", cls="bouton bouton--wa bouton--entete", aria="Prendre rendez-vous sur WhatsApp")}
       <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -388,6 +452,7 @@ accueil = f'''
           <h2>Ici ou <em>à distance</em></h2>
           <!-- LIEU : confirmé par Nj, elle reçoit uniquement chez elle à Brunoy et ne se déplace plus -->
           <p>Je vous reçois à Brunoy. À distance, une photo ou votre voix me suffisent pour percevoir et travailler : j’accompagne ainsi des personnes en France et dans le monde entier.</p>
+          <p>Brunoy se trouve en Essonne, tout près de Yerres, Montgeron, Épinay-sous-Sénart, Boussy-Saint-Antoine et Draveil, et à une demi-heure de Paris en RER D.</p>
         </div>
         <ul class="communes">
           <li>Brunoy</li><li>France entière</li><li>Europe de l’Est</li><li>Amérique latine</li><li>États-Unis</li><li>Afrique</li><li>Sur photo</li><li>Par la voix</li>
@@ -821,12 +886,12 @@ mentions = f'''
 '''
 
 pages = [
-  ("accueil","index.html","Marie Eve Lopez — Énergéticienne et médium à Brunoy","Soins énergétiques et guidance médiumnique à Brunoy (Essonne) et à distance. Rendez-vous sur WhatsApp avec Marie Eve Lopez.",accueil),
-  ("soins","soins.html","Les soins — Marie Eve Lopez, énergéticienne à Brunoy","Soin énergétique, guidance médiumnique, DTMA, nettoyage des lieux, libération des karmas, déprogrammation de magie : à Brunoy ou à distance, dès 80 €.",soins),
-  ("apropos","a-propos.html","À propos — Marie Eve Lopez, énergéticienne à Brunoy","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez.",apropos),
+  ("accueil","index.html","Énergéticienne et médium à Brunoy (Essonne) — Marie Eve Lopez","Marie Eve Lopez, énergéticienne et médium à Brunoy (91) : soin énergétique, voyance, DTMA, hypnose. À Brunoy ou à distance, 80 €. Rendez-vous sur WhatsApp.",accueil),
+  ("soins","soins.html","Soins énergétiques, voyance et hypnose à Brunoy — Marie Eve Lopez","Soin énergétique, guidance, DTMA, hypnose régressive, nettoyage des lieux, karmas, déprogrammation de magie : à Brunoy (Essonne) ou à distance, dès 80 €.",soins),
+  ("apropos","a-propos.html","À propos — Marie Eve Lopez, médium et énergéticienne en Essonne","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez, qui reçoit à Brunoy (Essonne).",apropos),
   ("formations","formations.html","Formations vidéo — Marie Eve Lopez, énergéticienne","Formations en vidéo pour prendre soin de votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
   ("mentions","mentions-legales.html","Mentions légales — Marie Eve Lopez","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
-  ("contact","contact.html","Contact et rendez-vous — Marie Eve Lopez","Réserver un créneau en ligne le lundi ou le jeudi, ou prendre rendez-vous sur WhatsApp, pour une séance à Brunoy ou à distance.",contact),
+  ("contact","contact.html","Prendre rendez-vous à Brunoy — Marie Eve Lopez, énergéticienne et médium","Réservez une séance à Brunoy (Essonne) ou à distance : créneaux en ligne le lundi et le jeudi, ou rendez-vous sur WhatsApp au 06 63 28 28 30.",contact),
 ]
 COMMENTAIRE = re.compile(r"<!--.*?-->", re.S)
 TEXTE = re.compile(r">([^<]+)<")
@@ -836,7 +901,7 @@ manquants = []
 def t(lang, fr):
     """Traduit une phrase française (telle qu'elle est écrite dans ce fichier)."""
     cle = fr.strip()
-    if lang == "fr" or not re.search(r"[A-Za-zÀ-ÿ]", cle) or cle in GARDER: return fr
+    if lang == "fr" or not re.search(r"[A-Za-zÀ-ÿ]", cle) or cle in GARDER or cle.startswith("https://") or cle in ("index, follow, max-image-preview:large", "summary_large_image", "1200", "630"): return fr
     if cle not in TR:
         if cle not in manquants: manquants.append(cle)
         return fr
@@ -845,7 +910,7 @@ def t(lang, fr):
 def traduire(html, lang):
     if lang == "fr": return html
     html = COMMENTAIRE.sub("", html)
-    morceaux = re.split(r"(<script>.*?</script>)", html, flags=re.S)
+    morceaux = re.split(r"(<script(?: type=\"application/ld\+json\")?>.*?</script>)", html, flags=re.S)
     for i in range(0, len(morceaux), 2):
         m = TEXTE.sub(lambda x: ">" + t(lang, x.group(1)) + "<", morceaux[i])
         m = ATTRIBUT.sub(lambda x: f'{x.group(1)}="{t(lang, x.group(2))}"', m)
@@ -866,6 +931,18 @@ donnees = {l[0]: [{"nom":t(l[0],s[0]),"duree":t(l[0],s[1]),"lieu":t(l[0],s[2]),"
 # Formations (boutique, maquette), dans chaque langue
 forma = {l[0]: [{"titre":t(l[0],f[0]),"sous":t(l[0],f[1]),"niveau":t(l[0],f[2]),"nb":f[3],"duree":f[4],"prix":f[5],"teinte":f[6],"lecons":[t(l[0],x) for x in f[7]]} for f in FORMATIONS] for l in LANGUES}
 (OUT/"assets"/"formations-data.js").write_text("window.FORMATIONS_LANGUES = " + json.dumps(forma, ensure_ascii=False) + ";\nwindow.FORMATIONS = window.FORMATIONS_LANGUES[(document.documentElement.lang || \"fr\").slice(0, 2)] || window.FORMATIONS_LANGUES.fr;\n", encoding="utf-8")
+# Plan du site pour les moteurs de recherche (chaque page dans ses 4 langues) et robots.txt
+import datetime
+jour = datetime.date.today().isoformat()
+PRIORITE = {"index.html": "1.0", "soins.html": "0.9", "contact.html": "0.8", "a-propos.html": "0.7", "formations.html": "0.5", "mentions-legales.html": "0.2"}
+entrees = []
+for lang, *_ in LANGUES:
+    for _, f, *_ in pages:
+        alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l[1]}" href="{adresse(f, l[0])}"/>' for l in LANGUES)
+        alt += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{adresse(f, "fr")}"/>'
+        entrees.append(f"  <url>\n    <loc>{adresse(f, lang)}</loc>\n    <lastmod>{jour}</lastmod>\n    <priority>{PRIORITE[f]}</priority>{alt}\n  </url>")
+(OUT/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(entrees) + "\n</urlset>\n", encoding="utf-8")
+(OUT/"robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /espace/\n\nSitemap: {DOMAINE}/sitemap.xml\n", encoding="utf-8")
 if manquants:
     print(f"{len(manquants)} phrase(s) sans traduction dans outils/traductions.py :")
     for m in manquants: print("  " + repr(m))

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /espace/
+
+Sitemap: https://www.marieevelopez.com/sitemap.xml
