@@ -63,8 +63,11 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}catch(e){}}
   <div class="chargeur__compteur">0</div>
   <div class="chargeur__barre"><i></i></div>
 </div>
-<div class="volets" aria-hidden="true"><i></i><i></i><svg class="volets__logo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M30 84V38l18 30 18-30v46"/><path d="M90 38H74v46h16M74 61h13M80 28l6-6"/></svg><div class="volets__titre"></div></div>
-<div class="barre-chargement" aria-hidden="true"></div>
+<div class="volets" aria-hidden="true">
+  <svg class="volets__voile" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="voile-clair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9A0E6"/><stop offset=".6" stop-color="#D9C6F2"/><stop offset="1" stop-color="#EBCB8E"/></linearGradient><linearGradient id="voile-profond" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2A1C47"/><stop offset=".55" stop-color="#47306F"/><stop offset="1" stop-color="#6B4CA6"/></linearGradient></defs><path class="volets__couche" fill="url(#voile-clair)" d="M0 100 L100 100 L100 100 Q50 100 0 100 Z"/><path class="volets__couche" fill="url(#voile-profond)" d="M0 100 L100 100 L100 100 Q50 100 0 100 Z"/></svg>
+  <div class="volets__aura"></div>
+  <div class="volets__centre"><svg class="volets__logo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M30 84V38l18 30 18-30v46"/><path d="M90 38H74v46h16M74 61h13M80 28l6-6"/></svg><div class="volets__titre"></div><div class="volets__filet"><i></i></div></div>
+</div>
 <div class="grain" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="projecteur" aria-hidden="true"></div>
