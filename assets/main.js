@@ -46,6 +46,24 @@ window.Site = (function () {
     document.body.appendChild(a); a.click(); a.remove();
   }
 
+  /* Jours fermés chaque semaine (0 = lundi), d'après le planning public. */
+  var repos = null;
+  function reposHebdo() {
+    if (repos) return repos;
+    repos = fetch(API + "planning_semaine", { method: "POST", headers: { "Content-Type": "application/json", apikey: CLE }, body: "{}" })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (rows) {
+        var parJour = {};
+        (rows || []).forEach(function (r) {
+          var j = (new Date(r.jour + "T12:00:00Z").getUTCDay() + 6) % 7;
+          var x = parJour[j] = parJour[j] || { n: 0, repos: 0 };
+          x.n++; if (r.ferme && r.motif === "repos") x.repos++;
+        });
+        return Object.keys(parJour).filter(function (j) { return parJour[j].n && parJour[j].repos === parJour[j].n; }).map(Number);
+      }).catch(function () { return []; });
+    return repos;
+  }
+
   /* ---------- Grille de disponibilités : jour + moment ----------
      Le client touche les moments où il est libre (ex. lundi matin,
      vendredi après-midi) ; Marie Eve place ensuite le rendez-vous. */
@@ -55,7 +73,8 @@ window.Site = (function () {
     var J = t("joursC"), JL = t("joursL"), M = t("momentsC"), ML = t("moments");
     var h = '<div class="dispo-grille" role="group" aria-label="' + esc(t("mesDispos")) + '"><span></span>' +
       M.map(function (m) { return '<span class="dispo-grille__entete">' + esc(m) + "</span>"; }).join("");
-    J.forEach(function (j, i) {
+    /* Du lundi au samedi : Marie Eve ne travaille pas le dimanche. */
+    J.slice(0, 6).forEach(function (j, i) {
       h += '<button type="button" class="dispo-grille__jour" data-j="' + i + '" aria-label="' + esc(t("jourEntier").replace("{jour}", JL[i])) + '">' + esc(j) + "</button>";
       M.forEach(function (m, k) {
         h += '<button type="button" class="dispo-grille__case" data-j="' + i + '" data-m="' + k + '" aria-pressed="false" aria-label="' + esc(JL[i] + " " + ML[k]) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>';
@@ -82,9 +101,15 @@ window.Site = (function () {
       });
       return Object.keys(parJour).sort().map(function (j) {
         var m = parJour[j].sort();
-        return T.joursL[j] + " " + (m.length === 3 ? T.toutJour : m.map(function (k) { return T.moments[k]; }).join(T.et));
+        return T.joursL[j] + " " + (m.length === T.moments.length ? T.toutJour : m.map(function (k) { return T.moments[k]; }).join(T.et));
       });
     }
+    /* Jours de repos de la semaine (réglés par Marie Eve) : retirés de la grille. */
+    reposHebdo().then(function (repos) {
+      repos.forEach(function (j) {
+        boite.querySelectorAll('[data-j="' + j + '"]').forEach(function (b) { b.hidden = true; b.setAttribute("aria-pressed", "false"); });
+      });
+    });
     boite._grille = {
       texte: function () { return texte(window.LANGUE); },
       texteFr: function () { return texte("fr"); },

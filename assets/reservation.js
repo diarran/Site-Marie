@@ -1,7 +1,9 @@
 /* ==========================================================================
    Marie Eve Lopez — réservation en ligne (page Contact)
    Les créneaux viennent de l'espace privé de Marie Eve (Supabase) :
-   - creneaux_libres()   : les créneaux proposés (lundi et jeudi par défaut), libres ou pris ;
+   - planning_semaine()  : toute la semaine (lundi à samedi), créneaux libres ou pris,
+                           jours off ; seuls les jours « réservables » (lundi et jeudi
+                           par défaut) sont cliquables, les autres sont pour information ;
    - reserver_creneau()  : bloque le créneau, il arrive « à confirmer » dans son planning ;
    - demande_disponibilites() : « aucun créneau ne me convient ».
    Si le service ne répond pas, la demande part sur WhatsApp : rien n'est perdu.
@@ -37,7 +39,8 @@ window.Reservation = (function () {
   }
 
   var fmt = function (d, o) { return new Intl.DateTimeFormat(LOCALE, Object.assign({ timeZone: "Europe/Paris" }, o)).format(d); };
-  var cleJour = function (d) { return fmt(d, { year: "numeric", month: "2-digit", day: "2-digit" }); };
+  /* Clé triable AAAA-MM-JJ (jour à Paris). */
+  var cleJour = function (d) { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d); };
   var heure = function (d) { return fmt(d, { hour: "2-digit", minute: "2-digit", hour12: false }).replace(":", LOCALE === "fr-FR" ? " h " : ":"); };
   var heureCourte = function (d) { return LOCALE === "fr-FR" ? heure(d).replace(" h 00", " h") : heure(d); };
   var dateLongue = function (d) { return fmt(d, { weekday: "long", day: "numeric", month: "long" }); };
@@ -53,7 +56,7 @@ window.Reservation = (function () {
     for (var i = 0; i <= 42; i++) {
       var d = new Date(j); d.setDate(j.getDate() + i);
       if (d.getDay() !== 1 && d.getDay() !== 4) continue;
-      heures.forEach(function (h) { var x = new Date(d); x.setHours(h[0], h[1], 0, 0); if (x.getTime() > limite) liste.push({ debut: x, libre: true }); });
+      heures.forEach(function (h) { var x = new Date(d); x.setHours(h[0], h[1], 0, 0); if (x.getTime() > limite) liste.push({ debut: x, libre: true, reservable: true }); });
     }
     return liste;
   }
@@ -155,17 +158,20 @@ window.Reservation = (function () {
     var prec = bloc.querySelector("[data-agenda-prec]"), suiv = bloc.querySelector("[data-agenda-suiv]");
     var choisiTxt = bloc.querySelector("[data-resa-choisi]");
 
+    /* Chaque élément : un créneau { debut, libre, reservable } ou un jour fermé { jour, ferme, motif }. */
     function grouper() {
       var sem = {};
       etat.creneaux.forEach(function (c) {
-        var l = lundiDe(c.debut).getTime();
+        var d = c.debut || c.jour;
+        var l = lundiDe(d).getTime();
         (sem[l] = sem[l] || {});
-        var k = cleJour(c.debut);
+        var k = cleJour(d);
         (sem[l][k] = sem[l][k] || []).push(c);
       });
-      etat.semaines = Object.keys(sem).sort().map(function (l) { return { lundi: new Date(Number(l)), jours: sem[l] }; });
-      /* Ouvre sur la première semaine qui a un créneau libre. */
-      etat.idx = Math.max(0, etat.semaines.findIndex(function (s) { return Object.keys(s.jours).some(function (k) { return s.jours[k].some(function (c) { return c.libre; }); }); }));
+      etat.semaines = Object.keys(sem).sort(function (a, b) { return a - b; }).map(function (l) { return { lundi: new Date(Number(l)), jours: sem[l] }; });
+      /* Ouvre sur la première semaine qui a un créneau libre réservable. */
+      var ouvert = function (c) { return c.libre && c.reservable && !c.ferme; };
+      etat.idx = Math.max(0, etat.semaines.findIndex(function (s) { return Object.keys(s.jours).some(function (k) { return s.jours[k].some(ouvert); }); }));
     }
 
     function dessiner(sens) {
@@ -182,15 +188,21 @@ window.Reservation = (function () {
       prec.disabled = etat.idx === 0; suiv.disabled = etat.idx === etat.semaines.length - 1;
       var libresSemaine = 0;
       var html = Object.keys(s.jours).sort().map(function (k) {
-        var cr = s.jours[k], d = cr[0].debut;
+        var cr = s.jours[k], d = cr[0].debut || cr[0].jour;
+        var date = '<p class="agenda__date"><span>' + esc(fmt(d, { weekday: "long" })) + "</span><b>" + esc(fmt(d, { day: "numeric" })) + "</b><small>" + esc(fmt(d, { month: "short" })) + "</small></p>";
+        /* Jour off : rien à réserver ni à demander. */
+        if (cr[0].ferme) return '<div class="agenda__jour ferme">' + date + '<p class="agenda__ferme">' + T("jourFerme") + "</p></div>";
+        var resa = cr.some(function (c) { return c.reservable; });
         var libres = cr.filter(function (c) { return c.libre; }).length;
-        libresSemaine += libres;
-        return '<div class="agenda__jour' + (libres ? "" : " complet") + '"><p class="agenda__date"><span>' + esc(fmt(d, { weekday: "long" })) + "</span><b>" + esc(fmt(d, { day: "numeric" })) + "</b><small>" + esc(fmt(d, { month: "short" })) + "</small></p>" +
+        if (resa) libresSemaine += libres;
+        return '<div class="agenda__jour' + (resa ? "" : " consult") + (libres ? "" : " complet") + '"' + (resa ? "" : ' title="' + esc(T("surDemandeAide")) + '"') + ">" + date +
           '<div class="agenda__heures">' + cr.map(function (c) {
             var iso = c.debut.toISOString();
             var sel = etat.choisi && etat.choisi.getTime() === c.debut.getTime();
+            if (!resa) return '<span class="creneau creneau--info' + (c.libre ? "" : " pris") + '" aria-label="' + esc(heureCourte(c.debut)) + " : " + (c.libre ? T("libreSurDemande") : T("dejaPris")) + '">' + esc(heureCourte(c.debut)) + "</span>";
             return '<button type="button" class="creneau' + (sel ? " choisi" : "") + '" data-t="' + iso + '"' + (c.libre ? "" : ' disabled aria-label="' + esc(heureCourte(c.debut)) + " : " + T("dejaPris") + '"') + ' aria-pressed="' + (sel ? "true" : "false") + '">' + esc(heureCourte(c.debut)) + "</button>";
-          }).join("") + "</div>" + (libres ? "" : '<p class="agenda__complet">' + T("complet") + "</p>") + "</div>";
+          }).join("") + "</div>" +
+          (resa ? (libres ? "" : '<p class="agenda__complet">' + T("complet") + "</p>") : '<p class="agenda__info">' + T("surDemande") + "</p>") + "</div>";
       }).join("");
       if (!libresSemaine) html += '<p class="agenda__note">' + T("semaineComplete") + ' <button type="button" class="lien-texte" data-vers-dispos>' + T("indiquerDispos") + "</button></p>";
       grille.innerHTML = html;
@@ -212,14 +224,23 @@ window.Reservation = (function () {
     suiv.addEventListener("click", function () { if (etat.idx < etat.semaines.length - 1) { etat.idx++; dessiner(1); } });
 
     function charger() {
-      return appel("creneaux_libres").then(function (rows) {
+      return appel("planning_semaine").then(function (rows) {
         etat.secours = false;
-        etat.creneaux = (rows || []).map(function (r) { return { debut: new Date(r.debut), libre: !!r.libre }; });
+        etat.creneaux = (rows || []).map(function (r) {
+          return r.ferme ? { jour: new Date(r.jour + "T12:00:00"), ferme: true, motif: r.motif }
+            : { debut: new Date(r.debut), libre: !!r.libre, reservable: !!r.reservable };
+        });
+      }).catch(function () {
+        /* Ancienne version du service : lundi et jeudi seulement. */
+        return appel("creneaux_libres").then(function (rows) {
+          etat.secours = false;
+          etat.creneaux = (rows || []).map(function (r) { return { debut: new Date(r.debut), libre: !!r.libre, reservable: true }; });
+        });
       }).catch(function () {
         etat.secours = true;
         etat.creneaux = creneauxLocaux();
       }).then(function () {
-        if (etat.choisi && !etat.creneaux.some(function (c) { return c.libre && c.debut.getTime() === etat.choisi.getTime(); })) { etat.choisi = null; choisiTxt.hidden = true; }
+        if (etat.choisi && !etat.creneaux.some(function (c) { return c.libre && c.reservable && c.debut.getTime() === etat.choisi.getTime(); })) { etat.choisi = null; choisiTxt.hidden = true; }
         grouper(); dessiner();
       });
     }
