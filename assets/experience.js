@@ -663,7 +663,7 @@
   /* ======================================================================
      NAVIGATION SANS RECHARGEMENT ET TRANSITIONS CINÉMATIQUES
      ====================================================================== */
-  const main = $1("#contenu"), volets = $(".volets i"), logo = $1(".volets__logo"), titreV = $1(".volets__titre"), barre = $1(".barre-chargement"), distDep = $1("#distorsion-dep");
+  const main = $1("#contenu"), couches = $(".volets__couche"), logo = $1(".volets__logo"), titreV = $1(".volets__titre"), aura = $1(".volets__aura"), filet = $1(".volets__filet"), filetI = $1(".volets__filet i");
   const cache = {};
   longueurs(logo);
   function recuperer(url) {
@@ -672,6 +672,19 @@
   }
   function fichierDe(url) { const f = url.split("#")[0].split("?")[0].split("/").pop(); return f || "index.html"; }
 
+  /* Voile en deux couches (lavande-or puis violet profond) au bord courbe :
+     il monte du bas en se bombant, puis se retire vers le haut. */
+  const monte = (y, c) => "M0 100 L100 100 L100 " + y + " Q50 " + c + " 0 " + y + " Z";
+  const retire = (y, c) => "M0 0 L100 0 L100 " + y + " Q50 " + c + " 0 " + y + " Z";
+  const traitsLogo = $("path, circle", logo);
+  let lettres = null;
+  function poserTitre(texte) {
+    if (lettres) { try { lettres.revert(); } catch (e) {} lettres = null; }
+    titreV.textContent = texte;
+    if (window.SplitType && texte) lettres = new SplitType(titreV, { types: "chars" });
+    return lettres ? lettres.chars : [titreV];
+  }
+
   function aller(url, pousser) {
     if (etat.enTransition) return;
     const fichier = fichierDe(url);
@@ -679,49 +692,73 @@
     fermerMenu(); fermerModale();
     const req = recuperer(fichier);
     lenis.stop();
-
-    const sortie = g.timeline();
-    const port = $1(".portrait", main);
-    if (port && port.getBoundingClientRect().top < innerHeight && port.getBoundingClientRect().bottom > 0) sortie.to(port, { scale: 1.25, filter: "blur(6px)", duration: .6, ease: "power2.in" }, 0);
-    sortie.to(barre, { scaleX: .7, duration: 1.2, ease: "power2.out" }, 0)
-      .to(main, { scale: .93, opacity: 0, filter: "url(#distorsion) blur(8px)", duration: .8, ease: "power2.in" }, 0)
-      .fromTo(distDep, { attr: { scale: 0 } }, { attr: { scale: 140 }, duration: .8, ease: "power2.in" }, 0)
-      .to(volets, { scaleY: 1, duration: .75, ease: "expo.inOut", stagger: .05 }, .25)
-      .set(titreV, { textContent: NOMS[fichier] || "" })
-      .to(logo, { opacity: 1, duration: .2 }, "-=.2")
-      .to($("path, circle", logo), { strokeDashoffset: 0, duration: .9, stagger: .08, ease: "power2.inOut" }, "<")
-      .to(titreV, { opacity: 1, duration: .4, onStart: () => { titreV.classList.add("glitch", "actif"); titreV.setAttribute("data-texte", titreV.textContent); } }, "<.3");
     noteClic();
 
-    Promise.all([req, new Promise(r => sortie.eventCallback("onComplete", r))]).then(([html]) => {
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const nouveau = doc.querySelector("#contenu");
-      if (!nouveau) throw new Error("page");
-      detruirePage();
-      main.innerHTML = nouveau.innerHTML;
-      main.setAttribute("data-page", nouveau.getAttribute("data-page"));
-      D.title = doc.title;
-      $(".menu a[data-lien], .menu-mobile a[data-lien]").forEach(a => { if (fichierDe(a.getAttribute("href")) === fichier) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-      if (pousser) { try { history.pushState({ f: fichier }, "", fichier); } catch (e) {} }
-      lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); entete.classList.remove("cachee");
-      g.set(main, { clearProps: "filter" });
-      g.set(distDep, { attr: { scale: 0 } });
-      placerIndic();
+    if (reduit) {
+      req.then(html => { remplacer(html, fichier, pousser); initPage(main); etat.enTransition = false; lenis.start(); ST.refresh(); }).catch(() => { location.href = fichier; });
+      return;
+    }
+
+    H.classList.add("transition");
+    const lettresT = poserTitre(NOMS[fichier] || "");
+    g.set(couches, { attr: { d: monte(100, 100) } });
+    g.set(traitsLogo, { strokeDashoffset: (i, el) => el.style.strokeDasharray });
+    g.set(logo, { opacity: 0, scale: .9, rotate: -8 });
+    g.set(lettresT, { yPercent: 110, opacity: 0 });
+    g.set(filet, { opacity: 0 }); g.set(filetI, { scaleX: 0 });
+    g.set(aura, { opacity: 0, scale: 1.15 });
+
+    const sortie = g.timeline();
+    sortie.to(main, { y: -60, opacity: .35, duration: .9, ease: "power3.in" }, 0);
+    couches.forEach((c, i) => {
+      sortie.to(c, { attr: { d: monte(55, 20) }, duration: .42, ease: "power2.in" }, i * .12)
+        .to(c, { attr: { d: monte(0, 0) }, duration: .42, ease: "power2.out" }, i * .12 + .42);
+    });
+    sortie.to(aura, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, .55)
+      .to(logo, { opacity: 1, scale: 1, rotate: 0, duration: 1, ease: "expo.out" }, .6)
+      .to(traitsLogo, { strokeDashoffset: 0, duration: .9, stagger: .08, ease: "power2.inOut" }, .6)
+      .to(lettresT, { yPercent: 0, opacity: 1, duration: .8, stagger: .035, ease: "expo.out" }, .75)
+      .to(filet, { opacity: 1, duration: .4 }, .8)
+      .to(filetI, { scaleX: .65, duration: 1.4, ease: "power2.out" }, .8);
+    /* La page suivante attend au moins la fin du dessin du logo */
+    const tempo = new Promise(r => sortie.eventCallback("onComplete", r));
+
+    Promise.all([req, tempo]).then(([html]) => {
+      remplacer(html, fichier, pousser);
+      g.set(main, { y: 0 });
       const intro = initPage(main, { lancer: false });
-      g.timeline({ onComplete: () => { etat.enTransition = false; lenis.start(); titreV.classList.remove("glitch", "actif"); ajusterPiles(); ST.sort(); ST.refresh(); } })
-        .to(barre, { scaleX: 1, duration: .3 })
-        .to(titreV, { opacity: 0, y: -20, duration: .4 }, "<")
-        .to(logo, { opacity: 0, scale: .8, duration: .4 }, "<")
-        .to(volets, { scaleY: 0, duration: .9, ease: "expo.inOut", stagger: .05, transformOrigin: (i) => i ? "top" : "bottom" }, "-=.1")
-        .fromTo(main, { scale: 1.08, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1.2, ease: "expo.out", clearProps: "transform,filter" }, "<.25")
-        .add(() => intro.play(), "<.1")
-        .to(barre, { opacity: 0, duration: .3 }, "<")
-        .set(barre, { scaleX: 0, opacity: 1 })
-        .set(volets, { transformOrigin: (i) => i ? "bottom" : "top" })
-        .set(logo, { scale: 1 })
-        .set($("path, circle", logo), { strokeDashoffset: (i, el) => el.style.strokeDasharray })
-        .set(titreV, { y: 0 });
+      const fin = g.timeline({ onComplete: () => {
+        etat.enTransition = false; H.classList.remove("transition"); lenis.start();
+        ajusterPiles(); ST.sort(); ST.refresh();
+      } });
+      fin.to(filetI, { scaleX: 1, duration: .35, ease: "power2.out" })
+        .to(lettresT, { yPercent: -110, opacity: 0, duration: .5, stagger: .02, ease: "expo.in" }, "+=.05")
+        .to([logo, filet], { opacity: 0, y: -24, duration: .5, ease: "power2.in" }, "<")
+        .to(aura, { opacity: 0, duration: .6 }, "<");
+      const depart = fin.duration() - .4;
+      couches.slice().reverse().forEach((c, i) => {
+        fin.set(c, { attr: { d: retire(100, 100) } }, depart)
+          .to(c, { attr: { d: retire(45, 75) }, duration: .45, ease: "power2.in" }, depart + i * .12)
+          .to(c, { attr: { d: retire(0, 0) }, duration: .45, ease: "power2.out" }, depart + i * .12 + .45);
+      });
+      fin.fromTo(main, { y: 80, opacity: 0, scale: 1.03 }, { y: 0, opacity: 1, scale: 1, duration: 1.3, ease: "expo.out", clearProps: "transform,opacity" }, depart + .25)
+        .add(() => intro.play(), depart + .35)
+        .set([logo, filet], { y: 0 });
     }).catch(() => { location.href = fichier; });
+  }
+
+  function remplacer(html, fichier, pousser) {
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const nouveau = doc.querySelector("#contenu");
+    if (!nouveau) throw new Error("page");
+    detruirePage();
+    main.innerHTML = nouveau.innerHTML;
+    main.setAttribute("data-page", nouveau.getAttribute("data-page"));
+    D.title = doc.title;
+    $(".menu a[data-lien], .menu-mobile a[data-lien]").forEach(a => { if (fichierDe(a.getAttribute("href")) === fichier) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (pousser) { try { history.pushState({ f: fichier }, "", fichier); } catch (e) {} }
+    lenis.scrollTo(0, { immediate: true, force: true }); window.scrollTo(0, 0); entete.classList.remove("cachee");
+    placerIndic();
   }
 
   D.addEventListener("click", e => {
