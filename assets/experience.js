@@ -11,7 +11,7 @@
   const $1 = (s, c) => (c || D).querySelector(s);
   const borne = (v, a, b) => Math.max(a, Math.min(b, v));
   const g = window.gsap, ST = window.ScrollTrigger;
-  const NOMS = { "index.html": "Accueil", "soins.html": "Les soins", "a-propos.html": "À propos", "contact.html": "Contact" };
+  const NOMS = { "index.html": "Accueil", "soins.html": "Les soins", "a-propos.html": "À propos", "formations.html": "Formations", "contact.html": "Contact", "mentions-legales.html": "Mentions légales" };
 
   let lenis = null, ctx = null, nettoyages = [];
   const etat = { mx: innerWidth / 2, my: innerHeight / 2, vitesse: 0, enTransition: false, son: false };
@@ -106,12 +106,20 @@
 
   /* Sons */
   const btnSon = $1(".outil--son");
+  /* Le bouton son de l'en-tête pilote la musique d'ambiance (assets/musique.js) ;
+     les petites notes d'interface suivent le même réglage. */
+  function majSon(actif) {
+    etat.son = actif;
+    if (btnSon) {
+      btnSon.setAttribute("aria-pressed", actif ? "true" : "false");
+      btnSon.setAttribute("aria-label", actif ? "Couper la musique" : "Lancer la musique");
+    }
+  }
   if (btnSon) btnSon.addEventListener("click", () => {
-    etat.son = !etat.son;
-    btnSon.setAttribute("aria-pressed", etat.son ? "true" : "false");
-    btnSon.setAttribute("aria-label", etat.son ? "Couper les sons" : "Activer les sons");
-    if (etat.son) noteClic();
+    if (window.Musique) Musique.basculer();
+    else { majSon(!etat.son); if (etat.son) noteClic(); }
   });
+  D.addEventListener("musique", e => majSon(!!(e.detail && e.detail.actif)));
 
   /* ======================================================================
      MENU MOBILE : entrée et sortie animées, icône qui se transforme
@@ -773,7 +781,7 @@
       const auDefil = () => {
         if (scrollY < innerHeight * .9) return;
         removeEventListener("scroll", auDefil);
-        notifier("Bienvenue", "Les rendez-vous se prennent sur WhatsApp. Marie Eve vous répond au plus vite.", 6);
+        notifier("Bienvenue", "Réservez un créneau en ligne ou écrivez sur WhatsApp. Marie Eve vous répond au plus vite.", 6);
         sessionStorage.setItem("me-notif", "1");
       };
       addEventListener("scroll", auDefil, { passive: true });
@@ -781,5 +789,9 @@
   } catch (e) {}
 
   addEventListener("load", () => ST.refresh());
-  window.Experience = { notifier: notifier, aller: aller };
+  window.Experience = {
+    notifier: notifier, aller: aller,
+    pause: function (oui) { if (lenis) { if (oui) lenis.stop(); else lenis.start(); } },
+    defiler: function (el, decalage) { if (lenis && el) lenis.scrollTo(el, { offset: decalage == null ? -100 : decalage, duration: 1.4 }); else if (el) el.scrollIntoView({ behavior: "smooth" }); }
+  };
 })();
