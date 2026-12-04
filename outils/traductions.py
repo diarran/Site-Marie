@@ -42,6 +42,7 @@ PHRASES = [
  "Terapeuta energética · Médium · Brunoy · En todo el mundo ·",
  "Terapeuta energética · Médium · Brunoy · No mundo todo ·"),
 ("Photo de Marie Eve", "Photo of Marie Eve", "Foto de Marie Eve", "Foto de Marie Eve"),
+("Marie Eve Lopez, énergéticienne et médium à Brunoy", "Marie Eve Lopez, energy healer and medium in Brunoy", "Marie Eve Lopez, terapeuta energética y médium en Brunoy", "Marie Eve Lopez, terapeuta energética e médium em Brunoy"),
 ("à ajouter", "coming soon", "próximamente", "em breve"),
 ("Énergéticienne et médium", "Energy healer and medium", "Terapeuta energética y médium", "Terapeuta energética e médium"),
 ("Depuis 2010. Séances à Brunoy (Essonne), en visio et à distance, partout dans le monde.",
