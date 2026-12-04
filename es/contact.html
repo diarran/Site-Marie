@@ -189,14 +189,9 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}catch(e){}}
           <div class="champ"><label for="d-soin">Terapia deseada</label>
             <select id="d-soin" name="soin"><option value="">Todavía no lo sé</option><option value="Soin énergétique">Sanación energética</option><option value="Guidance médiumnique">Guía mediúmnica</option><option value="DTMA">DTMA</option><option value="Nettoyage énergétique des lieux">Limpieza energética de lugares</option><option value="Libération des karmas">Liberación de karmas</option><option value="Déprogrammation de magie">Desprogramación de magia</option><option value="Hypnose régressive">Hipnosis regresiva</option><option value="Reprogrammation cellulaire">Reprogramación celular</option></select><i class="champ__ligne"></i></div>
         </div>
-        <div class="champ"><span class="champ__titre">Los días que me vienen bien</span>
-          <div class="pastilles pastilles--multi" data-dispos-jours>
-            <button type="button" aria-pressed="false" data-fr="lundi">Lunes</button><button type="button" aria-pressed="false" data-fr="mardi">Martes</button><button type="button" aria-pressed="false" data-fr="mercredi">Miércoles</button><button type="button" aria-pressed="false" data-fr="jeudi">Jueves</button><button type="button" aria-pressed="false" data-fr="vendredi">Viernes</button><button type="button" aria-pressed="false" data-fr="samedi">Sábado</button><button type="button" aria-pressed="false" data-fr="dimanche">Domingo</button>
-          </div></div>
-        <div class="champ"><span class="champ__titre">Mejor…</span>
-          <div class="pastilles pastilles--multi" data-dispos-moments>
-            <button type="button" aria-pressed="false" data-fr="le matin">Por la mañana</button><button type="button" aria-pressed="false" data-fr="l’après-midi">Por la tarde</button><button type="button" aria-pressed="false" data-fr="en fin de journée">Al final del día</button>
-          </div></div>
+        <div class="champ"><span class="champ__titre">Mi disponibilidad</span>
+          <p class="resa__aide" style="margin:0 0 12px">Toque los momentos en que está libre, por ejemplo lunes por la mañana, martes por la tarde o viernes por la mañana. Marie Eve coloca su cita y se la confirma.</p>
+          <div data-dispos-grille></div></div>
         <div class="champ champ--flottant"><textarea id="d-precisions" name="precisions" placeholder=" "></textarea><label for="d-precisions">Detalles (p. ej., a partir del día 15, mejor por videollamada…)</label><i class="champ__ligne"></i></div>
         <p class="resa__erreur" data-resa-erreur hidden></p>
         <button class="bouton bouton--wa bouton--resa-envoi" type="submit" data-aimant data-curseur="Enviar"><span class="roule"><span>Enviar mi disponibilidad</span><span>Enviar mi disponibilidad</span></span></button>
