@@ -85,7 +85,7 @@
 
   function ouvrir(manuel) {
     if (!possible() || memo("me-appli") === "installee" && !manuel) return;
-    if (!manuel && (d.querySelector(".modale[style*='visible']") || menuOuvert())) { planifier(6000); return; }
+    if (!manuel && (d.querySelector(".modale[style*='visible'], .panier.ouvert, .contact-rapide.ouverte") || menuOuvert())) { planifier(6000); return; }
     construire(); remplirAide();
     carte.setAttribute("aria-hidden", "false");
     requestAnimationFrame(function () { requestAnimationFrame(function () { carte.classList.add("ouvert"); }); });

@@ -170,3 +170,39 @@ em{font-style:italic;color:var(--violet);}
 @media (min-width:700px){
   .onglets{max-width:640px;margin:0 auto;border:1px solid var(--filet);border-radius:24px;bottom:14px;}
 }
+
+/* ---------- Impression ---------- */
+.choix-case{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--encre-2);}
+.choix-case input{width:20px;height:20px;accent-color:var(--violet-fonce);}
+#impression{display:none;}
+@media print{
+  @page{size:A4;margin:14mm;}
+  body{background:#fff;}
+  body>*:not(#impression){display:none!important;}
+  #impression{display:block;color:#000;font-family:var(--texte);font-size:10.5pt;}
+  #impression header{border-bottom:1.5pt solid #4A3272;padding-bottom:8pt;margin-bottom:12pt;}
+  #impression .i-sur{margin:0;font-size:8pt;letter-spacing:.15em;text-transform:uppercase;color:#A9843A;font-weight:600;}
+  #impression h1{font-family:var(--titre);font-size:22pt;margin:2pt 0;color:#2A2238;}
+  #impression h1::first-letter{text-transform:uppercase;}
+  #impression header p{margin:0;color:#555;}
+  #impression section{break-inside:avoid;margin-bottom:12pt;}
+  #impression h2{font-family:var(--titre);font-size:14pt;text-transform:capitalize;margin:0 0 4pt;color:#4A3272;}
+  #impression table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  #impression th:nth-child(1){width:15%;}
+  #impression .avec-tel th:nth-child(2){width:17%;} #impression .avec-tel th:nth-child(3){width:19%;} #impression .avec-tel th:nth-child(4){width:18%;} #impression .avec-tel th:nth-child(5){width:12%;} #impression .avec-tel th:nth-child(6){width:7%;}
+  #impression .sans-tel th:nth-child(2){width:24%;} #impression .sans-tel th:nth-child(3){width:23%;} #impression .sans-tel th:nth-child(4){width:12%;} #impression .sans-tel th:nth-child(5){width:7%;}
+  #impression th{text-align:left;font-size:8pt;text-transform:uppercase;letter-spacing:.05em;color:#666;border-bottom:.75pt solid #999;padding:3pt 5pt;}
+  #impression td{border-bottom:.5pt solid #ddd;padding:5pt;vertical-align:top;}
+  #impression .i-h{white-space:nowrap;font-weight:600;}
+  #impression .i-vide{color:#666;font-style:italic;}
+}
+
+/* ---------- Réservations du site ---------- */
+.carte--resa{border-color:rgba(207,174,106,.55);background:linear-gradient(140deg,#FFFDF7,#FBF6FF);}
+.avatar--resa{background:linear-gradient(135deg,#F3E1BE,#CFAE6A);color:#fff;font-family:var(--texte);font-weight:700;font-size:1rem;}
+.carte__resa-quand{margin:10px 0 2px;font-family:var(--titre);font-size:1.3rem;color:var(--violet-fonce);}
+.carte__resa-quand::first-letter{text-transform:uppercase;}
+.etiquette--confirmer{background:#FBF0DD;color:var(--orange);}
+.rdv__carte.a-confirmer{border-left-style:dashed;border-left-color:var(--orange);background:#FFFCF6;}
+.encart--resa{background:linear-gradient(120deg,#FFF8EA,#FBF0DD);border-color:rgba(201,130,43,.3);}
+.encart--resa .rangee{margin-top:10px;}

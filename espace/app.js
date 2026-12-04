@@ -30,7 +30,7 @@
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
 
-  var etat = { user: null, clientes: [], rdv: [], modeles: [], vue: "repondre", jour: debutJour(new Date()), filtre: "toutes", recherche: "" };
+  var etat = { user: null, clientes: [], rdv: [], modeles: [], resa: null, vue: "repondre", jour: debutJour(new Date()), filtre: "toutes", recherche: "" };
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
   /* ---------------- Outils ---------------- */
@@ -127,9 +127,11 @@
     return Promise.all([
       sb.from("clientes").select("*").order("prenom"),
       sb.from("rendez_vous").select("*").order("debut"),
-      sb.from("modeles").select("*").order("ordre")
+      sb.from("modeles").select("*").order("ordre"),
+      sb.from("reglages_reservation").select("*").maybeSingle()
     ]).then(function (r) {
-      r.forEach(function (x) { if (x.error) throw x.error; });
+      r.slice(0, 3).forEach(function (x) { if (x.error) throw x.error; });
+      etat.resa = r[3] && !r[3].error ? r[3].data : null;
       etat.clientes = r[0].data; etat.rdv = r[1].data; etat.modeles = r[2].data;
       if (!etat.modeles.length) {
         return sb.from("modeles").insert(MODELES_DEFAUT.map(function (m, i) { return { titre: m.titre, texte: m.texte, ordre: i }; })).select()
@@ -208,6 +210,20 @@
       "</div></article>";
   }
 
+  /* Réservation faite sur le site, en attente de confirmation */
+  function carteResa(r) {
+    var c = cliente(r.cliente_id);
+    return '<article class="carte carte--resa carte--clic" data-action="rdv" data-id="' + r.id + '">' +
+      '<div class="carte__haut"><div class="avatar avatar--resa">' + esc(String(new Date(r.debut).getDate())) + "</div><div>" +
+      '<p class="carte__nom">' + esc(nomRdv(r)) + "</p>" +
+      '<p class="carte__sous"><span class="etiquette etiquette--site">Réservé sur le site</span></p></div></div>' +
+      '<p class="carte__resa-quand">' + esc(dateLongue(r.debut)) + " à " + esc(hhmm(r.debut)) + "</p>" +
+      '<p class="carte__sous">' + esc(r.soin || "Soin à préciser") + " · " + esc(MODALITES[r.modalite]) + (c && c.telephone ? " · " + esc(telAffiche(c.telephone)) : "") + "</p>" +
+      (r.notes ? '<p class="carte__msg">' + esc(r.notes) + "</p>" : "") +
+      '<div class="carte__actions"><button class="btn btn--ok" data-action="valider-resa" data-id="' + r.id + '"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Confirmer</button>' +
+      '<button class="btn" data-action="refuser-resa" data-id="' + r.id + '">Refuser</button></div></article>';
+  }
+
   function vueRepondre() {
     var aRepondre = etat.clientes.filter(function (c) { return c.statut === "a_repondre"; })
       .sort(function (a, b) { return new Date(a.attend_depuis || a.created_at) - new Date(b.attend_depuis || b.created_at); });
@@ -222,6 +238,11 @@
       h += '<div class="prochain" data-action="rdv" data-id="' + prochain.id + '"><div class="prochain__heure">' + esc(heure(prochain.debut).replace(" h ", ":")) + "</div><div>" +
         '<p class="discret">' + (memeJour(prochain.debut, new Date()) ? "Prochain rendez-vous" : esc(dateLongue(prochain.debut))) + "</p>" +
         "<p><b>" + esc(nomRdv(prochain)) + "</b> · " + esc(prochain.soin || MODALITES[prochain.modalite]) + "</p></div></div>";
+    }
+    var aConfirmer = etat.rdv.filter(function (r) { return r.statut === "a_confirmer" && new Date(r.debut) > new Date(); });
+    if (aConfirmer.length) {
+      h += '<div class="section-titre"><h2>Réservations à confirmer</h2><small>' + aConfirmer.length + "</small></div>";
+      h += aConfirmer.map(carteResa).join("");
     }
     h += '<div class="section-titre"><h2>Qui attend ?</h2><small>les plus anciennes en haut</small></div>';
     if (!aRepondre.length) {
@@ -256,11 +277,12 @@
       var fin = new Date(new Date(r.debut).getTime() + r.duree_min * 60e3);
       var c = cliente(r.cliente_id);
       return '<div class="rdv" data-action="rdv" data-id="' + r.id + '"><div class="rdv__heure">' + esc(hhmm(r.debut)) + "<small>" + esc(hhmm(fin)) + "</small></div>" +
-        '<article class="carte rdv__carte modalite-' + r.modalite + (fin < new Date() ? " passe" : "") + '"><p class="carte__nom">' + esc(nomRdv(r)) + "</p>" +
+        '<article class="carte rdv__carte modalite-' + r.modalite + (fin < new Date() ? " passe" : "") + (r.statut === "a_confirmer" ? " a-confirmer" : "") + '"><p class="carte__nom">' + esc(nomRdv(r)) + (r.statut === "a_confirmer" ? ' <span class="etiquette etiquette--confirmer">À confirmer</span>' : "") + "</p>" +
         '<p class="carte__sous">' + esc(r.soin || "Séance") + " · " + esc(MODALITES[r.modalite]) + (r.prix != null ? " · " + r.prix + " €" : "") + "</p>" +
         (c && c.telephone ? "" : "") + "</article></div>";
     }).join("");
-    h += '<div style="margin-top:16px"><button class="btn btn--plein btn--large" data-action="nouveau-rdv">Ajouter un rendez-vous</button></div>';
+    h += '<div class="menu-actions" style="margin-top:16px"><button class="btn btn--plein btn--large" data-action="nouveau-rdv">Ajouter un rendez-vous</button>' +
+      '<button class="btn btn--large" data-action="imprimer"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Télécharger ou imprimer (semaine, mois)</button></div>';
     return h;
   }
 
@@ -434,6 +456,7 @@
     feuille(
       '<div class="feuille__entete"><div><p class="discret" style="text-transform:capitalize">' + esc(dateLongue(r.debut)) + "</p><h2>" + esc(hhmm(r.debut)) + " – " + esc(hhmm(fin)) + "</h2></div>" +
       '<button class="rond" data-action="editer-rdv" data-id="' + id + '" aria-label="Modifier"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>' +
+      (r.statut === "a_confirmer" ? '<div class="encart encart--resa"><p><b>Réservé sur le site</b>, en attente de votre confirmation.</p><div class="rangee"><button class="btn btn--ok" data-action="valider-resa" data-id="' + id + '">Confirmer</button><button class="btn" data-action="refuser-resa" data-id="' + id + '">Refuser</button></div></div>' : "") +
       '<dl class="infos"><dt>Cliente</dt><dd>' + esc(nomRdv(r)) + "</dd><dt>Soin</dt><dd>" + esc(r.soin || "—") + "</dd><dt>Lieu</dt><dd>" + esc(MODALITES[r.modalite]) + "</dd><dt>Tarif</dt><dd>" + (r.prix != null ? r.prix + " €" : "—") + "</dd>" + (r.notes ? "<dt>Notes</dt><dd>" + esc(r.notes) + "</dd>" : "") + "</dl>" +
       (c && c.telephone ? '<div class="rangee"><button class="btn btn--wa" data-action="rappel" data-id="' + id + '">Envoyer le rappel</button><button class="btn" data-action="confirmer" data-id="' + id + '">Confirmer</button></div>' +
         '<div class="rangee"><button class="btn" data-action="fiche" data-id="' + c.id + '">Fiche de ' + esc(c.prenom) + '</button><a class="btn" href="tel:' + esc(c.telephone.replace(/\s/g, "")) + '">Appeler</a></div>' : "") +
@@ -542,6 +565,62 @@
     );
   }
 
+  /* ---------------- Impression du planning ---------------- */
+  function choixImpression() {
+    var l = lundi(etat.jour);
+    var P = [
+      ["jour", "Le jour choisi", dateLongue(etat.jour)],
+      ["semaine", "La semaine", "du " + fmt(l, { day: "numeric", month: "long" }) + " au " + fmt(ajouterJours(l, 6), { day: "numeric", month: "long" })],
+      ["mois", "Le mois", fmt(etat.jour, { month: "long", year: "numeric" })]
+    ];
+    feuille(
+      '<h2>Télécharger le <em>planning</em></h2><p class="discret">Choisissez la période. Pour garder un PDF sur l’iPhone : dans la fenêtre qui s’ouvre, touchez Partager puis « Enregistrer dans Fichiers ». Sur ordinateur : choisissez « Enregistrer au format PDF ».</p>' +
+      '<div class="menu-actions">' + P.map(function (p) { return '<button class="modele" data-p="' + p[0] + '"><b>' + p[1] + "</b><span>" + esc(p[2]) + "</span></button>"; }).join("") + "</div>" +
+      '<label class="choix-case"><input type="checkbox" id="i-tel" checked> Inclure les numéros de téléphone</label>',
+      function (x) {
+        x.querySelectorAll("[data-p]").forEach(function (b) {
+          b.onclick = function () { imprimer(b.dataset.p, x.querySelector("#i-tel").checked); };
+        });
+      }
+    );
+  }
+
+  function imprimer(periode, avecTel) {
+    var debut, fin, titre;
+    if (periode === "jour") { debut = debutJour(etat.jour); fin = ajouterJours(debut, 1); titre = dateLongue(debut); }
+    else if (periode === "semaine") { debut = lundi(etat.jour); fin = ajouterJours(debut, 7); titre = "Semaine du " + fmt(debut, { day: "numeric", month: "long" }) + " au " + fmt(ajouterJours(debut, 6), { day: "numeric", month: "long", year: "numeric" }); }
+    else { debut = new Date(etat.jour.getFullYear(), etat.jour.getMonth(), 1); fin = new Date(etat.jour.getFullYear(), etat.jour.getMonth() + 1, 1); titre = fmt(debut, { month: "long", year: "numeric" }); }
+    var liste = etat.rdv.filter(function (r) { var d = new Date(r.debut); return d >= debut && d < fin; })
+      .sort(function (a, b) { return new Date(a.debut) - new Date(b.debut); });
+    var total = liste.reduce(function (t, r) { return t + (r.prix || 0); }, 0);
+    var jours = [];
+    liste.forEach(function (r) {
+      var k = debutJour(r.debut).getTime();
+      var j = jours[jours.length - 1];
+      if (!j || j.k !== k) jours.push(j = { k: k, rdv: [] });
+      j.rdv.push(r);
+    });
+    var h = '<header><p class="i-sur">Marie Eve Lopez · Planning</p><h1>' + esc(titre) + "</h1>" +
+      "<p>" + liste.length + " rendez-vous" + (total ? " · " + total + " € prévus" : "") + " · imprimé le " + esc(fmt(new Date(), { day: "numeric", month: "long", year: "numeric" })) + "</p></header>";
+    if (!jours.length) h += '<p class="i-vide">Aucun rendez-vous sur cette période.</p>';
+    jours.forEach(function (j) {
+      h += '<section><h2>' + esc(dateLongue(j.k)) + "</h2><table class=\"" + (avecTel ? "avec-tel" : "sans-tel") + "\"><thead><tr><th>Heure</th><th>Cliente</th>" + (avecTel ? "<th>Téléphone</th>" : "") + "<th>Soin</th><th>Lieu</th><th>Tarif</th><th>Notes</th></tr></thead><tbody>" +
+        j.rdv.map(function (r) {
+          var c = cliente(r.cliente_id);
+          var f = new Date(new Date(r.debut).getTime() + r.duree_min * 60e3);
+          return "<tr><td class=\"i-h\">" + esc(hhmm(r.debut)) + "–" + esc(hhmm(f)) + "</td><td><b>" + esc(nomRdv(r)) + "</b></td>" +
+            (avecTel ? "<td>" + esc(c ? telAffiche(c.telephone) : "") + "</td>" : "") +
+            "<td>" + esc(r.soin || "") + (r.statut === "a_confirmer" ? " <i>(à confirmer)</i>" : "") + "</td><td>" + esc(MODALITES[r.modalite]) + "</td><td>" + (r.prix != null ? r.prix + " €" : "") + "</td><td>" + esc(r.notes || "") + "</td></tr>";
+        }).join("") + "</tbody></table></section>";
+    });
+    var zone = $("#impression");
+    zone.innerHTML = h;
+    var ancien = document.title;
+    document.title = "Planning " + titre;
+    fermer();
+    setTimeout(function () { window.print(); document.title = ancien; }, 300);
+  }
+
   function confirmer(texte, bouton, fn) {
     feuille('<h2>' + esc(texte) + '</h2><p class="discret">Cette action ne peut pas être annulée.</p><button class="btn btn--danger btn--large" id="ok">' + esc(bouton) + '</button><button class="btn btn--large" id="non">Garder</button>', function (x) {
       x.querySelector("#non").onclick = fermer;
@@ -583,6 +662,31 @@
           etat.rdv.forEach(function (r) { if (r.cliente_id === id) { r.cliente_id = null; r.nom_libre = nomComplet(c); } });
           sb.from("rendez_vous").update({ nom_libre: nomComplet(c) }).is("cliente_id", null).is("nom_libre", null).then(function () {});
           badge(); fermer(); afficher(); toast("Fiche supprimée.");
+        }).catch(oups);
+      });
+    },
+    imprimer: function () { choixImpression(); },
+    "valider-resa": function (id) {
+      sb.from("rendez_vous").update({ statut: "confirme" }).eq("id", id).select().single().then(function (y) {
+        if (y.error) throw y.error;
+        etat.rdv = etat.rdv.map(function (o) { return o.id === id ? y.data : o; });
+        var c = cliente(y.data.cliente_id);
+        if (c && c.statut === "a_repondre") majCliente(c.id, { statut: "ok" }).then(afficher).catch(oups);
+        fermer(); afficher();
+        if (c && c.telephone) choisirMessage(c.id, id, "Confirmer le rendez-vous");
+        else toast("Rendez-vous confirmé.");
+      }).catch(oups);
+    },
+    "refuser-resa": function (id) {
+      var r = etat.rdv.find(function (x) { return x.id === id; });
+      var c = r && cliente(r.cliente_id);
+      confirmer("Refuser ce créneau ?", "Refuser et libérer le créneau", function () {
+        sb.from("rendez_vous").delete().eq("id", id).then(function (y) {
+          if (y.error) throw y.error;
+          etat.rdv = etat.rdv.filter(function (x) { return x.id !== id; });
+          fermer(); afficher();
+          if (c && c.telephone) toast("Créneau libéré.", "Proposer une autre date", function () { choisirMessage(c.id, null, "Proposer un créneau"); });
+          else toast("Créneau libéré.");
         }).catch(oups);
       });
     },
@@ -650,6 +754,38 @@
     }).then(function (r) { if (r.error) throw r.error; });
   }
 
+  /* Réglages de la réservation en ligne (jours et heures proposés sur le site) */
+  var JOURS_SEM = [[1, "Lun"], [2, "Mar"], [3, "Mer"], [4, "Jeu"], [5, "Ven"], [6, "Sam"], [7, "Dim"]];
+  function blocResa() {
+    var g = etat.resa || { actif: true, jours: [1, 4], heures: ["10:00", "11:30", "14:00", "15:30", "17:00"], duree_min: 60, delai_h: 24, semaines: 6 };
+    return '<div class="section-titre" style="margin:6px 0 0"><h2>Réservation en ligne</h2></div>' +
+      '<div class="encart"><p>Les clientes choisissent un créneau sur le site ; il arrive ici « à confirmer ».</p></div>' +
+      '<label class="choix-case"><input type="checkbox" id="g-resa-actif"' + (g.actif ? " checked" : "") + "> Proposer des créneaux sur le site</label>" +
+      '<div><p class="aide" style="margin-bottom:6px">Jours proposés</p><div class="choix" id="g-resa-jours">' + JOURS_SEM.map(function (j) { return '<button type="button" data-j="' + j[0] + '" class="' + (g.jours.indexOf(j[0]) >= 0 ? "actif" : "") + '">' + j[1] + "</button>"; }).join("") + "</div></div>" +
+      '<label class="champ"><span>Heures de début (séparées par des virgules)</span><input id="g-resa-heures" value="' + esc(g.heures.join(", ")) + '" placeholder="10:00, 14:00"></label>' +
+      '<div class="ligne"><label class="champ"><span>Durée (min)</span><input type="number" id="g-resa-duree" min="15" max="240" step="5" value="' + g.duree_min + '"></label>' +
+      '<label class="champ"><span>Réserver au moins (h) avant</span><input type="number" id="g-resa-delai" min="0" max="336" value="' + g.delai_h + '"></label></div>' +
+      '<button class="btn btn--plein btn--large" id="g-resa-ok" type="button">Enregistrer les créneaux</button>';
+  }
+  function lierResa(x) {
+    x.querySelectorAll("#g-resa-jours button").forEach(function (b) { b.onclick = function () { b.classList.toggle("actif"); }; });
+    x.querySelector("#g-resa-ok").onclick = function () {
+      var heures = x.querySelector("#g-resa-heures").value.split(/[,;\s]+/).map(function (h) {
+        var m = h.replace("h", ":").match(/^(\d{1,2})(?::(\d{2}))?$/); if (!m) return null;
+        var hh = Number(m[1]), mm = Number(m[2] || 0); if (hh > 23 || mm > 59) return null;
+        return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
+      }).filter(Boolean).filter(function (h, i, a) { return a.indexOf(h) === i; }).sort();
+      var jours = Array.prototype.map.call(x.querySelectorAll("#g-resa-jours button.actif"), function (b) { return Number(b.dataset.j); });
+      if (!heures.length || !jours.length) { toast("Choisissez au moins un jour et une heure."); return; }
+      var champs = { owner: etat.user.id, actif: x.querySelector("#g-resa-actif").checked, jours: jours, heures: heures.slice(0, 16),
+        duree_min: Math.min(240, Math.max(15, Number(x.querySelector("#g-resa-duree").value) || 60)),
+        delai_h: Math.min(336, Math.max(0, Number(x.querySelector("#g-resa-delai").value) || 0)), updated_at: new Date().toISOString() };
+      sb.from("reglages_reservation").upsert(champs, { onConflict: "owner" }).select().single().then(function (y) {
+        if (y.error) throw y.error; etat.resa = y.data; toast("Créneaux enregistrés ✓");
+      }).catch(oups);
+    };
+  }
+
   function reglages() {
     var e = etatNotifs();
     var bloc;
@@ -660,12 +796,14 @@
     else bloc = '<div class="encart"><p>Recevez un résumé chaque matin, une alerte quand une cliente attend depuis trop longtemps, et un rappel avant chaque rendez-vous.</p></div><button class="btn btn--plein btn--large" id="g-activer">Activer les notifications</button>';
     feuille(
       "<h2>Réglages</h2>" + bloc +
+      blocResa() +
       '<dl class="infos"><dt>Compte</dt><dd>' + esc(etat.user ? etat.user.email : "") + "</dd><dt>Clientes</dt><dd>" + etat.clientes.length + "</dd><dt>Rendez-vous</dt><dd>" + etat.rdv.length + "</dd></dl>" +
       '<a class="btn btn--large" href="/" target="_blank" rel="noopener">Voir le site</a>' +
       '<button class="btn btn--danger btn--large" id="g-deco">Se déconnecter</button>',
       function (x) {
         var a = x.querySelector("#g-activer") || x.querySelector("#g-reabo");
         if (a) a.onclick = function () { a.disabled = true; activerNotifs().then(function () { toast("Notifications activées ✓"); reglages(); }).catch(function (err) { a.disabled = false; toast(err && err.message === "refus" ? "Notifications refusées." : "Impossible d’activer les notifications."); console.error(err); }); };
+        lierResa(x);
         x.querySelector("#g-deco").onclick = function () { sb.auth.signOut().then(function () { location.reload(); }); };
       }
     );
