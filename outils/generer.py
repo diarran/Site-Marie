@@ -29,7 +29,9 @@ OEIL = icone('<path d="M3 16c4-6 8.5-9 13-9s9 3 13 9c-4 6-8.5 9-13 9S7 22 3 16z"
 LUNE = icone('<path d="M21 4.5A12 12 0 1 0 27.5 21 10 10 0 0 1 21 4.5z"/>')
 ETOILE = icone('<path d="M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z"/>')
 
-NAV = [("index.html","Accueil"),("soins.html","Les soins"),("a-propos.html","À propos"),("formations.html","Formations"),("contact.html","Contact")]
+# La boutique de formations n’est pas encore publique : la page existe (non référencée),
+# mais elle n’est liée que depuis l’espace privé de Marie Eve (/espace/).
+NAV = [("index.html","Accueil"),("soins.html","Les soins"),("a-propos.html","À propos"),("contact.html","Contact")]
 
 SOINS = [
   # SOINS : d'après Nj (1er déc. 2026). (nom, durée, lieu, texte, points). Tarifs : 80 €, sauf déprogrammation de magie 100 €.
@@ -87,7 +89,7 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
-<meta name="description" content="{description}">
+<meta name="description" content="{description}">{'\n<meta name="robots" content="noindex, nofollow">' if id_=="formations" else ""}
 <meta name="theme-color" content="#FBF8F4">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icones/icone.svg" type="image/svg+xml">
@@ -163,6 +165,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
   <p>À Brunoy et à distance, partout dans le monde</p>
   <nav class="menu-mobile__langues" aria-label="Choisir la langue">{choix_mob}</nav>
   <button class="lien-appli" type="button" data-installer hidden>Installer l’application</button>
+  <button class="musique-menu" type="button" aria-pressed="false" aria-label="Lancer la musique d’ambiance"><span class="musique__barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="musique-menu__texte">Musique d’ambiance</span><span class="musique-menu__interrupteur" aria-hidden="true"><i></i></span></button>
 </div>
 
 <main id="contenu" data-page="{id_}">
@@ -813,7 +816,7 @@ mentions = f'''
     <h2>Avertissement</h2>
     <p>Les soins énergétiques et la guidance proposés sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
     <h2>Musique</h2>
-    <p>Musique d’ambiance : « Harpe de cristal 02 », Anne-Laure Glannaz. Elle ne démarre que si vous l’activez avec le bouton « Musique ».</p>
+    <p>Musique d’ambiance : « Harpe de cristal 02 », Anne-Laure Glannaz. Elle démarre doucement dès votre premier geste sur la page ; vous pouvez la couper à tout moment avec le bouton « Musique » ou dans le menu.</p>
     <h2>Propriété intellectuelle</h2>
     <p>Les textes, visuels et éléments graphiques de ce site sont la propriété de Marie Eve Lopez, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
   </div>

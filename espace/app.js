@@ -799,6 +799,7 @@
       blocResa() +
       '<dl class="infos"><dt>Compte</dt><dd>' + esc(etat.user ? etat.user.email : "") + "</dd><dt>Clientes</dt><dd>" + etat.clientes.length + "</dd><dt>Rendez-vous</dt><dd>" + etat.rdv.length + "</dd></dl>" +
       '<a class="btn btn--large" href="/" target="_blank" rel="noopener">Voir le site</a>' +
+      '<a class="btn btn--large" href="/formations.html" target="_blank" rel="noopener">Boutique de formations (aperçu privé)</a>' +
       '<button class="btn btn--danger btn--large" id="g-deco">Se déconnecter</button>',
       function (x) {
         var a = x.querySelector("#g-activer") || x.querySelector("#g-reabo");

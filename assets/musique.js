@@ -1,9 +1,10 @@
 /* ==========================================================================
    Marie Eve Lopez — musique d'ambiance
    « Harpe de cristal 02 », Anne-Laure Glannaz (assets/audio).
-   Les navigateurs interdisent la lecture automatique : la musique démarre
-   seulement quand le visiteur touche le bouton « Musique ». Son choix est
-   retenu ; s'il l'avait activée, elle reprend à sa première interaction.
+   Activée par défaut. Les navigateurs interdisent le son avant tout geste du
+   visiteur : elle démarre donc à sa première interaction (toucher, clic,
+   touche). S'il la coupe, son choix est retenu. Commandes : bouton flottant
+   (ordinateur) et interrupteur en bas du menu (téléphone).
    L'élément audio vit hors du contenu : il continue pendant la navigation.
    ========================================================================== */
 window.Musique = (function () {
@@ -12,10 +13,10 @@ window.Musique = (function () {
   var VOLUME = 0.38;
   var CLE = "me-musique";
   var audio = null, actif = false, fondu = null;
-  var btn = document.querySelector(".musique");
+  var btns = Array.prototype.slice.call(document.querySelectorAll(".musique, .musique-menu"));
 
   function memoriser(v) { try { localStorage.setItem(CLE, v ? "1" : "0"); } catch (e) {} }
-  function souhaite() { try { return localStorage.getItem(CLE) === "1"; } catch (e) { return false; } }
+  function souhaite() { try { return localStorage.getItem(CLE) !== "0"; } catch (e) { return true; } }
 
   function creer() {
     if (audio) return audio;
@@ -40,11 +41,11 @@ window.Musique = (function () {
   }
 
   function annoncer() {
-    if (btn) {
+    btns.forEach(function (btn) {
       btn.setAttribute("aria-pressed", actif ? "true" : "false");
       btn.setAttribute("aria-label", actif ? t("couperMusique") : t("lancerMusique"));
       btn.classList.toggle("joue", actif);
-    }
+    });
     var ev;
     try { ev = new CustomEvent("musique", { detail: { actif: actif } }); }
     catch (e) { ev = document.createEvent("CustomEvent"); ev.initCustomEvent("musique", false, false, { actif: actif }); }
@@ -65,20 +66,20 @@ window.Musique = (function () {
   }
   function basculer() { if (actif) pause(); else jouer(); }
 
-  if (btn) btn.addEventListener("click", function (e) { e.stopPropagation(); basculer(); });
+  btns.forEach(function (btn) { btn.addEventListener("click", function (e) { e.stopPropagation(); basculer(); }); });
 
-  /* Il avait choisi la musique lors d'une visite précédente : elle reprend
-     dès qu'il touche la page (seul moment où le navigateur l'autorise). */
+  /* Musique voulue (par défaut, ou choisie lors d'une visite précédente) :
+     elle démarre dès qu'il touche la page (seul moment autorisé). */
   if (souhaite()) {
-    if (btn) btn.classList.add("attend");
+    btns.forEach(function (btn) { btn.classList.add("attend"); });
     var reprise = function (e) {
-      if (e && e.target && e.target.closest && e.target.closest(".musique, .outil--son")) return nettoyer();
+      if (e && e.target && e.target.closest && e.target.closest(".musique, .musique-menu, .outil--son")) return nettoyer();
       nettoyer();
       if (!actif && souhaite()) jouer();
     };
     var nettoyer = function () {
       ["pointerdown", "keydown", "touchstart"].forEach(function (t) { document.removeEventListener(t, reprise, true); });
-      if (btn) btn.classList.remove("attend");
+      btns.forEach(function (btn) { btn.classList.remove("attend"); });
     };
     ["pointerdown", "keydown", "touchstart"].forEach(function (t) { document.addEventListener(t, reprise, true); });
   }
