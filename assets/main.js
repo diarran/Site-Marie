@@ -19,10 +19,13 @@ window.Site = (function () {
   function lienWhatsApp(message) {
     return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
   }
-  function messageSoin(soin) {
-    var base = "Bonjour Marie Eve, je vous contacte depuis votre site. ";
-    if (soin) return base + "Je souhaiterais prendre rendez-vous pour le soin « " + soin + " ». Quelles sont vos disponibilités ?";
-    return base + "Je souhaiterais prendre rendez-vous. Quelles sont vos disponibilités ?";
+  function demande(soin) { return soin ? t("rdvSoin").replace("{soin}", soin) : t("rdvLibre"); }
+  function messageSoin(soin) { return t("bonjour") + " " + demande(soin); }
+  var NOMS_LANGUES = { en: "anglais", es: "espagnol", pt: "portugais" };
+  /* Nom français d'un soin (l'espace de Marie Eve reste en français). */
+  function soinFr(nom) {
+    var L = window.SOINS_LANGUES, i = (window.SOINS || []).map(function (s) { return s.nom; }).indexOf(nom);
+    return L && L.fr && i >= 0 ? L.fr[i].nom : nom;
   }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function chiffres(t) { return String(t || "").replace(/[^0-9]/g, ""); }
@@ -57,19 +60,19 @@ window.Site = (function () {
     fen.innerHTML =
       '<div class="contact-rapide__fond" data-cr-fermer></div>' +
       '<form class="contact-rapide__boite" novalidate data-lenis-prevent>' +
-      '<button class="modale__fermer" type="button" data-cr-fermer aria-label="Fermer">×</button>' +
-      '<span class="surtitre">Avant d’ouvrir WhatsApp</span>' +
-      '<h2 id="cr-titre">Faisons <em>connaissance</em></h2>' +
-      '<p class="contact-rapide__intro">Laissez vos coordonnées : Marie Eve les retrouve dans son agenda et ne risque pas d’oublier de vous répondre.</p>' +
+      '<button class="modale__fermer" type="button" data-cr-fermer aria-label="' + t("fermer") + '">×</button>' +
+      '<span class="surtitre">' + t("crSurtitre") + "</span>" +
+      '<h2 id="cr-titre">' + t("crTitre") + "</h2>" +
+      '<p class="contact-rapide__intro">' + t("crIntro") + "</p>" +
       '<div class="champs-2">' +
-      '<div class="champ champ--flottant"><input id="cr-prenom" autocomplete="given-name" required placeholder=" "><label for="cr-prenom">Prénom *</label><i class="champ__ligne"></i><div class="msg">Indiquez votre prénom.</div></div>' +
-      '<div class="champ champ--flottant"><input id="cr-nom" autocomplete="family-name" required placeholder=" "><label for="cr-nom">Nom *</label><i class="champ__ligne"></i><div class="msg">Indiquez votre nom.</div></div>' +
+      '<div class="champ champ--flottant"><input id="cr-prenom" autocomplete="given-name" required placeholder=" "><label for="cr-prenom">' + t("prenom") + ' *</label><i class="champ__ligne"></i><div class="msg">' + t("errPrenom") + "</div></div>" +
+      '<div class="champ champ--flottant"><input id="cr-nom" autocomplete="family-name" required placeholder=" "><label for="cr-nom">' + t("nom") + ' *</label><i class="champ__ligne"></i><div class="msg">' + t("errNom") + "</div></div>" +
       "</div>" +
-      '<div class="champ champ--flottant"><input id="cr-tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="cr-tel">Téléphone (WhatsApp) *</label><i class="champ__ligne"></i><div class="msg">Indiquez un numéro valide.</div></div>' +
-      '<div class="champ"><label for="cr-soin">Soin souhaité</label><select id="cr-soin"><option value="">Je ne sais pas encore</option></select><i class="champ__ligne"></i></div>' +
-      '<div class="champ champ--flottant"><textarea id="cr-message" placeholder=" "></textarea><label for="cr-message">Votre message</label><i class="champ__ligne"></i></div>' +
-      '<button class="bouton bouton--wa contact-rapide__envoyer" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg><span>Envoyer sur WhatsApp</span></button>' +
-      '<p class="note">Vous préférez choisir vous-même un créneau&nbsp;? <a href="contact.html#reserver" data-lien data-cr-fermer>Réserver en ligne</a></p>' +
+      '<div class="champ champ--flottant"><input id="cr-tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="cr-tel">' + t("telWhatsApp") + ' *</label><i class="champ__ligne"></i><div class="msg">' + t("errTel") + "</div></div>" +
+      '<div class="champ"><label for="cr-soin">' + t("soin") + '</label><select id="cr-soin"><option value="">' + t("jeNeSaisPas") + '</option></select><i class="champ__ligne"></i></div>' +
+      '<div class="champ champ--flottant"><textarea id="cr-message" placeholder=" "></textarea><label for="cr-message">' + t("votreMessage") + '</label><i class="champ__ligne"></i></div>' +
+      '<button class="bouton bouton--wa contact-rapide__envoyer" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2z"/></svg><span>' + t("envoyerWa") + "</span></button>" +
+      '<p class="note">' + t("crCreneau") + ' <a href="contact.html#reserver" data-lien data-cr-fermer>' + t("reserverEnLigne") + "</a></p>" +
       "</form>";
     document.body.appendChild(fen);
     var sel = fen.querySelector("#cr-soin");
@@ -93,7 +96,7 @@ window.Site = (function () {
     fen.querySelector("#cr-tel").value = m.telephone || fen.querySelector("#cr-tel").value;
     var sel = fen.querySelector("#cr-soin");
     sel.value = soin && SOINS().indexOf(soin) >= 0 ? soin : "";
-    fen.querySelector("#cr-message").value = message || (soin ? "Je souhaiterais prendre rendez-vous pour le soin « " + soin + " ». Quelles sont vos disponibilités ?" : "Je souhaiterais prendre rendez-vous. Quelles sont vos disponibilités ?");
+    fen.querySelector("#cr-message").value = message || demande(soin);
     fen.querySelectorAll(".champ").forEach(function (c) { c.classList.remove("erreur"); });
     fen.classList.add("ouverte");
     fen.setAttribute("aria-hidden", "false");
@@ -126,12 +129,13 @@ window.Site = (function () {
     if (manque) { manque.focus(); return; }
     var d = { prenom: v("cr-prenom"), nom: v("cr-nom"), telephone: v("cr-tel"), soin: v("cr-soin"), message: v("cr-message") };
     try { localStorage.setItem(MEMO, JSON.stringify({ prenom: d.prenom, nom: d.nom, telephone: d.telephone })); } catch (x) {}
-    enregistrer({ prenom: d.prenom, nom: d.nom, telephone: d.telephone, soin: d.soin, message: "Message WhatsApp depuis le site :\n" + (d.message || "(sans message)") });
-    var texte = ["Bonjour Marie Eve, je vous contacte depuis votre site.", "", d.message, "", d.prenom + " " + d.nom + (d.soin ? " · " + d.soin : "")].join("\n");
+    enregistrer({ prenom: d.prenom, nom: d.nom, telephone: d.telephone, soin: d.soin ? soinFr(d.soin) : "",
+      message: (NOMS_LANGUES[LANGUE] ? "Langue\u00a0: " + NOMS_LANGUES[LANGUE] + "\n" : "") + "Message WhatsApp depuis le site :\n" + (d.message || "(sans message)") });
+    var texte = [t("bonjour"), "", d.message, "", d.prenom + " " + d.nom + (d.soin ? " · " + d.soin : "")].join("\n");
     /* WhatsApp s'ouvre tout de suite (sinon le navigateur bloque la fenêtre). */
     ouvrirLien(lienWhatsApp(texte));
     fermer();
-    if (window.Experience) Experience.notifier("Merci " + d.prenom, "Vos coordonnées sont transmises. WhatsApp s’ouvre : il ne reste qu’à envoyer le message.");
+    if (window.Experience) Experience.notifier(t("merciPrenom").replace("{prenom}", d.prenom), t("crMerciTexte"));
   }
 
   /* Tous les liens [data-wa] et [data-wa-texte] passent par la petite fenêtre.
@@ -139,7 +143,7 @@ window.Site = (function () {
   function relierWhatsApp(racine) {
     (racine || document).querySelectorAll("[data-wa], [data-wa-texte]").forEach(function (b) {
       var texte = b.getAttribute("data-wa-texte");
-      b.href = lienWhatsApp(texte || messageSoin(b.getAttribute("data-wa")));
+      b.href = lienWhatsApp(texte ? t("bonjour") + " " + t(texte) : messageSoin(b.getAttribute("data-wa")));
       b.target = "_blank";
       b.rel = "noopener";
       if (b.dataset.crPret) return;
@@ -147,10 +151,30 @@ window.Site = (function () {
       b.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
-        ouvrir(b.getAttribute("data-wa") || "", texte ? texte.replace(/^Bonjour Marie Eve, (.)/, function (m, c) { return c.toUpperCase(); }) : "", b);
+        ouvrir(b.getAttribute("data-wa") || "", texte ? t(texte) : "", b);
       });
     });
   }
+
+  /* Sélecteur de langue : menu déroulant dans l'en-tête, choix mémorisé */
+  function langues() {
+    var bloc = document.querySelector(".langues");
+    if (bloc) {
+      var btn = bloc.querySelector(".outil--langue");
+      var ouvrir = function (o) { bloc.classList.toggle("ouvert", o); btn.setAttribute("aria-expanded", o ? "true" : "false"); };
+      btn.addEventListener("click", function (e) { e.stopPropagation(); ouvrir(!bloc.classList.contains("ouvert")); });
+      document.addEventListener("click", function (e) { if (!bloc.contains(e.target)) ouvrir(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") ouvrir(false); });
+    }
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[data-langue]");
+      if (!a) return;
+      try { localStorage.setItem("me-langue", a.getAttribute("data-langue")); } catch (x) {}
+      var f = location.pathname.split("/").pop() || "index.html";
+      a.href = a.getAttribute("href").replace(/[\w-]+\.html$/, f) + location.hash;
+    }, true);
+  }
+  langues();
 
   function initPage(racine) {
     relierWhatsApp(racine);

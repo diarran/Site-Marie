@@ -10,7 +10,7 @@ window.Scene3D = (function () {
     if (chargement) return chargement;
     chargement = new Promise(function (ok, ko) {
       var s = document.createElement("script");
-      s.src = "assets/vendor/three.min.js";
+      s.src = (window.RACINE || "") + "assets/vendor/three.min.js";
       s.onload = function () { ok(window.THREE); };
       s.onerror = ko;
       document.head.appendChild(s);

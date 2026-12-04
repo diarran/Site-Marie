@@ -1,8 +1,15 @@
-"""Génère les 4 pages HTML du site à partir de ce fichier.
+"""Génère les pages HTML du site (français à la racine, anglais, espagnol et portugais dans en/, es/, pt/).
 Usage : python3 outils/generer.py (depuis la racine du dépôt).
 Le contenu (soins, textes, communes) se modifie ici, puis on relance le script."""
-import pathlib, math, json, re
+import pathlib, math, json, re, sys
 OUT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from traductions import TR, GARDER
+
+# Langues du site : le français est à la racine, les autres dans /en/, /es/, /pt/.
+# Les textes se traduisent dans outils/traductions.py (une ligne par phrase française).
+LANGUES = [("fr","fr","fr_FR","Français"),("en","en","en_GB","English"),("es","es","es_ES","Español"),("pt","pt-BR","pt_BR","Português")]
+DOMAINE = "https://marie-eve-two.vercel.app"
 WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.42 1.32-1.95 1.36-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.94-4.69-4.12-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34.18 0 .36 0 .52.01.17.01.39-.06.61.47.23.55.77 1.9.84 2.04.07.14.11.3.02.48-.09.18-.14.29-.27.45-.14.16-.29.36-.41.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.9 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.22.61-.13.25.09 1.59.75 1.86.89.27.14.45.2.52.32.07.11.07.66-.17 1.34z"/></svg>'
 
 def wa(label="Prendre rendez-vous sur WhatsApp", soin="", cls="bouton bouton--wa", curseur="WhatsApp"):
@@ -60,13 +67,22 @@ FILTRES = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 
 LOGO = '''<svg class="volets__logo" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path d="M30 84V38l18 30 18-30v46"/><path d="M90 38H74v46h16M74 61h13M80 28l6-6"/></svg>'''
 
-def page(id_, fichier, titre, description, corps):
+def page(id_, fichier, titre, description, corps, lang="fr"):
     liens = "\n".join(
         f'      <a href="{h}" data-lien{" aria-current=\"page\"" if h==fichier else ""}><span class="roule"><span>{t}</span><span>{t}</span></span></a>' for h,t in NAV)
     liens_mob = "\n".join(f'  <a href="{h}" data-lien{" aria-current=\"page\"" if h==fichier else ""}><span>{t}</span></a>' for h,t in NAV)
     pied_liens = "".join(f'<li><a href="{h}" data-lien>{t}</a></li>' for h,t in NAV)
+    code_html = next(l[1] for l in LANGUES if l[0]==lang)
+    locale = next(l[2] for l in LANGUES if l[0]==lang)
+    def vers(cible):  # lien vers la même page dans une autre langue
+        if lang == "fr": return (f"{cible}/" if cible!="fr" else "") + fichier
+        return ("../" if cible=="fr" else f"../{cible}/") + fichier
+    alternates = "\n".join(f'<link rel="alternate" hreflang="{l[1]}" href="{DOMAINE}/{"" if l[0]=="fr" else l[0]+"/"}{fichier}">' for l in LANGUES)
+    choix = "".join(f'<li><a href="{vers(l[0])}" hreflang="{l[1]}" lang="{l[1]}" data-langue="{l[0]}"{" aria-current=\"true\"" if l[0]==lang else ""}><b>{l[0].upper()}</b>{l[3]}</a></li>' for l in LANGUES)
+    choix_mob = "".join(f'<a href="{vers(l[0])}" hreflang="{l[1]}" lang="{l[1]}" data-langue="{l[0]}"{" aria-current=\"true\"" if l[0]==lang else ""}>{l[0].upper()}</a>' for l in LANGUES)
+    redirection = "" if lang != "fr" else 'try{if(!localStorage.getItem("me-langue")){var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();if(/^(en|es|pt)$/.test(n)&&!/bot|crawl|spider/i.test(navigator.userAgent)){location.replace(n+"/"+(location.pathname.split("/").pop()||"index.html")+location.hash);}}}catch(e){}\n'
     return f'''<!DOCTYPE html>
-<html lang="fr" class="sans-js" data-theme="clair">
+<html lang="{code_html}" class="sans-js" data-theme="clair">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -76,13 +92,15 @@ def page(id_, fichier, titre, description, corps):
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="{locale}">
+{alternates}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script>
-(function(d){{d.classList.remove("sans-js");
+window.RACINE="{"" if lang=="fr" else "../"}";
+{redirection}(function(d){{d.classList.remove("sans-js");
 var calme=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!calme)d.classList.add("js-anim");
 try{{var t=localStorage.getItem("me-theme");if(t)d.setAttribute("data-theme",t);
@@ -120,6 +138,10 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
       <span class="menu__indic" aria-hidden="true"></span>
     </nav>
     <div class="outils">
+      <div class="langues" data-curseur="Langue">
+        <button class="outil outil--langue" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Choisir la langue">{lang.upper()}</button>
+        <ul class="langues__liste">{choix}</ul>
+      </div>
       <button class="outil outil--theme" type="button" aria-label="Changer de mode clair ou sombre" data-curseur="Mode"><svg class="soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="lune" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
       <button class="outil outil--son" type="button" aria-pressed="false" aria-label="Activer les sons" data-curseur="Son"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path class="onde-son" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
       {wa("Rendez-vous", cls="bouton bouton--wa bouton--entete")}
@@ -132,6 +154,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
 {liens_mob}
   {wa("Prendre rendez-vous")}
   <p>À Brunoy et à distance, partout dans le monde</p>
+  <nav class="menu-mobile__langues" aria-label="Choisir la langue">{choix_mob}</nav>
 </div>
 
 <main id="contenu" data-page="{id_}">
@@ -157,6 +180,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
         <li>De préférence sur WhatsApp</li>
         <li>À Brunoy ou à distance</li>
         <li><a href="contact.html#reserver" data-lien>Réserver en ligne</a></li>
+        <li>Par e-mail : <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
         <li><a href="contact.html" data-lien>Écrire un message</a></li>
       </ul>
     </div>
@@ -182,6 +206,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/split-type.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/langues.js"></script>
 <script src="assets/soins-data.js"></script>
 <script src="assets/formations-data.js"></script>
 <script src="assets/main.js"></script>
@@ -528,7 +553,7 @@ apropos = f'''
 '''
 
 # ---------------------------------------------------------------- CONTACT
-options = "".join(f'<option>{s[0]}</option>' for s in SOINS)
+options = "".join(f'<option value="{s[0]}">{s[0]}</option>' for s in SOINS)
 OK = '<svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 contact = f'''
 <section class="ouverture ouverture--page" data-repere="Contact">
@@ -610,11 +635,11 @@ contact = f'''
         </div>
         <div class="champ"><span class="champ__titre">Les jours qui m’arrangent</span>
           <div class="pastilles pastilles--multi" data-dispos-jours>
-            <button type="button" aria-pressed="false">Lundi</button><button type="button" aria-pressed="false">Mardi</button><button type="button" aria-pressed="false">Mercredi</button><button type="button" aria-pressed="false">Jeudi</button><button type="button" aria-pressed="false">Vendredi</button><button type="button" aria-pressed="false">Samedi</button>
+            <button type="button" aria-pressed="false" data-fr="lundi">Lundi</button><button type="button" aria-pressed="false" data-fr="mardi">Mardi</button><button type="button" aria-pressed="false" data-fr="mercredi">Mercredi</button><button type="button" aria-pressed="false" data-fr="jeudi">Jeudi</button><button type="button" aria-pressed="false" data-fr="vendredi">Vendredi</button><button type="button" aria-pressed="false" data-fr="samedi">Samedi</button>
           </div></div>
         <div class="champ"><span class="champ__titre">Plutôt…</span>
           <div class="pastilles pastilles--multi" data-dispos-moments>
-            <button type="button" aria-pressed="false">Le matin</button><button type="button" aria-pressed="false">L’après-midi</button><button type="button" aria-pressed="false">En fin de journée</button>
+            <button type="button" aria-pressed="false" data-fr="le matin">Le matin</button><button type="button" aria-pressed="false" data-fr="l’après-midi">L’après-midi</button><button type="button" aria-pressed="false" data-fr="en fin de journée">En fin de journée</button>
           </div></div>
         <div class="champ champ--flottant"><textarea id="d-precisions" name="precisions" placeholder=" "></textarea><label for="d-precisions">Précisions (ex. à partir du 15, plutôt en visio…)</label><i class="champ__ligne"></i></div>
         <p class="resa__erreur" data-resa-erreur hidden></p>
@@ -643,6 +668,7 @@ contact = f'''
       </div>
       <ul class="coordonnees">
         <li data-r="droite"><strong>Rendez-vous</strong>En ligne sur cette page, ou sur WhatsApp</li>
+        <li data-r="droite"><strong>E-mail</strong><a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
         <li data-r="droite"><strong>Jours de consultation</strong>Le lundi et le jeudi, sur rendez-vous</li>
         <li data-r="droite"><strong>Lieu des séances</strong>Chez moi, à Brunoy (Essonne). Je ne me déplace pas à domicile.</li>
         <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance. La DTMA et l’hypnose régressive se font uniquement en présentiel.</li>
@@ -733,7 +759,7 @@ formations = f'''
   <div class="conteneur etroit">
     <h2 data-titre>Être prévenu <em>de l’ouverture</em></h2>
     <p class="chapeau" data-r="monte">Écrivez-moi sur WhatsApp : je vous envoie un message dès que les formations sont disponibles.</p>
-    <div class="actions" data-r="zoom"><a class="bouton bouton--wa" href="contact.html" data-wa-texte="Bonjour Marie Eve, je souhaite être prévenu(e) de l’ouverture de vos formations vidéo." data-curseur="WhatsApp" data-aimant>{WA_ICON}<span class="roule"><span>Me prévenir sur WhatsApp</span><span>Me prévenir sur WhatsApp</span></span></a></div>
+    <div class="actions" data-r="zoom"><a class="bouton bouton--wa" href="contact.html" data-wa-texte="prevenirFormations" data-curseur="WhatsApp" data-aimant>{WA_ICON}<span class="roule"><span>Me prévenir sur WhatsApp</span><span>Me prévenir sur WhatsApp</span></span></a></div>
   </div>
 </section>
 
@@ -766,13 +792,13 @@ mentions = f'''
     <p>Marie Eve Lopez, entrepreneuse individuelle.<br>
     SIRET : 525 164 141 00018<br>
     Siège : Brunoy (91800), Essonne. <!-- >>> ADRESSE : la loi demande l'adresse de l'éditrice ; à compléter avec son accord (adresse complète ou domiciliation) -->
-    <br>Contact : par WhatsApp, via les boutons du site.<br>
+    <br>Contact : par WhatsApp, via les boutons du site, ou par e-mail à <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a>.<br>
     Directrice de la publication : Marie Eve Lopez.</p>
     <h2>Hébergement</h2>
     <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. vercel.com</p>
     <h2>Données personnelles</h2>
     <p>Lorsque vous réservez un créneau, indiquez vos disponibilités ou laissez vos coordonnées avant d’ouvrir WhatsApp, votre prénom, votre nom, votre numéro de téléphone, le soin souhaité, le créneau choisi ou vos disponibilités et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
-    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp ou à <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
     <p>Les boutons WhatsApp ouvrent ensuite WhatsApp avec votre message prêt à envoyer ; les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
     <h2>Avertissement</h2>
     <p>Les soins énergétiques et la guidance proposés sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
@@ -792,10 +818,46 @@ pages = [
   ("mentions","mentions-legales.html","Mentions légales — Marie Eve Lopez","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
   ("contact","contact.html","Contact et rendez-vous — Marie Eve Lopez","Réserver un créneau en ligne le lundi ou le jeudi, ou prendre rendez-vous sur WhatsApp, pour une séance à Brunoy ou à distance.",contact),
 ]
-for id_,f,t,d,c in pages:
-    (OUT/f).write_text(re.sub(r" ([?!:;»])(?=[^<>]*<)", " \\1", page(id_,f,t,d,c)), encoding="utf-8")
+COMMENTAIRE = re.compile(r"<!--.*?-->", re.S)
+TEXTE = re.compile(r">([^<]+)<")
+ATTRIBUT = re.compile(r'\b(aria-label|data-curseur|data-repere|data-mots|data-wa|data-suffixe|content|alt|title)="([^"]*)"')
+manquants = []
 
-# Données des soins pour la fenêtre de détail
-(OUT/"assets"/"soins-data.js").write_text("window.SOINS = " + json.dumps([{"nom":s[0],"duree":s[1],"lieu":s[2],"texte":s[3],"points":s[4],"tarif":("100 €" if "magie" in s[0] else "80 €")} for s in SOINS], ensure_ascii=False) + ";\n", encoding="utf-8")
-(OUT/"assets"/"formations-data.js").write_text("window.FORMATIONS = " + json.dumps([{"titre":f[0],"sous":f[1],"niveau":f[2],"nb":f[3],"duree":f[4],"prix":f[5],"teinte":f[6],"lecons":f[7]} for f in FORMATIONS], ensure_ascii=False) + ";\n", encoding="utf-8")
+def t(lang, fr):
+    """Traduit une phrase française (telle qu'elle est écrite dans ce fichier)."""
+    cle = fr.strip()
+    if lang == "fr" or not re.search(r"[A-Za-zÀ-ÿ]", cle) or cle in GARDER: return fr
+    if cle not in TR:
+        if cle not in manquants: manquants.append(cle)
+        return fr
+    return fr.replace(cle, TR[cle][["en","es","pt"].index(lang)])
+
+def traduire(html, lang):
+    if lang == "fr": return html
+    html = COMMENTAIRE.sub("", html)
+    morceaux = re.split(r"(<script>.*?</script>)", html, flags=re.S)
+    for i in range(0, len(morceaux), 2):
+        m = TEXTE.sub(lambda x: ">" + t(lang, x.group(1)) + "<", morceaux[i])
+        m = ATTRIBUT.sub(lambda x: f'{x.group(1)}="{t(lang, x.group(2))}"', m)
+        morceaux[i] = re.sub(r'(href|src)="assets/', r'\1="../assets/', m)
+    return "".join(morceaux)
+
+for lang, *_ in LANGUES:
+    dossier = OUT if lang == "fr" else OUT / lang
+    dossier.mkdir(exist_ok=True)
+    for id_,f,ti,d,c in pages:
+        html = traduire(page(id_,f,ti,d,c,lang), lang)
+        if lang == "fr": html = re.sub(r" ([?!:;»])(?=[^<>]*<)", " \\1", html)
+        (dossier/f).write_text(html, encoding="utf-8")
+
+# Données des soins pour la fenêtre de détail, dans chaque langue
+donnees = {l[0]: [{"nom":t(l[0],s[0]),"duree":t(l[0],s[1]),"lieu":t(l[0],s[2]),"texte":t(l[0],s[3]),"points":[t(l[0],p) for p in s[4]],"tarif":("100 €" if "magie" in s[0] else "80 €")} for s in SOINS] for l in LANGUES}
+(OUT/"assets"/"soins-data.js").write_text("window.SOINS_LANGUES = " + json.dumps(donnees, ensure_ascii=False) + ";\nwindow.SOINS = window.SOINS_LANGUES[(document.documentElement.lang || \"fr\").slice(0, 2)] || window.SOINS_LANGUES.fr;\n", encoding="utf-8")
+# Formations (boutique, maquette), dans chaque langue
+forma = {l[0]: [{"titre":t(l[0],f[0]),"sous":t(l[0],f[1]),"niveau":t(l[0],f[2]),"nb":f[3],"duree":f[4],"prix":f[5],"teinte":f[6],"lecons":[t(l[0],x) for x in f[7]]} for f in FORMATIONS] for l in LANGUES}
+(OUT/"assets"/"formations-data.js").write_text("window.FORMATIONS_LANGUES = " + json.dumps(forma, ensure_ascii=False) + ";\nwindow.FORMATIONS = window.FORMATIONS_LANGUES[(document.documentElement.lang || \"fr\").slice(0, 2)] || window.FORMATIONS_LANGUES.fr;\n", encoding="utf-8")
+if manquants:
+    print(f"{len(manquants)} phrase(s) sans traduction dans outils/traductions.py :")
+    for m in manquants: print("  " + repr(m))
+    sys.exit(1)
 print("ok")

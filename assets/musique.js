@@ -8,7 +8,7 @@
    ========================================================================== */
 window.Musique = (function () {
   "use strict";
-  var FICHIER = "assets/audio/harpe-de-cristal.mp3";
+  var FICHIER = (window.RACINE || "") + "assets/audio/harpe-de-cristal.mp3";
   var VOLUME = 0.38;
   var CLE = "me-musique";
   var audio = null, actif = false, fondu = null;
@@ -42,7 +42,7 @@ window.Musique = (function () {
   function annoncer() {
     if (btn) {
       btn.setAttribute("aria-pressed", actif ? "true" : "false");
-      btn.setAttribute("aria-label", actif ? "Mettre la musique en pause" : "Lancer la musique d’ambiance");
+      btn.setAttribute("aria-label", actif ? t("couperMusique") : t("lancerMusique"));
       btn.classList.toggle("joue", actif);
     }
     var ev;

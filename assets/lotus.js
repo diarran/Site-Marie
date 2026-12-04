@@ -9,7 +9,7 @@ window.Lotus = (function () {
     if (chargement) return chargement;
     chargement = new Promise(function (ok, ko) {
       var s = document.createElement("script");
-      s.src = "assets/vendor/lottie_light.min.js";
+      s.src = (window.RACINE || "") + "assets/vendor/lottie_light.min.js";
       s.onload = function () { ok(window.lottie); };
       s.onerror = ko;
       document.head.appendChild(s);
