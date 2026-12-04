@@ -308,7 +308,7 @@ def recit_illu(n):
     return '<div class="recit__lotus" data-lotus></div>'
 
 RECIT = [
-  ("Vous réservez", "Choisissez un créneau libre en ligne, le lundi ou le jeudi, ou écrivez-moi sur WhatsApp. Dites-moi ce que vous traversez."),
+  ("Vous réservez", "Réservez en ligne un créneau le lundi ou le jeudi, ou écrivez-moi sur WhatsApp pour un autre jour. Dites-moi ce que vous traversez."),
   ("Ici ou à distance", "Vous venez me voir à Brunoy, ou la séance se fait à distance, sur photo ou par la voix. Vous n’avez rien à préparer."),
   ("Le soin", "Je vous guide. Je perçois votre état émotionnel, les chocs, les blocages et les douleurs, et je travaille à les apaiser, à votre rythme."),
   ("Et après", "Je vous partage ce que j’ai perçu et quelques conseils simples pour les jours qui suivent."),
@@ -468,7 +468,7 @@ accueil = f'''
       <div class="conteneur etroit">
         <span class="surtitre" style="color:#FFF3DA">Prendre rendez-vous</span>
         <h2>Et si vous preniez <em>un moment pour vous&nbsp;?</em></h2>
-        <p class="chapeau">Choisissez votre créneau en ligne, le lundi ou le jeudi, ou écrivez-moi directement sur WhatsApp.</p>
+        <p class="chapeau">Je reçois tous les jours, sur rendez-vous. Réservez en ligne le lundi ou le jeudi, ou écrivez-moi sur WhatsApp pour un autre jour.</p>
         <div class="actions">{wa()}<a class="bouton bouton--clair bouton--resa" href="contact.html#reserver" data-lien data-aimant data-curseur="Réserver"><span class="roule"><span>Choisir un créneau</span><span>Choisir un créneau</span></span></a></div>
       </div>
     </div>
@@ -504,7 +504,7 @@ FAQ = [
   ("Combien coûte une séance ?", "Toutes les séances sont à 80 €, en présence comme à distance, sauf la déprogrammation de magie à 100 €. En présence, une séance dure environ une heure."),
   ("Où ont lieu les séances ?", "Je vous reçois chez moi, à Brunoy. Je ne me déplace pas à domicile. Si vous ne pouvez pas venir, la séance peut se faire à distance."),
   ("Recevez-vous les enfants ?", "Oui. Pour les enfants de moins de 7 ans, les séances se font uniquement à distance. À partir de 7 ans, en présence à Brunoy ou à distance."),
-  ("Comment prendre rendez-vous ?", "Choisissez un créneau libre sur la page Contact (les séances ont lieu le lundi et le jeudi), ou écrivez-moi sur WhatsApp : chaque bouton « Prendre rendez-vous » ouvre la conversation avec un message déjà prêt. Si aucun créneau ne vous convient, indiquez vos disponibilités et je vous propose un rendez-vous."),
+  ("Comment prendre rendez-vous ?", "Je reçois tous les jours, sur rendez-vous. Le lundi et le jeudi, vous pouvez réserver directement un créneau libre sur la page Contact. Pour un autre jour, indiquez vos disponibilités sur la même page ou écrivez-moi sur WhatsApp : chaque bouton « Prendre rendez-vous » ouvre la conversation avec un message déjà prêt, et je vous propose un rendez-vous."),
   ("Les soins remplacent-ils un suivi médical ?", "Non. Mon accompagnement est complémentaire, y compris pendant un parcours de PMA ou après une opération. Ne modifiez jamais un traitement sans l’avis de votre médecin."),
 ]
 faq = "".join(f'<details data-r="monte"><summary data-curseur="Ouvrir">{q}<span class="plus" aria-hidden="true"></span></summary><div class="faq__corps"><p>{r}</p></div></details>' for q,r in FAQ)
@@ -640,7 +640,7 @@ contact = f'''
   <div class="conteneur">
     <span class="surtitre" data-r="masque">Contact et rendez-vous</span>
     <h1 class="titre-xxl" data-xxl><span class="ligne">Prendre</span><span class="ligne"><em class="degrade-anime">rendez-vous</em></span></h1>
-    <p class="chapeau" data-r="monte">Choisissez votre créneau ci-dessous, le lundi ou le jeudi, ou écrivez-moi sur WhatsApp : je vous réponds au plus vite.</p>
+    <p class="chapeau" data-r="monte">Je reçois tous les jours, sur rendez-vous. Le lundi et le jeudi, réservez directement ci-dessous ; pour un autre jour, proposez vos disponibilités ou écrivez-moi sur WhatsApp : je vous réponds au plus vite.</p>
     <div class="actions" data-r="monte"><a class="bouton bouton--wa bouton--resa" href="#reserver" data-aimant data-curseur="Réserver"><span class="roule"><span>Choisir un créneau</span><span>Choisir un créneau</span></span></a>{wa("Écrire sur WhatsApp", cls="bouton bouton--clair")}</div>
   </div>
 </section>
@@ -652,11 +652,11 @@ contact = f'''
         <div>
           <span class="surtitre" data-r="masque">Réservation en ligne</span>
           <h2 data-titre>Choisir <em>mon créneau</em></h2>
-          <p class="chapeau" data-r="monte">Je reçois le lundi et le jeudi. Choisissez un créneau libre : je vous confirme le rendez-vous au plus vite. Aucun paiement en ligne.</p>
+          <p class="chapeau" data-r="monte">Le lundi et le jeudi se réservent directement en ligne : choisissez un créneau libre, je vous confirme le rendez-vous au plus vite. Un autre jour vous arrange ? Je reçois aussi les autres jours : passez par l’onglet « Un autre jour ». Aucun paiement en ligne.</p>
         </div>
         <div class="resa__onglets" role="tablist" aria-label="Façon de réserver" data-r="monte">
           <button type="button" role="tab" aria-selected="true" data-resa-onglet="creneau" data-curseur="Choisir">Choisir un créneau</button>
-          <button type="button" role="tab" aria-selected="false" data-resa-onglet="dispos" data-curseur="Proposer">Aucun créneau ne me convient</button>
+          <button type="button" role="tab" aria-selected="false" data-resa-onglet="dispos" data-curseur="Proposer">Un autre jour</button>
           <i class="resa__indic" aria-hidden="true"></i>
         </div>
       </div>
@@ -701,7 +701,7 @@ contact = f'''
       </form>
 
       <form class="formulaire resa__panneau" data-resa-panneau="dispos" hidden novalidate>
-        <p class="resa__intro">Tous les créneaux sont pris, ou aucun ne vous convient&nbsp;? Indiquez vos disponibilités : je vous propose un rendez-vous au plus vite.</p>
+        <p class="resa__intro">Je reçois tous les jours de la semaine. Si le lundi et le jeudi ne vous conviennent pas, ou si tout est pris, indiquez vos disponibilités : je vous propose un rendez-vous au plus vite.</p>
         <div class="champs-2">
           <div class="champ champ--flottant"><input id="d-prenom" name="prenom" autocomplete="given-name" required placeholder=" "><label for="d-prenom">Prénom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre prénom.</div></div>
           <div class="champ champ--flottant"><input id="d-nom" name="nom" autocomplete="family-name" required placeholder=" "><label for="d-nom">Nom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre nom.</div></div>
@@ -713,7 +713,7 @@ contact = f'''
         </div>
         <div class="champ"><span class="champ__titre">Les jours qui m’arrangent</span>
           <div class="pastilles pastilles--multi" data-dispos-jours>
-            <button type="button" aria-pressed="false" data-fr="lundi">Lundi</button><button type="button" aria-pressed="false" data-fr="mardi">Mardi</button><button type="button" aria-pressed="false" data-fr="mercredi">Mercredi</button><button type="button" aria-pressed="false" data-fr="jeudi">Jeudi</button><button type="button" aria-pressed="false" data-fr="vendredi">Vendredi</button><button type="button" aria-pressed="false" data-fr="samedi">Samedi</button>
+            <button type="button" aria-pressed="false" data-fr="lundi">Lundi</button><button type="button" aria-pressed="false" data-fr="mardi">Mardi</button><button type="button" aria-pressed="false" data-fr="mercredi">Mercredi</button><button type="button" aria-pressed="false" data-fr="jeudi">Jeudi</button><button type="button" aria-pressed="false" data-fr="vendredi">Vendredi</button><button type="button" aria-pressed="false" data-fr="samedi">Samedi</button><button type="button" aria-pressed="false" data-fr="dimanche">Dimanche</button>
           </div></div>
         <div class="champ"><span class="champ__titre">Plutôt…</span>
           <div class="pastilles pastilles--multi" data-dispos-moments>
@@ -747,7 +747,7 @@ contact = f'''
       <ul class="coordonnees">
         <li data-r="droite"><strong>Rendez-vous</strong>En ligne sur cette page, ou sur WhatsApp</li>
         <li data-r="droite"><strong>E-mail</strong><a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
-        <li data-r="droite"><strong>Jours de consultation</strong>Le lundi et le jeudi, sur rendez-vous</li>
+        <li data-r="droite"><strong>Jours de consultation</strong>Tous les jours, sur rendez-vous. Réservation directe en ligne le lundi et le jeudi.</li>
         <li data-r="droite"><strong>Lieu des séances</strong>Chez moi, à Brunoy (Essonne). Je ne me déplace pas à domicile.</li>
         <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance. La DTMA et l’hypnose régressive se font uniquement en présentiel.</li>
         <li data-r="droite"><strong>Enfants</strong>Moins de 7 ans : à distance uniquement</li>
@@ -894,7 +894,7 @@ pages = [
   ("apropos","a-propos.html","À propos — Marie Eve Lopez, médium et énergéticienne en Essonne","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez, qui reçoit à Brunoy (Essonne).",apropos),
   ("formations","formations.html","Formations vidéo — Marie Eve Lopez, énergéticienne","Formations en vidéo pour prendre soin de votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
   ("mentions","mentions-legales.html","Mentions légales — Marie Eve Lopez","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
-  ("contact","contact.html","Prendre rendez-vous à Brunoy — Marie Eve Lopez, énergéticienne et médium","Réservez une séance à Brunoy (Essonne) ou à distance : créneaux en ligne le lundi et le jeudi, ou rendez-vous sur WhatsApp au 06 63 28 28 30.",contact),
+  ("contact","contact.html","Prendre rendez-vous à Brunoy — Marie Eve Lopez, énergéticienne et médium","Réservez une séance à Brunoy (Essonne) ou à distance, tous les jours sur rendez-vous : créneaux en ligne le lundi et le jeudi, ou sur WhatsApp au 06 63 28 28 30.",contact),
 ]
 COMMENTAIRE = re.compile(r"<!--.*?-->", re.S)
 TEXTE = re.compile(r">([^<]+)<")
