@@ -9,6 +9,7 @@ Les textes de l'espace privé (/espace/) restent en français.
 
 # Mots et noms laissés tels quels dans toutes les langues
 GARDER = {
+    "contact@marieevelopez.com",
     "Marie Eve Lopez", "Marie Eve", "Marie", "Eve", "Lopez", "Marie Eve Lopez ·", "M E",
     "i.", "ii.", "iii.", "DTMA", "WhatsApp", "Brunoy", "48 h", "h", "km", "×",
     "FR", "EN", "ES", "PT", "Français", "English", "Español", "Português",
@@ -221,7 +222,7 @@ PHRASES = [
  "Percebo seu estado emocional, os choques vividos, os bloqueios e as dores, e depois trabalho para acalmá-los e reequilibrar suas energias."),
 ("Échange sur ce que vous traversez", "A talk about what you are going through", "Conversación sobre lo que está viviendo", "Conversa sobre o que você está vivendo"),
 ("Lecture de votre état énergétique et émotionnel", "Reading of your energetic and emotional state", "Lectura de su estado energético y emocional", "Leitura do seu estado energético e emocional"),
-("Libération des blocages et apaisement", "Release of blockages and soothing", "Liberación de los bloqueos y calma", "Liberação dos bloqueios e acalmia"),
+("Libération des blocages et apaisement", "Release of blockages and soothing", "Liberación de los bloqueos y calma", "Liberação dos bloqueios e alívio"),
 ("Ce que j’ai perçu et conseils pour la suite", "What I perceived and advice for what comes next", "Lo que he percibido y consejos para después", "O que percebi e conselhos para depois"),
 
 ("Guidance médiumnique", "Mediumship guidance", "Guía mediúmnica", "Orientação mediúnica"),
@@ -248,7 +249,7 @@ PHRASES = [
  "A DTMA (dessensibilização de traumas por movimentos alternados) ajuda a acalmar a carga emocional de um acontecimento difícil: um choque, um acidente, uma perda, um medo que volta."),
 ("Choix de l’événement à travailler", "Choosing the event to work on", "Elección del acontecimiento a trabajar", "Escolha do acontecimento a trabalhar"),
 ("Mouvements alternatifs guidés", "Guided alternating movements", "Movimientos alternos guiados", "Movimentos alternados guiados"),
-("Apaisement et intégration", "Soothing and integration", "Calma e integración", "Acalmia e integração"),
+("Apaisement et intégration", "Soothing and integration", "Calma e integración", "Alívio e integração"),
 
 ("Nettoyage énergétique des lieux", "Energy clearing of places", "Limpieza energética de lugares", "Limpeza energética de ambientes"),
 ("Je travaille à distance", "I work remotely", "Trabajo a distancia", "Trabalho a distância"),
@@ -280,7 +281,7 @@ PHRASES = [
  "Alguns padrões se repetem de uma vida ou de uma geração para outra."),
 ("Ce qui se répète dans votre vie", "What keeps repeating in your life", "Lo que se repite en su vida", "O que se repete na sua vida"),
 ("Lecture des liens karmiques", "Reading of karmic ties", "Lectura de los lazos kármicos", "Leitura dos laços cármicos"),
-("Libération et apaisement", "Release and soothing", "Liberación y calma", "Liberação e acalmia"),
+("Libération et apaisement", "Release and soothing", "Liberación y calma", "Liberação e alívio"),
 
 ("Déprogrammation de magie", "Spell removal", "Desprogramación de magia", "Desprogramação de magia"),
 ("Vous avez le sentiment que tout se bloque sans raison, qu’on vous veut du mal, ou qu’un travail de magie pèse sur vous, votre famille ou votre maison ? Je recherche et je déprogramme ces travaux pour vous en libérer.",
@@ -299,7 +300,7 @@ PHRASES = [
 ("Échange sur ce que vous souhaitez travailler", "A talk about what you want to work on", "Conversación sobre lo que desea trabajar", "Conversa sobre o que você deseja trabalhar"),
 ("Relaxation profonde guidée", "Guided deep relaxation", "Relajación profunda guiada", "Relaxamento profundo guiado"),
 ("Retour à l’origine du blocage", "Going back to the origin of the blockage", "Regreso al origen del bloqueo", "Retorno à origem do bloqueio"),
-("Intégration et apaisement", "Integration and soothing", "Integración y calma", "Integração e acalmia"),
+("Intégration et apaisement", "Integration and soothing", "Integración y calma", "Integração e alívio"),
 
 ("Reprogrammation cellulaire", "Cellular reprogramming", "Reprogramación celular", "Reprogramação celular"),
 ("1 h en présentiel ou à distance", "1 hr in person or remotely", "1 h presencial o a distancia", "1 h presencial ou a distância"),
@@ -352,8 +353,8 @@ PHRASES = [
 ("Dois-je préparer quelque chose ?", "Do I need to prepare anything?", "¿Tengo que preparar algo?", "Preciso preparar alguma coisa?"),
 ("Non. Nous décidons ensemble, au moment de la séance, de ce qui est juste pour vous. Venez simplement comme vous êtes.",
  "No. Together, during the session, we decide what is right for you. Just come as you are.",
- "No. Decidimos juntas, durante la sesión, lo que es justo para usted. Venga simplemente tal como es.",
- "Não. Decidimos juntas, na hora da sessão, o que é certo para você. Venha simplesmente como você é."),
+ "No. Decidimos juntos, durante la sesión, lo que es justo para usted. Venga simplemente tal como es.",
+ "Não. Decidimos juntos, na hora da sessão, o que é certo para você. Venha simplesmente como você é."),
 ("Comment se passe une séance à distance ?", "How does a remote session work?", "¿Cómo es una sesión a distancia?", "Como funciona uma sessão a distância?"),
 ("Nous échangeons une vingtaine de minutes, au téléphone ou sur WhatsApp, avec une photo ou simplement votre voix. Ensuite je vous libère et je travaille de mon côté. J’accompagne ainsi des personnes en France, en Europe de l’Est, en Amérique latine, aux États-Unis ou en Afrique.",
  "We talk for about twenty minutes, by phone or on WhatsApp, with a photo or simply your voice. Then you are free to go and I work on my side. This is how I support people in France, Eastern Europe, Latin America, the United States and Africa.",
@@ -562,6 +563,22 @@ PHRASES = [
  "The texts, images and graphic elements of this site belong to Marie Eve Lopez unless otherwise stated. Any reproduction without permission is prohibited.",
  "Los textos, imágenes y elementos gráficos de este sitio son propiedad de Marie Eve Lopez, salvo indicación contraria. Queda prohibida cualquier reproducción sin autorización.",
  "Os textos, imagens e elementos gráficos deste site são propriedade de Marie Eve Lopez, salvo indicação em contrário. É proibida qualquer reprodução sem autorização."),
+# ---------------------------------------------------------------- adresse e-mail
+("Par e-mail :", "By email:", "Por correo electrónico:", "Por e-mail:"),
+("E-mail", "Email", "Correo electrónico", "E-mail"),
+("Contact : par WhatsApp, via les boutons du site, ou par e-mail à",
+ "Contact: on WhatsApp, using the buttons on the site, or by email at",
+ "Contacto: por WhatsApp, mediante los botones del sitio, o por correo electrónico en",
+ "Contato: pelo WhatsApp, pelos botões do site, ou por e-mail em"),
+("Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp ou à",
+ "You can ask at any time to see, correct or delete your information by writing to Marie Eve Lopez on WhatsApp or at",
+ "Puede pedir en cualquier momento consultar, corregir o eliminar su información escribiendo a Marie Eve Lopez por WhatsApp o a",
+ "Você pode pedir a qualquer momento para consultar, corrigir ou excluir suas informações escrevendo para Marie Eve Lopez pelo WhatsApp ou para"),
+(". Vous pouvez aussi saisir la CNIL (cnil.fr).",
+ ". You can also contact the CNIL, the French data protection authority (cnil.fr).",
+ ". También puede dirigirse a la CNIL, la autoridad francesa de protección de datos (cnil.fr).",
+ ". Você também pode recorrer à CNIL, a autoridade francesa de proteção de dados (cnil.fr)."),
+
 ]
 
 TR = {}
