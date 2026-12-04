@@ -1044,3 +1044,20 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
 .lien-appli:hover{background:rgba(226,194,126,.14);border-color:#E2C27E;}
 .lien-appli[hidden],.en-appli .lien-appli{display:none;}
 .menu-mobile .lien-appli{align-self:flex-start;margin-top:18px;color:#fff;font-size:.92rem;}
+
+/* Musique : sur téléphone, l’interrupteur est en bas du menu (le bouton flottant est masqué). */
+.musique-menu{display:none;}
+@media (max-width:860px){
+  .musique{display:none!important;}
+  .menu-mobile .musique-menu{display:flex;align-items:center;gap:12px;margin-top:26px;padding:12px 14px 12px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;align-self:flex-start;}
+  .musique-menu .musique__barres i{background:linear-gradient(#fff,#F3C98A);}
+  .musique-menu.joue .musique__barres i{animation:egaliseur 1.1s ease-in-out infinite alternate;}
+  .musique-menu.joue .musique__barres i:nth-child(2){animation-delay:-.4s;animation-duration:.9s;}
+  .musique-menu.joue .musique__barres i:nth-child(3){animation-delay:-.7s;animation-duration:1.3s;}
+  .musique-menu.joue .musique__barres i:nth-child(4){animation-delay:-.2s;animation-duration:1s;}
+  .musique-menu.joue .musique__barres i:nth-child(5){animation-delay:-.9s;animation-duration:1.2s;}
+  .musique-menu__interrupteur{position:relative;width:40px;height:22px;border-radius:11px;background:rgba(255,255,255,.25);transition:background .3s;}
+  .musique-menu__interrupteur i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .3s var(--courbe);}
+  .musique-menu.joue .musique-menu__interrupteur,.musique-menu.attend .musique-menu__interrupteur{background:#F3C98A;}
+  .musique-menu.joue .musique-menu__interrupteur i,.musique-menu.attend .musique-menu__interrupteur i{transform:translateX(18px);}
+}

@@ -8,7 +8,7 @@ Les textes de l'espace privé (/espace/) restent en français.
 """
 
 # Mots et noms laissés tels quels dans toutes les langues
-GARDER = {
+GARDER = {"noindex, nofollow", 
     "Marie Eve Lopez", "Marie Eve", "Marie", "Eve", "Lopez", "Marie Eve Lopez ·", "M E",
     "i.", "ii.", "iii.", "DTMA", "WhatsApp", "Brunoy", "48 h", "h", "km", "×",
     "FR", "EN", "ES", "PT", "Français", "English", "Español", "Português",
@@ -671,10 +671,11 @@ PHRASES = [
  "The WhatsApp buttons then open WhatsApp with your message ready to send; conversations on WhatsApp are subject to that service’s terms. No tracking cookies or audience measurement tools are used.",
  "Los botones de WhatsApp abren después WhatsApp con su mensaje listo para enviar; las conversaciones por WhatsApp están sujetas a las condiciones de ese servicio. No se utiliza ninguna cookie de seguimiento ni herramienta de medición de audiencia.",
  "Os botões do WhatsApp abrem depois o WhatsApp com sua mensagem pronta para enviar; as conversas no WhatsApp estão sujeitas aos termos desse serviço. Nenhum cookie de rastreamento ou ferramenta de medição de audiência é utilizado."),
-("Musique d’ambiance : « Harpe de cristal 02 », Anne-Laure Glannaz. Elle ne démarre que si vous l’activez avec le bouton « Musique ».",
- "Background music: “Harpe de cristal 02”, Anne-Laure Glannaz. It only starts if you turn it on with the “Music” button.",
- "Música de fondo: «Harpe de cristal 02», Anne-Laure Glannaz. Solo empieza si la activa con el botón «Música».",
- "Música ambiente: “Harpe de cristal 02”, Anne-Laure Glannaz. Ela só começa se você ativá-la com o botão “Música”."),
+("Musique d’ambiance : « Harpe de cristal 02 », Anne-Laure Glannaz. Elle démarre doucement dès votre premier geste sur la page ; vous pouvez la couper à tout moment avec le bouton « Musique » ou dans le menu.",
+ "Background music: “Harpe de cristal 02”, Anne-Laure Glannaz. It starts softly as soon as you first interact with the page; you can turn it off at any time with the “Music” button or in the menu.",
+ "Música de fondo: «Harpe de cristal 02», Anne-Laure Glannaz. Empieza suavemente en cuanto interactúa con la página; puede apagarla en cualquier momento con el botón «Música» o en el menú.",
+ "Música ambiente: “Harpe de cristal 02”, Anne-Laure Glannaz. Ela começa suavemente assim que você interage com a página; você pode desligá-la a qualquer momento com o botão “Música” ou no menu."),
+("Musique d’ambiance", "Background music", "Música de fondo", "Música ambiente"),
 ("Réserver un créneau en ligne le lundi ou le jeudi, ou prendre rendez-vous sur WhatsApp, pour une séance à Brunoy ou à distance.",
  "Book a slot online on a Monday or Thursday, or book on WhatsApp, for a session in Brunoy or remotely.",
  "Reserve un horario en línea un lunes o un jueves, o pida cita por WhatsApp, para una sesión en Brunoy o a distancia.",
