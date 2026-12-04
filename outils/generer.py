@@ -89,6 +89,13 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
 <title>{titre}</title>
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#FBF8F4">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icones/icone.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icones/icone-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Marie Eve">
 <meta property="og:title" content="{titre}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
@@ -155,6 +162,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
   {wa("Prendre rendez-vous")}
   <p>À Brunoy et à distance, partout dans le monde</p>
   <nav class="menu-mobile__langues" aria-label="Choisir la langue">{choix_mob}</nav>
+  <button class="lien-appli" type="button" data-installer hidden>Installer l’application</button>
 </div>
 
 <main id="contenu" data-page="{id_}">
@@ -169,6 +177,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
       <p class="pied__metier">Énergéticienne et médium</p>
       <p>Depuis 2010. Séances à Brunoy (Essonne), en visio et à distance, partout dans le monde.</p>
       <button class="haut" type="button" data-curseur="Haut">Revenir en haut ↑</button>
+      <br><button class="lien-appli" type="button" data-installer hidden>Installer l’application</button>
     </div>
     <div>
       <h3>Le site</h3>
@@ -213,6 +222,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
 <script src="assets/musique.js"></script>
 <script src="assets/reservation.js"></script>
 <script src="assets/boutique.js"></script>
+<script src="assets/installer.js"></script>
 <script src="assets/lotus.js"></script>
 <script src="assets/scene3d.js"></script>
 <script src="assets/experience.js"></script>

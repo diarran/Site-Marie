@@ -285,4 +285,46 @@ window.TEXTES = {
     "presqueFiniDispos": "O WhatsApp está abrindo com sua disponibilidade: só falta enviar a mensagem."
   }
 };
+/* Invitation à installer le site comme une application (assets/installer.js) */
+(function (T) {
+  var I = {
+    fr: { appSur: "Application gratuite", appTitre: "Gardez Marie Eve à portée de main",
+      appTexte: "Ajoutez le site à votre écran d’accueil : il s’ouvre comme une vraie application, en plein écran, et vous prenez rendez-vous en un geste.",
+      appBouton: "Installer l’application", appPlusTard: "Plus tard", appFermer: "Fermer",
+      appIos1: "Touchez {partager} Partager (sur iOS 26, il se trouve dans le menu « ··· »)",
+      appIos2: "Choisissez « Sur l’écran d’accueil »", appIos3: "Touchez « Ajouter » : c’est prêt",
+      appSafari: "Ouvrez d’abord cette page dans Safari, puis :",
+      appMac: "Dans Safari, ouvrez le menu Fichier puis choisissez « Ajouter au Dock ».",
+      appAndroid: "Ouvrez le menu ⋮ du navigateur, puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».",
+      appMerci: "Merci !", appMerciTexte: "L’application Marie Eve est maintenant sur votre écran d’accueil." },
+    en: { appSur: "Free app", appTitre: "Keep Marie Eve close at hand",
+      appTexte: "Add the site to your home screen: it opens like a real app, full screen, and you can book a session in one tap.",
+      appBouton: "Install the app", appPlusTard: "Later", appFermer: "Close",
+      appIos1: "Tap {partager} Share (on iOS 26, it is in the “···” menu)",
+      appIos2: "Choose “Add to Home Screen”", appIos3: "Tap “Add”: you’re all set",
+      appSafari: "First open this page in Safari, then:",
+      appMac: "In Safari, open the File menu and choose “Add to Dock”.",
+      appAndroid: "Open the browser menu ⋮, then “Install app” or “Add to Home screen”.",
+      appMerci: "Thank you!", appMerciTexte: "The Marie Eve app is now on your home screen." },
+    es: { appSur: "Aplicación gratuita", appTitre: "Tenga a Marie Eve siempre a mano",
+      appTexte: "Añada el sitio a su pantalla de inicio: se abre como una aplicación de verdad, a pantalla completa, y puede pedir cita con un solo gesto.",
+      appBouton: "Instalar la aplicación", appPlusTard: "Más tarde", appFermer: "Cerrar",
+      appIos1: "Toque {partager} Compartir (en iOS 26 está en el menú «···»)",
+      appIos2: "Elija «Añadir a pantalla de inicio»", appIos3: "Toque «Añadir»: listo",
+      appSafari: "Abra primero esta página en Safari y luego:",
+      appMac: "En Safari, abra el menú Archivo y elija «Añadir al Dock».",
+      appAndroid: "Abra el menú ⋮ del navegador y elija «Instalar aplicación» o «Añadir a pantalla de inicio».",
+      appMerci: "¡Gracias!", appMerciTexte: "La aplicación de Marie Eve ya está en su pantalla de inicio." },
+    pt: { appSur: "Aplicativo gratuito", appTitre: "Tenha Marie Eve sempre por perto",
+      appTexte: "Adicione o site à sua tela de início: ele abre como um aplicativo de verdade, em tela cheia, e você agenda sua sessão com um toque.",
+      appBouton: "Instalar o aplicativo", appPlusTard: "Mais tarde", appFermer: "Fechar",
+      appIos1: "Toque em {partager} Compartilhar (no iOS 26, fica no menu “···”)",
+      appIos2: "Escolha “Adicionar à Tela de Início”", appIos3: "Toque em “Adicionar”: pronto",
+      appSafari: "Abra primeiro esta página no Safari e depois:",
+      appMac: "No Safari, abra o menu Arquivo e escolha “Adicionar ao Dock”.",
+      appAndroid: "Abra o menu ⋮ do navegador e toque em “Instalar app” ou “Adicionar à tela inicial”.",
+      appMerci: "Obrigada!", appMerciTexte: "O aplicativo Marie Eve já está na sua tela de início." }
+  };
+  for (var l in I) for (var k in I[l]) T[l][k] = I[l][k];
+})(window.TEXTES);
 window.t = function (cle) { var l = window.TEXTES[window.LANGUE] || window.TEXTES.fr; return l[cle] || window.TEXTES.fr[cle] || cle; };

@@ -976,3 +976,71 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
   .burger.ouvert i:nth-child(1),.burger.ouvert i:nth-child(3){top:19px;}
 }
 @media (max-width:380px){.entete .langues{display:none;}}
+
+/* ==========================================================================
+   Invitation à installer l'application (assets/installer.js)
+   ========================================================================== */
+.installer{position:fixed;left:24px;bottom:24px;z-index:166;width:min(392px,calc(100% - 48px));padding:22px 22px 20px;border-radius:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.82),rgba(238,230,248,.78));backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:0 30px 80px -28px rgba(74,50,114,.55),0 2px 0 rgba(255,255,255,.7) inset;color:var(--encre);font-size:.93rem;line-height:1.55;isolation:isolate;overflow:hidden;
+  opacity:0;visibility:hidden;transform:translateY(34px) scale(.96);filter:blur(6px);transform-origin:20% 100%;
+  transition:opacity .7s var(--courbe),transform .9s cubic-bezier(.16,1,.3,1),filter .7s var(--courbe),visibility 0s .9s;}
+.installer::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:-1;pointer-events:none;
+  background:linear-gradient(135deg,rgba(207,174,106,.9),rgba(205,184,238,.5) 40%,rgba(255,255,255,.2) 60%,rgba(207,174,106,.8));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;}
+.installer.ouvert{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .7s var(--courbe),transform .9s cubic-bezier(.16,1,.3,1),filter .7s var(--courbe),visibility 0s;}
+.installer__halo{position:absolute;inset:-40%;z-index:-2;pointer-events:none;opacity:.55;
+  background:radial-gradient(closest-side at 30% 35%,rgba(205,184,238,.9),transparent),radial-gradient(closest-side at 75% 70%,rgba(243,201,138,.55),transparent);
+  animation:installer-halo 14s ease-in-out infinite alternate;}
+@keyframes installer-halo{to{transform:rotate(40deg) scale(1.15);}}
+.installer__fermer{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--filet);background:rgba(255,255,255,.4);color:var(--encre-2);font-size:1.15rem;line-height:1;cursor:pointer;transition:rotate .4s var(--courbe),background .3s;}
+.installer__fermer:hover{rotate:90deg;background:#fff;}
+.installer__tete{display:flex;align-items:center;gap:14px;padding-right:34px;}
+.installer__icone{position:relative;flex:none;width:58px;height:58px;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -10px rgba(74,50,114,.7);}
+.installer__icone img{width:100%;height:100%;}
+.installer__icone::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);}
+.installer.ouvert .installer__icone::after{animation:installer-reflet 3.6s 1s ease-in-out infinite;}
+@keyframes installer-reflet{0%{transform:translateX(-120%);}40%,100%{transform:translateX(120%);}}
+.installer.ouvert .installer__icone{animation:installer-flotte 4.5s ease-in-out infinite;}
+@keyframes installer-flotte{50%{transform:translateY(-3px) rotate(-2deg);}}
+.installer__sur{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--or-fonce);font-weight:600;}
+.installer strong{display:block;font-family:var(--titre);font-size:1.45rem;font-weight:500;line-height:1.15;margin-top:2px;}
+.installer__texte{margin:14px 0 0;color:var(--encre-2);}
+.installer__note{margin:12px 0 0;color:var(--encre-2);font-size:.88rem;}
+.installer__etapes{list-style:none;counter-reset:e;margin:14px 0 0;padding:0;display:grid;gap:8px;}
+.installer__etapes li{counter-increment:e;display:flex;align-items:center;gap:10px;font-size:.88rem;line-height:1.4;}
+.installer__etapes li::before{content:counter(e);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--violet),var(--or));}
+.installer__partager{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin:0 2px;color:#2F7BF6;}
+.installer__actions{display:flex;align-items:center;gap:8px;margin-top:18px;}
+.installer__ok{position:relative;overflow:hidden;flex:1;border:none;cursor:pointer;border-radius:999px;padding:13px 20px;font:600 .95rem var(--texte);color:#2A2238;
+  background:linear-gradient(135deg,#F6E2B0,#CFAE6A 55%,#B8924A);box-shadow:0 12px 26px -12px rgba(169,132,58,.9);transition:transform .3s var(--courbe),box-shadow .3s;}
+.installer__ok:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(169,132,58,1);}
+.installer__ok::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-110%);animation:installer-reflet 3.2s 1.4s ease-in-out infinite;}
+.installer__ok span{position:relative;z-index:1;}
+.installer__ok[hidden]{display:none;}
+.installer__tard{border:none;background:none;cursor:pointer;font:500 .88rem var(--texte);color:var(--encre-3);padding:12px 14px;border-radius:999px;transition:color .3s,background .3s;}
+.installer__tard:hover{color:var(--encre);background:rgba(141,107,203,.1);}
+.installer--ios .installer__actions{margin-top:8px;}
+.installer--ios .installer__tard{margin-left:auto;}
+.installer__fleche{display:none;}
+[data-theme=sombre] .installer{background:linear-gradient(160deg,rgba(38,29,58,.86),rgba(28,21,42,.86));box-shadow:0 30px 80px -28px rgba(0,0,0,.8);}
+[data-theme=sombre] .installer__fermer{background:rgba(255,255,255,.06);}
+[data-theme=sombre] .installer__sur{color:var(--or);}
+@media (max-width:600px){
+  .installer{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom));padding:20px 18px 18px;border-radius:24px;transform-origin:50% 100%;transform:translateY(110%);filter:none;}
+  .installer.ouvert{transform:none;}
+  .installer strong{font-size:1.3rem;}
+  .installer__texte{font-size:.88rem;margin-top:12px;}
+  /* iPhone (Safari) : petite flèche vers la barre d'outils, où se trouve Partager */
+  .installer--iphone{bottom:calc(26px + env(safe-area-inset-bottom));overflow:visible;}
+  .installer--iphone .installer__fleche{display:block;position:absolute;left:50%;bottom:-20px;width:14px;height:14px;margin-left:-7px;border-right:2px solid var(--or);border-bottom:2px solid var(--or);rotate:45deg;animation:installer-fleche 1.4s ease-in-out infinite;}
+  .installer--iphone .installer__halo{border-radius:24px;inset:0;}
+}
+@keyframes installer-fleche{50%{translate:0 6px;}}
+@media (prefers-reduced-motion:reduce){.installer,.installer.ouvert{transition:opacity .3s,visibility 0s;transform:none;filter:none;}}
+/* Liens permanents « Installer l'application » */
+.lien-appli{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(226,194,126,.55);background:none;color:inherit;border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-size:.82rem;margin-top:10px;transition:background .3s,border-color .3s;}
+.lien-appli::before{content:"";width:16px;height:16px;flex:none;background:url(icones/icone-32.png) center/cover;border-radius:4px;}
+.lien-appli:hover{background:rgba(226,194,126,.14);border-color:#E2C27E;}
+.lien-appli[hidden],.en-appli .lien-appli{display:none;}
+.menu-mobile .lien-appli{align-self:flex-start;margin-top:18px;color:#fff;font-size:.92rem;}

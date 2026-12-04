@@ -12,7 +12,7 @@ GARDER = {
     "Marie Eve Lopez", "Marie Eve", "Marie", "Eve", "Lopez", "Marie Eve Lopez ·", "M E",
     "i.", "ii.", "iii.", "DTMA", "WhatsApp", "Brunoy", "48 h", "h", "km", "×",
     "FR", "EN", "ES", "PT", "Français", "English", "Español", "Português",
-    "website", "contact@marieevelopez.com", "width=device-width, initial-scale=1", "#FBF8F4", "fr_FR", "en_GB", "es_ES", "pt_BR",
+    "website", "yes", "contact@marieevelopez.com", "width=device-width, initial-scale=1", "#FBF8F4", "fr_FR", "en_GB", "es_ES", "pt_BR",
 }
 
 PHRASES = [
@@ -26,6 +26,7 @@ PHRASES = [
  "Terapeuta energética · Brunoy",
  "Terapeuta energética · Brunoy"),
 ("Accueil", "Home", "Inicio", "Início"),
+("Installer l’application", "Install the app", "Instalar la aplicación", "Instalar o aplicativo"),
 ("Les soins", "Treatments", "Terapias", "Terapias"),
 ("À propos", "About", "Sobre mí", "Sobre mim"),
 ("Contact", "Contact", "Contacto", "Contato"),
