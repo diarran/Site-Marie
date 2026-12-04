@@ -29,7 +29,7 @@ OEIL = icone('<path d="M3 16c4-6 8.5-9 13-9s9 3 13 9c-4 6-8.5 9-13 9S7 22 3 16z"
 LUNE = icone('<path d="M21 4.5A12 12 0 1 0 27.5 21 10 10 0 0 1 21 4.5z"/>')
 ETOILE = icone('<path d="M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z"/>')
 
-NAV = [("index.html","Accueil"),("soins.html","Les soins"),("a-propos.html","À propos"),("contact.html","Contact")]
+NAV = [("index.html","Accueil"),("soins.html","Les soins"),("a-propos.html","À propos"),("formations.html","Formations"),("contact.html","Contact")]
 
 SOINS = [
   # SOINS : d'après Nj (1er déc. 2026). (nom, durée, lieu, texte, points). Tarifs : 80 €, sauf déprogrammation de magie 100 €.
@@ -179,6 +179,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
       <ul>
         <li>De préférence sur WhatsApp</li>
         <li>À Brunoy ou à distance</li>
+        <li><a href="contact.html#reserver" data-lien>Réserver en ligne</a></li>
         <li>Par e-mail : <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
         <li><a href="contact.html" data-lien>Écrire un message</a></li>
       </ul>
@@ -189,6 +190,8 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
     </div>
   </div>
 </footer>
+
+<button class="musique" type="button" aria-pressed="false" aria-label="Lancer la musique d’ambiance" data-curseur="Musique"><span class="musique__barres" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="musique__texte"><span>Musique</span><span>Pause</span></span></button>
 
 <a class="flottant" href="contact.html" data-wa="" data-curseur="WhatsApp" aria-label="Écrire à Marie Eve sur WhatsApp">{WA_ICON}</a>
 
@@ -205,7 +208,11 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/langues.js"></script>
 <script src="assets/soins-data.js"></script>
+<script src="assets/formations-data.js"></script>
 <script src="assets/main.js"></script>
+<script src="assets/musique.js"></script>
+<script src="assets/reservation.js"></script>
+<script src="assets/boutique.js"></script>
 <script src="assets/lotus.js"></script>
 <script src="assets/scene3d.js"></script>
 <script src="assets/experience.js"></script>
@@ -224,7 +231,7 @@ def recit_illu(n):
     return '<div class="recit__lotus" data-lotus></div>'
 
 RECIT = [
-  ("Vous m’écrivez", "Un clic sur « Prendre rendez-vous » ouvre WhatsApp. Dites-moi ce que vous traversez et vos disponibilités."),
+  ("Vous réservez", "Choisissez un créneau libre en ligne, le lundi ou le jeudi, ou écrivez-moi sur WhatsApp. Dites-moi ce que vous traversez."),
   ("Ici ou à distance", "Vous venez me voir à Brunoy, ou la séance se fait à distance, sur photo ou par la voix. Vous n’avez rien à préparer."),
   ("Le soin", "Je vous guide. Je perçois votre état émotionnel, les chocs, les blocages et les douleurs, et je travaille à les apaiser, à votre rythme."),
   ("Et après", "Je vous partage ce que j’ai perçu et quelques conseils simples pour les jours qui suivent."),
@@ -383,8 +390,8 @@ accueil = f'''
       <div class="conteneur etroit">
         <span class="surtitre" style="color:#FFF3DA">Prendre rendez-vous</span>
         <h2>Et si vous preniez <em>un moment pour vous&nbsp;?</em></h2>
-        <p class="chapeau">Écrivez-moi directement sur WhatsApp. Je vous réponds personnellement pour convenir d’un créneau.</p>
-        <div class="actions">{wa()}</div>
+        <p class="chapeau">Choisissez votre créneau en ligne, le lundi ou le jeudi, ou écrivez-moi directement sur WhatsApp.</p>
+        <div class="actions">{wa()}<a class="bouton bouton--clair bouton--resa" href="contact.html#reserver" data-lien data-aimant data-curseur="Réserver"><span class="roule"><span>Choisir un créneau</span><span>Choisir un créneau</span></span></a></div>
       </div>
     </div>
   </div>
@@ -419,7 +426,7 @@ FAQ = [
   ("Combien coûte une séance ?", "Toutes les séances sont à 80 €, en présence comme à distance, sauf la déprogrammation de magie à 100 €. En présence, une séance dure environ une heure."),
   ("Où ont lieu les séances ?", "Je vous reçois chez moi, à Brunoy. Je ne me déplace pas à domicile. Si vous ne pouvez pas venir, la séance peut se faire à distance."),
   ("Recevez-vous les enfants ?", "Oui. Pour les enfants de moins de 7 ans, les séances se font uniquement à distance. À partir de 7 ans, en présence à Brunoy ou à distance."),
-  ("Comment prendre rendez-vous ?", "De préférence sur WhatsApp : chaque bouton « Prendre rendez-vous » du site ouvre la conversation avec un message déjà prêt."),
+  ("Comment prendre rendez-vous ?", "Choisissez un créneau libre sur la page Contact (les séances ont lieu le lundi et le jeudi), ou écrivez-moi sur WhatsApp : chaque bouton « Prendre rendez-vous » ouvre la conversation avec un message déjà prêt. Si aucun créneau ne vous convient, indiquez vos disponibilités et je vous propose un rendez-vous."),
   ("Les soins remplacent-ils un suivi médical ?", "Non. Mon accompagnement est complémentaire, y compris pendant un parcours de PMA ou après une opération. Ne modifiez jamais un traitement sans l’avis de votre médecin."),
 ]
 faq = "".join(f'<details data-r="monte"><summary data-curseur="Ouvrir">{q}<span class="plus" aria-hidden="true"></span></summary><div class="faq__corps"><p>{r}</p></div></details>' for q,r in FAQ)
@@ -555,48 +562,218 @@ contact = f'''
   <div class="conteneur">
     <span class="surtitre" data-r="masque">Contact et rendez-vous</span>
     <h1 class="titre-xxl" data-xxl><span class="ligne">Prendre</span><span class="ligne"><em class="degrade-anime">rendez-vous</em></span></h1>
-    <p class="chapeau" data-r="monte">Les rendez-vous se prennent sur WhatsApp. Le plus simple : cliquez sur le bouton. Vous pouvez aussi remplir le petit formulaire ci-dessous, qui prépare le message pour vous.</p>
-    <div class="actions" data-r="monte">{wa()}</div>
+    <p class="chapeau" data-r="monte">Choisissez votre créneau ci-dessous, le lundi ou le jeudi, ou écrivez-moi sur WhatsApp : je vous réponds au plus vite.</p>
+    <div class="actions" data-r="monte"><a class="bouton bouton--wa bouton--resa" href="#reserver" data-aimant data-curseur="Réserver"><span class="roule"><span>Choisir un créneau</span><span>Choisir un créneau</span></span></a>{wa("Écrire sur WhatsApp", cls="bouton bouton--clair")}</div>
   </div>
 </section>
 
-<section class="section" style="padding-top:30px" data-repere="Formulaire">
+<section class="section reservation" id="reserver" style="padding-top:30px" data-repere="Réserver">
   <div class="conteneur">
-    <div class="grille grille-2" style="align-items:start">
-      <form class="formulaire" id="formulaire" novalidate data-r="gauche">
-        <h2 style="font-size:2rem" data-titre>Préparer <em>mon message</em></h2>
-        <div class="champs-2">
-          <div class="champ champ--flottant"><input id="prenom" name="prenom" autocomplete="given-name" required placeholder=" "><label for="prenom">Prénom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre prénom.</div></div>
-          <div class="champ champ--flottant"><input id="commune" name="commune" placeholder=" "><label for="commune">Votre ville ou pays</label><i class="champ__ligne"></i>{OK}</div>
+    <div class="resa" data-resa>
+      <div class="resa__tete">
+        <div>
+          <span class="surtitre" data-r="masque">Réservation en ligne</span>
+          <h2 data-titre>Choisir <em>mon créneau</em></h2>
+          <p class="chapeau" data-r="monte">Je reçois le lundi et le jeudi. Choisissez un créneau libre : je vous confirme le rendez-vous au plus vite. Aucun paiement en ligne.</p>
         </div>
-        <div class="champ"><label for="soin">Soin souhaité</label>
-          <select id="soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
-        <div class="champs-2">
-          <div class="champ champ--flottant"><input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" "><label for="telephone">Votre numéro WhatsApp</label><i class="champ__ligne"></i>{OK}</div>
-          <div class="champ champ--flottant"><input id="dispos" name="dispos" placeholder=" "><label for="dispos">Vos disponibilités (ex. mardi après-midi)</label><i class="champ__ligne"></i>{OK}</div>
+        <div class="resa__onglets" role="tablist" aria-label="Façon de réserver" data-r="monte">
+          <button type="button" role="tab" aria-selected="true" data-resa-onglet="creneau" data-curseur="Choisir">Choisir un créneau</button>
+          <button type="button" role="tab" aria-selected="false" data-resa-onglet="dispos" data-curseur="Proposer">Aucun créneau ne me convient</button>
+          <i class="resa__indic" aria-hidden="true"></i>
         </div>
-        <div class="champ champ--flottant"><textarea id="message" name="message" placeholder=" "></textarea><label for="message">Quelques mots sur ce que vous traversez</label><i class="champ__ligne"></i></div>
-        <button class="bouton bouton--wa" type="submit" data-aimant data-curseur="Envoyer">{WA_ICON}<span class="roule"><span>Envoyer sur WhatsApp</span><span>Envoyer sur WhatsApp</span></span></button>
-        <p class="note" style="margin-top:14px">Le formulaire ouvre WhatsApp avec votre message prêt à envoyer. Votre prénom, votre numéro et votre demande sont aussi transmis à Marie Eve pour qu’elle n’oublie pas de vous répondre (voir les mentions légales).</p>
+      </div>
+
+      <form class="formulaire resa__panneau" data-resa-panneau="creneau" novalidate>
+        <div class="resa__etape"><span class="resa__num">1</span><h3>Le soin</h3></div>
+        <div class="champs-2">
+          <div class="champ"><label for="r-soin">Soin souhaité</label>
+            <select id="r-soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
+          <div class="champ"><span class="champ__titre">Où ?</span>
+            <div class="pastilles" data-resa-modalite role="radiogroup" aria-label="Lieu de la séance">
+              <button type="button" role="radio" aria-checked="true" data-k="presentiel">À Brunoy</button>
+              <button type="button" role="radio" aria-checked="false" data-k="visio">En visio</button>
+              <button type="button" role="radio" aria-checked="false" data-k="distance">À distance</button>
+            </div>
+            <p class="resa__aide" data-resa-aide-modalite></p>
+          </div>
+        </div>
+
+        <div class="resa__etape"><span class="resa__num">2</span><h3>Le créneau</h3></div>
+        <div class="agenda" data-agenda>
+          <div class="agenda__nav">
+            <button type="button" class="agenda__fleche" data-agenda-prec aria-label="Semaine précédente">←</button>
+            <p class="agenda__titre" data-agenda-titre aria-live="polite">Chargement des créneaux…</p>
+            <button type="button" class="agenda__fleche" data-agenda-suiv aria-label="Semaine suivante">→</button>
+          </div>
+          <div class="agenda__jours" data-agenda-jours><div class="agenda__chargement"><i></i><i></i><i></i></div></div>
+          <p class="agenda__legende"><span><i class="libre"></i>Libre</span><span><i class="pris"></i>Déjà pris</span></p>
+        </div>
+        <p class="resa__choisi" data-resa-choisi hidden></p>
+
+        <div class="resa__etape"><span class="resa__num">3</span><h3>Vos coordonnées</h3></div>
+        <div class="champs-2">
+          <div class="champ champ--flottant"><input id="r-prenom" name="prenom" autocomplete="given-name" required placeholder=" "><label for="r-prenom">Prénom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre prénom.</div></div>
+          <div class="champ champ--flottant"><input id="r-nom" name="nom" autocomplete="family-name" required placeholder=" "><label for="r-nom">Nom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre nom.</div></div>
+        </div>
+        <div class="champ champ--flottant"><input id="r-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="r-tel">Téléphone (WhatsApp de préférence) *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez un numéro valide.</div></div>
+        <div class="champ champ--flottant"><textarea id="r-message" name="message" placeholder=" "></textarea><label for="r-message">Quelques mots sur ce que vous traversez (facultatif)</label><i class="champ__ligne"></i></div>
+        <p class="resa__erreur" data-resa-erreur hidden></p>
+        <button class="bouton bouton--wa bouton--resa-envoi" type="submit" data-aimant data-curseur="Réserver"><span class="roule"><span>Réserver ce créneau</span><span>Réserver ce créneau</span></span></button>
+        <p class="note" style="margin-top:14px">Votre demande arrive directement dans l’agenda de Marie Eve, qui vous confirme le rendez-vous par message. Vos informations servent uniquement à organiser la séance (voir les mentions légales).</p>
       </form>
-      <div>
-        <div class="recit__lotus" data-lotus style="width:140px;margin:-20px 0 10px" aria-hidden="true"></div>
-        <h2 style="font-size:2rem" data-titre>Informations <em>pratiques</em></h2>
-        <ul class="coordonnees">
-          <!-- >>> COORDONNÉES : lieu et horaires à confirmer -->
-          <li data-r="droite"><strong>Rendez-vous</strong>De préférence sur WhatsApp</li>
-          <li data-r="droite"><strong>E-mail</strong><a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
-          <li data-r="droite"><strong>Lieu des séances</strong>Chez moi, à Brunoy (Essonne). Je ne me déplace pas à domicile.</li>
-          <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance. La DTMA et l’hypnose régressive se font uniquement en présentiel.</li>
-          <li data-r="droite"><strong>Enfants</strong>Moins de 7 ans : à distance uniquement</li>
-          <li data-r="droite"><strong>Horaires</strong>Sur rendez-vous, du lundi au samedi</li>
-          <li data-r="droite"><strong>Réponse</strong>Je vous réponds personnellement, au plus vite</li>
-        </ul>
-        <p class="avertissement" data-r="gauche">Les soins énergétiques ne remplacent pas un suivi médical. En cas d’urgence, appelez le 15.</p>
+
+      <form class="formulaire resa__panneau" data-resa-panneau="dispos" hidden novalidate>
+        <p class="resa__intro">Tous les créneaux sont pris, ou aucun ne vous convient&nbsp;? Indiquez vos disponibilités : je vous propose un rendez-vous au plus vite.</p>
+        <div class="champs-2">
+          <div class="champ champ--flottant"><input id="d-prenom" name="prenom" autocomplete="given-name" required placeholder=" "><label for="d-prenom">Prénom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre prénom.</div></div>
+          <div class="champ champ--flottant"><input id="d-nom" name="nom" autocomplete="family-name" required placeholder=" "><label for="d-nom">Nom *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez votre nom.</div></div>
+        </div>
+        <div class="champs-2">
+          <div class="champ champ--flottant"><input id="d-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="d-tel">Téléphone (WhatsApp de préférence) *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez un numéro valide.</div></div>
+          <div class="champ"><label for="d-soin">Soin souhaité</label>
+            <select id="d-soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
+        </div>
+        <div class="champ"><span class="champ__titre">Les jours qui m’arrangent</span>
+          <div class="pastilles pastilles--multi" data-dispos-jours>
+            <button type="button" aria-pressed="false" data-fr="lundi">Lundi</button><button type="button" aria-pressed="false" data-fr="mardi">Mardi</button><button type="button" aria-pressed="false" data-fr="mercredi">Mercredi</button><button type="button" aria-pressed="false" data-fr="jeudi">Jeudi</button><button type="button" aria-pressed="false" data-fr="vendredi">Vendredi</button><button type="button" aria-pressed="false" data-fr="samedi">Samedi</button>
+          </div></div>
+        <div class="champ"><span class="champ__titre">Plutôt…</span>
+          <div class="pastilles pastilles--multi" data-dispos-moments>
+            <button type="button" aria-pressed="false" data-fr="le matin">Le matin</button><button type="button" aria-pressed="false" data-fr="l’après-midi">L’après-midi</button><button type="button" aria-pressed="false" data-fr="en fin de journée">En fin de journée</button>
+          </div></div>
+        <div class="champ champ--flottant"><textarea id="d-precisions" name="precisions" placeholder=" "></textarea><label for="d-precisions">Précisions (ex. à partir du 15, plutôt en visio…)</label><i class="champ__ligne"></i></div>
+        <p class="resa__erreur" data-resa-erreur hidden></p>
+        <button class="bouton bouton--wa bouton--resa-envoi" type="submit" data-aimant data-curseur="Envoyer"><span class="roule"><span>Envoyer mes disponibilités</span><span>Envoyer mes disponibilités</span></span></button>
+      </form>
+
+      <div class="resa__merci" data-resa-merci hidden tabindex="-1">
+        <svg class="resa__coche" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-24"/></svg>
+        <h3 data-merci-titre>Merci&nbsp;!</h3>
+        <p data-merci-texte></p>
+        <div class="actions"><a class="bouton bouton--wa" href="#" data-merci-wa target="_blank" rel="noopener" data-curseur="WhatsApp">{WA_ICON}<span class="roule"><span>Prévenir aussi sur WhatsApp</span><span>Prévenir aussi sur WhatsApp</span></span></a>
+        <button class="lien-fleche" type="button" data-merci-encore>Faire une autre demande</button></div>
       </div>
     </div>
   </div>
 </section>
+
+<section class="section section--sable" data-repere="Infos pratiques">
+  <div class="conteneur">
+    <div class="grille grille-2" style="align-items:start">
+      <div>
+        <div class="recit__lotus" data-lotus style="width:140px;margin:-20px 0 10px" aria-hidden="true"></div>
+        <h2 style="font-size:2rem" data-titre>Informations <em>pratiques</em></h2>
+        <p data-r="monte">Vous préférez écrire&nbsp;? WhatsApp reste le moyen le plus simple pour me joindre.</p>
+        <div class="actions" data-r="monte">{wa("Écrire sur WhatsApp")}</div>
+      </div>
+      <ul class="coordonnees">
+        <li data-r="droite"><strong>Rendez-vous</strong>En ligne sur cette page, ou sur WhatsApp</li>
+        <li data-r="droite"><strong>E-mail</strong><a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
+        <li data-r="droite"><strong>Jours de consultation</strong>Le lundi et le jeudi, sur rendez-vous</li>
+        <li data-r="droite"><strong>Lieu des séances</strong>Chez moi, à Brunoy (Essonne). Je ne me déplace pas à domicile.</li>
+        <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance. La DTMA et l’hypnose régressive se font uniquement en présentiel.</li>
+        <li data-r="droite"><strong>Enfants</strong>Moins de 7 ans : à distance uniquement</li>
+        <li data-r="droite"><strong>Réponse</strong>Je vous réponds personnellement, au plus vite</li>
+      </ul>
+    </div>
+    <p class="avertissement" data-r="gauche" style="margin-top:40px">Les soins énergétiques ne remplacent pas un suivi médical. En cas d’urgence, appelez le 15.</p>
+  </div>
+</section>
+'''
+
+# ---------------------------------------------------------------- FORMATIONS (boutique, maquette)
+# >>> MAQUETTE demandée par Nj le 4 déc. 2026 : titres, contenus et prix sont des exemples à remplacer.
+#     Aucun paiement n'est branché : le panier explique que la boutique ouvre bientôt.
+FORMATIONS = [
+  ("Les bases de l’énergie", "Comprendre et ressentir son corps énergétique", "Débuter", 8, "3 h 10", 120, "aube",
+   ["Qu’est-ce que l’énergie ?", "Les chakras et les corps subtils", "Apprendre à ressentir", "Ancrage et centrage", "Premier auto-soin guidé", "Questions fréquentes"]),
+  ("Se protéger au quotidien", "Nettoyer son énergie et garder sa bulle", "Tous niveaux", 5, "1 h 25", 49, "lavande",
+   ["Reconnaître une fatigue énergétique", "Le nettoyage du matin", "La bulle de protection", "Après une journée difficile", "Rituel du soir"]),
+  ("Harmoniser sa maison", "Purifier les lieux où l’on vit", "Tous niveaux", 4, "1 h 05", 39, "or",
+   ["Sentir l’énergie d’une pièce", "Les gestes simples de purification", "Les objets et les plantes", "Garder un lieu apaisé"]),
+  ("Méditations guidées", "Six voyages pour retrouver le calme", "Tous niveaux", 6, "1 h 20", 29, "nuit",
+   ["Respiration de lumière", "Le jardin intérieur", "Lâcher les tensions", "Rencontre avec son guide", "Sommeil paisible", "Gratitude"]),
+  ("Initiation à la canalisation", "Ouvrir son intuition en confiance", "Approfondir", 10, "4 h 30", 150, "aurore",
+   ["Le cadre et la protection", "Développer son ressenti", "Recevoir des messages", "Écriture intuitive", "Exercices pratiques", "Partager un message avec tact"]),
+  ("Libérer ses émotions", "Apaiser ce qui pèse, à son rythme", "Tous niveaux", 6, "2 h", 69, "sauge",
+   ["Accueillir ce que l’on ressent", "Le corps garde la mémoire", "Exercices de libération", "Se pardonner", "Retrouver l’élan"]),
+]
+def carte_formation(i, f):
+    titre, sous, niveau, nb, duree, prix, teinte, lecons = f
+    return f'''
+      <article class="forma" data-r="{'gauche' if i%2==0 else 'droite'}" data-relief data-forma="{i}">
+        <button class="forma__visuel forma__visuel--{teinte}" type="button" data-forma-ouvrir="{i}" data-curseur="Aperçu" aria-label="Voir le programme : {titre}">
+          <span class="forma__lecture" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          <span class="forma__duree">{nb} vidéos · {duree}</span>
+          <span class="forma__niveau">{niveau}</span>
+        </button>
+        <div class="forma__corps">
+          <h3>{titre}</h3>
+          <p>{sous}</p>
+          <div class="forma__pied">
+            <span class="forma__prix">{prix} €</span>
+            <button class="bouton bouton--clair forma__ajout" type="button" data-forma-ajout="{i}" data-curseur="Ajouter"><span class="roule"><span>Ajouter au panier</span><span>Ajouter au panier</span></span></button>
+          </div>
+        </div>
+      </article>'''
+
+formations = f'''
+<section class="ouverture ouverture--page" data-repere="Formations">
+  <canvas class="scene3d" aria-hidden="true" data-cristal-droite></canvas>
+  <div class="halo halo--1" aria-hidden="true"></div><div class="halo halo--2" aria-hidden="true"></div>
+  <div class="conteneur">
+    <span class="surtitre" data-r="masque">Boutique · Formations vidéo</span>
+    <h1 class="titre-xxl" data-xxl><span class="ligne">Apprendre</span><span class="ligne"><em class="degrade-anime">chez vous</em>,</span><span class="ligne">à votre rythme</span></h1>
+    <p class="chapeau" data-r="monte">Des formations en vidéo pour prendre soin de votre énergie au quotidien, transmises avec la même douceur qu’en séance. À regarder quand vous voulez, autant de fois que vous le souhaitez.</p>
+    <p class="bientot" data-r="monte"><i aria-hidden="true"></i>La boutique ouvre bientôt</p>
+  </div>
+</section>
+
+{defile(["Formations vidéo","À votre rythme","Accès illimité","Énergie","Protection","Méditation"])}
+
+<section class="section" data-repere="Catalogue">
+  <div class="conteneur">
+    <div class="entete-section">
+      <span class="surtitre" data-r="masque">Le catalogue</span>
+      <h2 data-titre>Les <em>formations</em></h2>
+    </div>
+    <div class="grille grille-3 formations-grille">{"".join(carte_formation(i,f) for i,f in enumerate(FORMATIONS))}
+    </div>
+  </div>
+</section>
+
+<section class="section section--sable fond-anime" data-repere="Comment ça marche">
+  <div class="conteneur">
+    <div class="entete-section"><span class="surtitre" data-r="masque">Comment ça marche</span><h2 data-titre>Simple, <em>en trois temps</em></h2></div>
+    <div class="grille grille-3">
+      <div class="carte" data-r="zoom" data-relief><i class="carte__reflet"></i><span class="num">i.</span><h3>Je choisis</h3><p>Une formation, ou plusieurs : elles se suivent dans l’ordre qui vous parle.</p></div>
+      <div class="carte" data-r="zoom" data-relief><i class="carte__reflet"></i><span class="num">ii.</span><h3>Je reçois mon accès</h3><p>Un lien personnel par e-mail, valable sur téléphone, tablette et ordinateur.</p></div>
+      <div class="carte" data-r="zoom" data-relief><i class="carte__reflet"></i><span class="num">iii.</span><h3>J’avance à mon rythme</h3><p>Les vidéos restent disponibles : revenez-y aussi souvent que nécessaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--nuit bandeau" data-repere="Être prévenu">
+  <div class="rayons" aria-hidden="true"></div>
+  <canvas class="etincelles" aria-hidden="true"></canvas>
+  <div class="conteneur etroit">
+    <h2 data-titre>Être prévenu <em>de l’ouverture</em></h2>
+    <p class="chapeau" data-r="monte">Écrivez-moi sur WhatsApp : je vous envoie un message dès que les formations sont disponibles.</p>
+    <div class="actions" data-r="zoom"><a class="bouton bouton--wa" href="contact.html" data-wa-texte="prevenirFormations" data-curseur="WhatsApp" data-aimant>{WA_ICON}<span class="roule"><span>Me prévenir sur WhatsApp</span><span>Me prévenir sur WhatsApp</span></span></a></div>
+  </div>
+</section>
+
+<aside class="panier" aria-label="Panier" aria-hidden="true">
+  <div class="panier__fond" data-panier-fermer></div>
+  <div class="panier__boite" role="dialog" aria-modal="true" aria-labelledby="panier-titre">
+    <div class="panier__tete"><h2 id="panier-titre">Mon <em>panier</em></h2><button class="modale__fermer" type="button" data-panier-fermer aria-label="Fermer">×</button></div>
+    <ul class="panier__liste" data-panier-liste></ul>
+    <div class="panier__total"><span>Total</span><b data-panier-total>0 €</b></div>
+    <button class="bouton bouton--wa panier__payer" type="button" disabled><span class="roule"><span>Paiement bientôt disponible</span><span>Paiement bientôt disponible</span></span></button>
+    <p class="note">Maquette : la boutique n’est pas encore ouverte, aucun paiement n’est possible pour l’instant.</p>
+  </div>
+</aside>
+<button class="panier__bouton" type="button" data-panier-ouvrir aria-label="Ouvrir le panier" data-curseur="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b data-panier-nb>0</b></button>
 '''
 
 # ---------------------------------------------------------------- MENTIONS LÉGALES
@@ -620,11 +797,13 @@ mentions = f'''
     <h2>Hébergement</h2>
     <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. vercel.com</p>
     <h2>Données personnelles</h2>
-    <p>Lorsque vous utilisez le formulaire de contact, votre prénom, votre numéro de téléphone, le soin souhaité et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
+    <p>Lorsque vous réservez un créneau, indiquez vos disponibilités ou laissez vos coordonnées avant d’ouvrir WhatsApp, votre prénom, votre nom, votre numéro de téléphone, le soin souhaité, le créneau choisi ou vos disponibilités et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
     <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp ou à <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
-    <p>Le formulaire ouvre ensuite WhatsApp avec votre message prêt à envoyer ; les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
+    <p>Les boutons WhatsApp ouvrent ensuite WhatsApp avec votre message prêt à envoyer ; les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
     <h2>Avertissement</h2>
     <p>Les soins énergétiques et la guidance proposés sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
+    <h2>Musique</h2>
+    <p>Musique d’ambiance : « Harpe de cristal 02 », Anne-Laure Glannaz. Elle ne démarre que si vous l’activez avec le bouton « Musique ».</p>
     <h2>Propriété intellectuelle</h2>
     <p>Les textes, visuels et éléments graphiques de ce site sont la propriété de Marie Eve Lopez, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
   </div>
@@ -635,8 +814,9 @@ pages = [
   ("accueil","index.html","Marie Eve Lopez — Énergéticienne et médium à Brunoy","Soins énergétiques et guidance médiumnique à Brunoy (Essonne) et à distance. Rendez-vous sur WhatsApp avec Marie Eve Lopez.",accueil),
   ("soins","soins.html","Les soins — Marie Eve Lopez, énergéticienne à Brunoy","Soin énergétique, guidance médiumnique, DTMA, nettoyage des lieux, libération des karmas, déprogrammation de magie : à Brunoy ou à distance, dès 80 €.",soins),
   ("apropos","a-propos.html","À propos — Marie Eve Lopez, énergéticienne à Brunoy","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez.",apropos),
+  ("formations","formations.html","Formations vidéo — Marie Eve Lopez, énergéticienne","Formations en vidéo pour prendre soin de votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
   ("mentions","mentions-legales.html","Mentions légales — Marie Eve Lopez","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
-  ("contact","contact.html","Contact et rendez-vous — Marie Eve Lopez","Prendre rendez-vous sur WhatsApp pour une séance à Brunoy ou à distance.",contact),
+  ("contact","contact.html","Contact et rendez-vous — Marie Eve Lopez","Réserver un créneau en ligne le lundi ou le jeudi, ou prendre rendez-vous sur WhatsApp, pour une séance à Brunoy ou à distance.",contact),
 ]
 COMMENTAIRE = re.compile(r"<!--.*?-->", re.S)
 TEXTE = re.compile(r">([^<]+)<")
@@ -673,6 +853,9 @@ for lang, *_ in LANGUES:
 # Données des soins pour la fenêtre de détail, dans chaque langue
 donnees = {l[0]: [{"nom":t(l[0],s[0]),"duree":t(l[0],s[1]),"lieu":t(l[0],s[2]),"texte":t(l[0],s[3]),"points":[t(l[0],p) for p in s[4]],"tarif":("100 €" if "magie" in s[0] else "80 €")} for s in SOINS] for l in LANGUES}
 (OUT/"assets"/"soins-data.js").write_text("window.SOINS_LANGUES = " + json.dumps(donnees, ensure_ascii=False) + ";\nwindow.SOINS = window.SOINS_LANGUES[(document.documentElement.lang || \"fr\").slice(0, 2)] || window.SOINS_LANGUES.fr;\n", encoding="utf-8")
+# Formations (boutique, maquette), dans chaque langue
+forma = {l[0]: [{"titre":t(l[0],f[0]),"sous":t(l[0],f[1]),"niveau":t(l[0],f[2]),"nb":f[3],"duree":f[4],"prix":f[5],"teinte":f[6],"lecons":[t(l[0],x) for x in f[7]]} for f in FORMATIONS] for l in LANGUES}
+(OUT/"assets"/"formations-data.js").write_text("window.FORMATIONS_LANGUES = " + json.dumps(forma, ensure_ascii=False) + ";\nwindow.FORMATIONS = window.FORMATIONS_LANGUES[(document.documentElement.lang || \"fr\").slice(0, 2)] || window.FORMATIONS_LANGUES.fr;\n", encoding="utf-8")
 if manquants:
     print(f"{len(manquants)} phrase(s) sans traduction dans outils/traductions.py :")
     for m in manquants: print("  " + repr(m))
