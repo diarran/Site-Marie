@@ -156,6 +156,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
       <ul>
         <li>De préférence sur WhatsApp</li>
         <li>À Brunoy ou à distance</li>
+        <li>Par e-mail : <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
         <li><a href="contact.html" data-lien>Écrire un message</a></li>
       </ul>
     </div>
@@ -560,6 +561,7 @@ contact = f'''
         <ul class="coordonnees">
           <!-- >>> COORDONNÉES : lieu et horaires à confirmer -->
           <li data-r="droite"><strong>Rendez-vous</strong>De préférence sur WhatsApp</li>
+          <li data-r="droite"><strong>E-mail</strong><a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a></li>
           <li data-r="droite"><strong>Lieu des séances</strong>Chez moi, à Brunoy (Essonne). Je ne me déplace pas à domicile.</li>
           <li data-r="droite"><strong>À distance</strong>Partout dans le monde, sur photo ou par la voix. Le nettoyage des lieux se fait uniquement à distance. La DTMA et l’hypnose régressive se font uniquement en présentiel.</li>
           <li data-r="droite"><strong>Enfants</strong>Moins de 7 ans : à distance uniquement</li>
@@ -589,13 +591,13 @@ mentions = f'''
     <p>Marie Eve Lopez, entrepreneuse individuelle.<br>
     SIRET : 525 164 141 00018<br>
     Siège : Brunoy (91800), Essonne. <!-- >>> ADRESSE : la loi demande l'adresse de l'éditrice ; à compléter avec son accord (adresse complète ou domiciliation) -->
-    <br>Contact : par WhatsApp, via les boutons du site.<br>
+    <br>Contact : par WhatsApp, via les boutons du site, ou par e-mail à <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a>.<br>
     Directrice de la publication : Marie Eve Lopez.</p>
     <h2>Hébergement</h2>
     <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. vercel.com</p>
     <h2>Données personnelles</h2>
     <p>Lorsque vous utilisez le formulaire de contact, votre prénom, votre numéro de téléphone, le soin souhaité et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
-    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
+    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp ou à <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
     <p>Le formulaire ouvre ensuite WhatsApp avec votre message prêt à envoyer ; les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
     <h2>Avertissement</h2>
     <p>Les soins énergétiques et la guidance proposés sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
