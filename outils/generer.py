@@ -142,7 +142,7 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titre}</title>
-<meta name="description" content="{description}">{'\n<meta name="robots" content="noindex, nofollow">' if id_=="formations" else ""}
+<meta name="description" content="{description}">
 <meta name="theme-color" content="#FBF8F4">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/icones/icone.svg" type="image/svg+xml">
@@ -151,7 +151,7 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Marie Eve">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="{"noindex, nofollow" if id_=="formations" else "index, follow, max-image-preview:large"}">
 <link rel="canonical" href="{url}">
 <meta property="og:site_name" content="Marie Eve Lopez">
 <meta property="og:title" content="{titre}">
@@ -941,6 +941,7 @@ PRIORITE = {"index.html": "1.0", "soins.html": "0.9", "contact.html": "0.8", "a-
 entrees = []
 for lang, *_ in LANGUES:
     for _, f, *_ in pages:
+        if f == "formations.html": continue  # boutique pas encore publique
         alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l[1]}" href="{adresse(f, l[0])}"/>' for l in LANGUES)
         alt += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{adresse(f, "fr")}"/>'
         entrees.append(f"  <url>\n    <loc>{adresse(f, lang)}</loc>\n    <lastmod>{jour}</lastmod>\n    <priority>{PRIORITE[f]}</priority>{alt}\n  </url>")
