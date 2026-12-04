@@ -1067,7 +1067,7 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
 }
 
 /* Grille de disponibilités (jour + moment) */
-.dispo-grille{display:grid;grid-template-columns:minmax(52px,auto) repeat(3,1fr);gap:6px;align-items:center;}
+.dispo-grille{display:grid;grid-template-columns:minmax(52px,auto) repeat(2,1fr);gap:6px;align-items:center;}
 .dispo-grille__entete{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--encre-3);text-align:center;padding-bottom:2px;}
 .dispo-grille__jour{font:inherit;font-size:.85rem;font-weight:500;text-align:left;background:none;border:0;padding:6px 4px;color:var(--encre);cursor:pointer;border-radius:10px;transition:color .3s;}
 .dispo-grille__jour:hover{color:var(--violet);}

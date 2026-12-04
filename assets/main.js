@@ -71,7 +71,7 @@ window.Site = (function () {
     if (!boite) return null;
     if (boite._grille) return boite._grille;
     var J = t("joursC"), JL = t("joursL"), M = t("momentsC"), ML = t("moments");
-    var h = '<div class="dispo-grille" role="group" aria-label="' + esc(t("mesDispos")) + '"><span></span>' +
+    var h = '<div class="dispo-grille" style="grid-template-columns:minmax(52px,auto) repeat(' + M.length + ',1fr)" role="group" aria-label="' + esc(t("mesDispos")) + '"><span></span>' +
       M.map(function (m) { return '<span class="dispo-grille__entete">' + esc(m) + "</span>"; }).join("");
     /* Du lundi au samedi : Marie Eve ne travaille pas le dimanche. */
     J.slice(0, 6).forEach(function (j, i) {
