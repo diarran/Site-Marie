@@ -1099,3 +1099,8 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
 .agenda__legende{flex-wrap:wrap;}
 [data-theme=sombre] .agenda__jour.consult,[data-theme=sombre] .agenda__jour.ferme{background:#140F1D;}
 @media (max-width:700px){.agenda__jours{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}.agenda__jour{padding:12px;}.agenda__heures{grid-template-columns:1fr 1fr;gap:6px;}.creneau{font-size:.84rem;padding:9px 4px;}}
+
+/* Photo de Marie Eve */
+.portrait--photo picture{position:absolute;inset:0;}
+.portrait--photo .portrait__image{position:absolute;inset:-4%;width:108%;height:108%;max-width:none;object-fit:cover;object-position:50% 18%;background:none;}
+.portrait--photo{z-index:4;}

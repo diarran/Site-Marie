@@ -132,10 +132,8 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}catch(e){}}
       <div class="aura" aria-hidden="true"></div>
       <div class="gouttes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       
-      
-      <div class="portrait" role="img" aria-label="Placeholder for Marie Eve’s photo" data-curseur="Breathe" data-relief>
-        <div class="portrait__image"></div>
-        <div><span>M E</span>Photo of Marie Eve<br>coming soon</div>
+      <div class="portrait portrait--photo" data-curseur="Breathe" data-relief>
+        <picture><source type="image/webp" srcset="../assets/marie-eve-600.webp 600w, ../assets/marie-eve-1000.webp 1000w" sizes="(max-width:900px) 80vw, 440px"><img class="portrait__image" src="../assets/marie-eve-1000.jpg" srcset="../assets/marie-eve-600.jpg 600w, ../assets/marie-eve-1000.jpg 1000w" sizes="(max-width:900px) 80vw, 440px" width="1000" height="1250" alt="Marie Eve Lopez, energy healer and medium in Brunoy" decoding="async"></picture>
         <i class="portrait__reflet"></i>
       </div>
     </div></div>
