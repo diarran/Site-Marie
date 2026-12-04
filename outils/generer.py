@@ -711,14 +711,9 @@ contact = f'''
           <div class="champ"><label for="d-soin">Soin souhaité</label>
             <select id="d-soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
         </div>
-        <div class="champ"><span class="champ__titre">Les jours qui m’arrangent</span>
-          <div class="pastilles pastilles--multi" data-dispos-jours>
-            <button type="button" aria-pressed="false" data-fr="lundi">Lundi</button><button type="button" aria-pressed="false" data-fr="mardi">Mardi</button><button type="button" aria-pressed="false" data-fr="mercredi">Mercredi</button><button type="button" aria-pressed="false" data-fr="jeudi">Jeudi</button><button type="button" aria-pressed="false" data-fr="vendredi">Vendredi</button><button type="button" aria-pressed="false" data-fr="samedi">Samedi</button><button type="button" aria-pressed="false" data-fr="dimanche">Dimanche</button>
-          </div></div>
-        <div class="champ"><span class="champ__titre">Plutôt…</span>
-          <div class="pastilles pastilles--multi" data-dispos-moments>
-            <button type="button" aria-pressed="false" data-fr="le matin">Le matin</button><button type="button" aria-pressed="false" data-fr="l’après-midi">L’après-midi</button><button type="button" aria-pressed="false" data-fr="en fin de journée">En fin de journée</button>
-          </div></div>
+        <div class="champ"><span class="champ__titre">Mes disponibilités</span>
+          <p class="resa__aide" style="margin:0 0 12px">Touchez les moments où vous êtes libre, par exemple lundi matin, mardi après-midi ou vendredi matin. Marie Eve place votre rendez-vous et vous le confirme.</p>
+          <div data-dispos-grille></div></div>
         <div class="champ champ--flottant"><textarea id="d-precisions" name="precisions" placeholder=" "></textarea><label for="d-precisions">Précisions (ex. à partir du 15, plutôt en visio…)</label><i class="champ__ligne"></i></div>
         <p class="resa__erreur" data-resa-erreur hidden></p>
         <button class="bouton bouton--wa bouton--resa-envoi" type="submit" data-aimant data-curseur="Envoyer"><span class="roule"><span>Envoyer mes disponibilités</span><span>Envoyer mes disponibilités</span></span></button>

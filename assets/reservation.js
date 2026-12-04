@@ -294,30 +294,25 @@ window.Reservation = (function () {
       });
     });
 
-    /* ---------- Mes disponibilités ---------- */
-    formD.querySelectorAll(".pastilles--multi button").forEach(function (b) {
-      b.addEventListener("click", function () { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); });
-    });
+    /* ---------- Mes disponibilités (grille jour + moment) ---------- */
+    var grilleD = window.Site && Site.grille ? Site.grille(formD.querySelector("[data-dispos-grille]")) : null;
+    formD.addEventListener("change", function () { erreur(formD, ""); });
     formD.addEventListener("submit", function (e) {
       e.preventDefault();
       erreur(formD, "");
       var manque = [exiger(formD, "d-prenom"), exiger(formD, "d-nom"), exiger(formD, "d-tel", telOk)].filter(Boolean);
       if (manque.length) { manque[0].focus(); return; }
       var v = function (id) { return formD.querySelector("#" + id).value.trim(); };
-      var choix = function (sel, fr) { return Array.prototype.map.call(formD.querySelectorAll(sel + ' button[aria-pressed="true"]'), function (b) { return fr ? b.dataset.fr : b.textContent.toLowerCase(); }); };
-      var jours = choix("[data-dispos-jours]", true), moments = choix("[data-dispos-moments]", true);
-      var joursLu = choix("[data-dispos-jours]"), momentsLu = choix("[data-dispos-moments]");
-      if (!jours.length && !moments.length && !v("d-precisions")) { erreur(formD, T("errDispos")); return; }
-      var lignes = (NOMS_LANGUES[window.LANGUE] ? ["Langue : " + NOMS_LANGUES[window.LANGUE]] : []).concat(["Disponibilités (aucun créneau ne convient) :"]);
-      if (jours.length) lignes.push("Jours : " + jours.join(", "));
-      if (moments.length) lignes.push("Moments : " + moments.join(", "));
-      if (v("d-precisions")) lignes.push(v("d-precisions"));
+      var dispos = grilleD ? grilleD.texteFr() : [], disposLu = grilleD ? grilleD.texte() : [];
+      if (!dispos.length && !v("d-precisions")) { erreur(formD, T("errDispos")); return; }
+      var lignes = (NOMS_LANGUES[window.LANGUE] ? ["Langue : " + NOMS_LANGUES[window.LANGUE]] : []);
+      if (dispos.length) lignes.push("Disponibilités : " + dispos.join(", "));
+      if (v("d-precisions")) lignes.push("Précisions : " + v("d-precisions"));
       var selD = formD.querySelector("#d-soin");
       var d = { prenom: v("d-prenom"), nom: v("d-nom"), tel: v("d-tel"), soin: selD.value, soinLu: soinAffiche(selD) };
       var deux = LOCALE === "fr-FR" ? " : " : ": ";
-      var lignesWa = [T("dispos") + deux];
-      if (joursLu.length) lignesWa.push("· " + joursLu.join(", "));
-      if (momentsLu.length) lignesWa.push("· " + momentsLu.join(", "));
+      var lignesWa = [];
+      if (disposLu.length) lignesWa.push(T("mesDispos") + deux + disposLu.join(", "));
       if (v("d-precisions")) lignesWa.push(v("d-precisions"));
       var texteWa = [T("waDispos"), "", T("nom") + deux + d.prenom + " " + d.nom, d.soin ? T("soin") + deux + d.soinLu : ""].filter(Boolean).concat(lignesWa).join("\n");
       attente(formD, true);
@@ -327,7 +322,7 @@ window.Reservation = (function () {
           if (ok !== true) throw new Error("refus");
           remercier(T("merciPrenom").replace("{prenom}", d.prenom), T("merciDispos"), texteWa);
           formD.reset();
-          formD.querySelectorAll(".pastilles--multi button").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          if (grilleD) grilleD.vider();
           formD.querySelectorAll(".champ").forEach(function (c) { c.classList.remove("valide"); });
         }).catch(function () {
           attente(formD, false);

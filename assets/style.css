@@ -1061,3 +1061,20 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
   .musique-menu.joue .musique-menu__interrupteur,.musique-menu.attend .musique-menu__interrupteur{background:#F3C98A;}
   .musique-menu.joue .musique-menu__interrupteur i,.musique-menu.attend .musique-menu__interrupteur i{transform:translateX(18px);}
 }
+
+/* Grille de disponibilités (jour + moment) */
+.dispo-grille{display:grid;grid-template-columns:minmax(52px,auto) repeat(3,1fr);gap:6px;align-items:center;}
+.dispo-grille__entete{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--encre-3);text-align:center;padding-bottom:2px;}
+.dispo-grille__jour{font:inherit;font-size:.85rem;font-weight:500;text-align:left;background:none;border:0;padding:6px 4px;color:var(--encre);cursor:pointer;border-radius:10px;transition:color .3s;}
+.dispo-grille__jour:hover{color:var(--violet);}
+.dispo-grille__case{height:40px;border-radius:12px;border:1px solid rgba(141,107,203,.3);background:var(--papier);cursor:pointer;display:grid;place-items:center;transition:background .35s var(--courbe),border-color .35s,transform .25s var(--courbe);}
+.dispo-grille__case:hover{border-color:var(--violet);transform:translateY(-1px);}
+.dispo-grille__case svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s var(--courbe);}
+.dispo-grille__case[aria-pressed=true]{background:var(--nuit);border-color:var(--nuit);}
+.dispo-grille__case[aria-pressed=true] svg{stroke-dashoffset:0;}
+.dispo-grille__case:focus-visible,.dispo-grille__jour:focus-visible{outline:2px solid var(--or);outline-offset:2px;}
+.contact-rapide .dispo-grille__case{height:34px;}
+.contact-rapide .dispo-grille{gap:5px;}
+[data-theme=sombre] .dispo-grille__case{background:#221A33;}
+[data-theme=sombre] .dispo-grille__case[aria-pressed=true]{background:var(--violet);border-color:var(--violet);}
+@media (max-width:480px){.dispo-grille__entete{font-size:.62rem;letter-spacing:.04em;}}
