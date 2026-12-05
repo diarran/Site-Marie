@@ -1104,3 +1104,11 @@ button.lien-fleche{background:none;border:0;border-bottom:1px solid var(--or);pa
 .portrait--photo picture{position:absolute;inset:0;}
 .portrait--photo .portrait__image{position:absolute;inset:auto 0 0 0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%;background:none;transform-origin:50% 100%;}
 .portrait--photo{z-index:4;}
+
+/* Photo plus petite (retour de Marie Eve, 05/12) */
+.scene:has(.portrait--photo){max-width:400px;}
+.devoile-cadre:has(.portrait--photo){max-width:340px;width:100%;justify-self:center;margin-inline:auto;}
+@media (max-width:720px){
+  .scene:has(.portrait--photo){max-width:230px;}
+  .devoile-cadre:has(.portrait--photo){max-width:240px;}
+}
