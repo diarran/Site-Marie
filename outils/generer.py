@@ -101,7 +101,7 @@ def donnees_structurees(id_, fichier, titre, description, lang, url):
     personne = {"@type": "Person", "@id": DOMAINE + "/#marie-eve", "name": "Marie Eve Lopez",
                 "jobTitle": t(lang, "Énergéticienne et médium"), "worksFor": {"@id": DOMAINE + "/#entreprise"},
                 "url": adresse("a-propos.html", lang), "address": {"@type": "PostalAddress", "addressLocality": "Brunoy", "postalCode": "91800", "addressCountry": "FR"}}
-    site = {"@type": "WebSite", "@id": DOMAINE + "/#site", "url": DOMAINE + "/", "name": "Marie Eve Lopez",
+    site = {"@type": "WebSite", "@id": DOMAINE + "/#site", "url": DOMAINE + "/", "name": "Marie Eve Lopez", "alternateName": ["Marie Eve Lopez, énergéticienne et médium", "marieevelopez.com"],
             "inLanguage": [l[1] for l in LANGUES], "publisher": {"@id": DOMAINE + "/#entreprise"}}
     page_web = {"@type": {"apropos": "AboutPage", "contact": "ContactPage"}.get(id_, "WebPage"), "@id": url + "#page", "url": url,
                 "name": titre, "description": description, "inLanguage": code, "isPartOf": {"@id": DOMAINE + "/#site"},
@@ -145,8 +145,10 @@ def page(id_, fichier, titre, description, corps, lang="fr"):
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#FBF8F4">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icones/icone-96.png" sizes="96x96" type="image/png">
+<link rel="icon" href="/assets/icones/icone-192.png" sizes="192x192" type="image/png">
 <link rel="icon" href="/assets/icones/icone.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/icones/icone-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -885,12 +887,12 @@ mentions = f'''
 '''
 
 pages = [
-  ("accueil","index.html","Énergéticienne et médium à Brunoy (Essonne) — Marie Eve Lopez","Marie Eve Lopez, énergéticienne et médium à Brunoy (91) : soin énergétique, voyance, DTMA, hypnose. À Brunoy ou à distance, 80 €. Rendez-vous sur WhatsApp.",accueil),
-  ("soins","soins.html","Soins énergétiques, voyance et hypnose à Brunoy — Marie Eve Lopez","Soin énergétique, guidance, DTMA, hypnose régressive, nettoyage des lieux, karmas, déprogrammation de magie : à Brunoy (Essonne) ou à distance, dès 80 €.",soins),
-  ("apropos","a-propos.html","À propos — Marie Eve Lopez, médium et énergéticienne en Essonne","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez, qui reçoit à Brunoy (Essonne).",apropos),
-  ("formations","formations.html","Formations vidéo — Marie Eve Lopez, énergéticienne","Formations en vidéo pour prendre soin de votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
-  ("mentions","mentions-legales.html","Mentions légales — Marie Eve Lopez","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
-  ("contact","contact.html","Prendre rendez-vous à Brunoy — Marie Eve Lopez, énergéticienne et médium","Réservez une séance à Brunoy (Essonne) ou à distance, du lundi au samedi sur rendez-vous : créneaux en ligne le lundi et le jeudi, ou sur WhatsApp au 06 63 28 28 30.",contact),
+  ("accueil","index.html","Marie Eve Lopez — Énergéticienne et médium à Brunoy","Marie Eve Lopez, énergéticienne et médium à Brunoy (91) : soin énergétique, voyance, DTMA, hypnose. À Brunoy ou à distance, 80 €. Rendez-vous sur WhatsApp.",accueil),
+  ("soins","soins.html","Marie Eve Lopez — Soins énergétiques et voyance à Brunoy","Soin énergétique, guidance, DTMA, hypnose régressive, nettoyage des lieux, karmas, déprogrammation de magie : à Brunoy (Essonne) ou à distance, dès 80 €.",soins),
+  ("apropos","a-propos.html","Marie Eve Lopez — Parcours d’une médium et énergéticienne","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez, qui reçoit à Brunoy (Essonne).",apropos),
+  ("formations","formations.html","Marie Eve Lopez — Formations vidéo","Formations en vidéo pour prendre soin de votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
+  ("mentions","mentions-legales.html","Marie Eve Lopez — Mentions légales","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
+  ("contact","contact.html","Marie Eve Lopez — Rendez-vous à Brunoy ou à distance","Réservez une séance à Brunoy (Essonne) ou à distance, du lundi au samedi sur rendez-vous : créneaux en ligne le lundi et le jeudi, ou sur WhatsApp au 06 63 28 28 30.",contact),
 ]
 COMMENTAIRE = re.compile(r"<!--.*?-->", re.S)
 TEXTE = re.compile(r">([^<]+)<")
