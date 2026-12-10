@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Fleur de vie animée (Lottie) — Marie Eve ne veut pas de lotus — l'animation est décrite ici en données Lottie,
+   Lotus animé (Lottie), décor secondaire seulement : le symbole principal du site est la fleur de vie (fleur-de-vie.js) — l'animation est décrite ici en données Lottie,
    puis jouée par lottie-web, chargé seulement quand on en a besoin.
    ========================================================================== */
 window.Lotus = (function () {
   var chargement = null;
   function chargerLottie() {
     if (window.lottie) return Promise.resolve(window.lottie);
+    if (window.FleurDeVie) return window.FleurDeVie.charger();
     if (chargement) return chargement;
     chargement = new Promise(function (ok, ko) {
       var s = document.createElement("script");
@@ -22,40 +23,40 @@ window.Lotus = (function () {
   function kf(t, s, un) { var k = { t: t, s: s }; var e = un ? E1 : E; k.i = e.i; k.o = e.o; return k; }
   function tr() { return { ty: "tr", p: { a: 0, k: [0, 0] }, a: { a: 0, k: [0, 0] }, s: { a: 0, k: [100, 100] }, r: { a: 0, k: 0 }, o: { a: 0, k: 100 }, sk: { a: 0, k: 0 }, sa: { a: 0, k: 0 } }; }
 
-  /* Fleur de vie : 19 cercles qui se tracent l'un après l'autre (centre, premier anneau, second anneau),
-     puis le cercle extérieur ; ensuite la fleur tourne lentement et respire (boucle 100 → 200, sans saut
-     grâce à sa symétrie d'ordre 6). */
-  function cercle(x, y, rayon, couleur, epaisseur, debut, duree) {
-    return { ty: "gr", nm: "c", it: [
-      { ty: "el", d: 1, p: { a: 0, k: [x, y] }, s: { a: 0, k: [rayon * 2, rayon * 2] } },
-      { ty: "st", c: { a: 0, k: couleur }, o: { a: 0, k: 100 }, w: { a: 0, k: epaisseur }, lc: 2, lj: 2 },
-      { ty: "tm", s: { a: 0, k: 0 }, e: { a: 1, k: [kf(debut, [0], 1), kf(debut + duree, [100], 1)] }, o: { a: 0, k: 0 }, m: 1 },
-      tr()
-    ] };
+  function petale(ind, angle, couleur, opacite, retard, taille) {
+    return {
+      ddd: 0, ind: ind, ty: 4, nm: "petale" + ind, sr: 1, ao: 0, ip: 0, op: 150, st: 0, bm: 0,
+      ks: {
+        o: { a: 1, k: [kf(retard, [0], 1), kf(retard + 12, [100], 1)] },
+        r: { a: 1, k: [kf(retard, [0], 1), kf(retard + 40, [angle], 1), kf(retard + 80, [angle * 1.08], 1), kf(150, [angle], 1)] },
+        p: { a: 0, k: [100, 138, 0] }, a: { a: 0, k: [0, 0, 0] },
+        s: { a: 1, k: [kf(retard, [10, 10, 100]), kf(retard + 38, [100, 100, 100]), kf(110, [104, 108, 100]), kf(150, [100, 100, 100])] }
+      },
+      shapes: [{ ty: "gr", nm: "g", it: [
+        { ty: "el", d: 1, p: { a: 0, k: [0, -taille / 2] }, s: { a: 0, k: [taille * 0.38, taille] } },
+        { ty: "fl", c: { a: 0, k: couleur }, o: { a: 0, k: opacite }, r: 1 },
+        { ty: "st", c: { a: 0, k: [1, 1, 1, 1] }, o: { a: 0, k: 60 }, w: { a: 0, k: 1 }, lc: 2, lj: 2 },
+        tr()
+      ] }]
+    };
+  }
+  function coeur() {
+    return {
+      ddd: 0, ind: 99, ty: 4, nm: "coeur", sr: 1, ao: 0, ip: 0, op: 150, st: 0, bm: 0,
+      ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [100, 126, 0] }, a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [kf(30, [0, 0, 100]), kf(60, [110, 110, 100]), kf(75, [100, 100, 100]), kf(112, [118, 118, 100]), kf(150, [100, 100, 100])] } },
+      shapes: [{ ty: "gr", it: [
+        { ty: "el", d: 1, p: { a: 0, k: [0, 0] }, s: { a: 0, k: [16, 16] } },
+        { ty: "fl", c: { a: 0, k: [0.95, 0.79, 0.54, 1] }, o: { a: 0, k: 100 }, r: 1 }, tr()
+      ] }]
+    };
   }
   function donnees() {
-    var or = [0.81, 0.68, 0.42, 1], orClair = [0.95, 0.79, 0.54, 1], violet = [0.55, 0.42, 0.8, 1];
-    var r = 20, rad = Math.PI / 180, groupes = [], i, a;
-    groupes.push(cercle(0, 0, r, orClair, 1.6, 0, 22));
-    for (i = 0; i < 6; i++) { a = (-90 + 60 * i) * rad; groupes.push(cercle(r * Math.cos(a), r * Math.sin(a), r, or, 1.6, 8 + 4 * i, 22)); }
-    for (i = 0; i < 6; i++) {
-      a = (-90 + 60 * i) * rad; groupes.push(cercle(2 * r * Math.cos(a), 2 * r * Math.sin(a), r, or, 1.3, 34 + 4 * i, 22));
-      a = (-60 + 60 * i) * rad; groupes.push(cercle(Math.sqrt(3) * r * Math.cos(a), Math.sqrt(3) * r * Math.sin(a), r, or, 1.3, 36 + 4 * i, 22));
-    }
-    groupes.push(cercle(0, 0, 3 * r, violet, 2.2, 62, 34));
-    groupes.push(cercle(0, 0, 3 * r + 8, orClair, 1, 72, 30));
-    groupes.push({ ty: "gr", nm: "point", it: [
-      { ty: "el", d: 1, p: { a: 0, k: [0, 0] }, s: { a: 1, k: [kf(80, [0, 0]), kf(96, [7, 7]), kf(150, [9, 9]), kf(200, [7, 7])] } },
-      { ty: "fl", c: { a: 0, k: orClair }, o: { a: 0, k: 100 }, r: 1 }, tr()
-    ] });
-    var fleur = {
-      ddd: 0, ind: 1, ty: 4, nm: "fleur", sr: 1, ao: 0, ip: 0, op: 200, st: 0, bm: 0,
-      ks: { o: { a: 0, k: 100 }, p: { a: 0, k: [100, 100, 0] }, a: { a: 0, k: [0, 0, 0] },
-            r: { a: 1, k: [kf(0, [-30], 1), { t: 100, s: [0], i: { x: [1], y: [1] }, o: { x: [0], y: [0] } }, { t: 200, s: [60] }] },
-            s: { a: 1, k: [kf(0, [70, 70, 100]), kf(100, [100, 100, 100]), kf(150, [104, 104, 100]), { t: 200, s: [100, 100, 100] }] } },
-      shapes: groupes
-    };
-    return { v: "5.7.4", fr: 30, ip: 0, op: 200, w: 200, h: 200, nm: "fleur de vie", ddd: 0, assets: [], layers: [fleur] };
+    var violet = [0.55, 0.42, 0.8, 1], lilas = [0.73, 0.61, 0.92, 1], or = [0.95, 0.79, 0.54, 1];
+    var couches = [coeur()];
+    var p = [[-78, or, 70, 18, 70], [78, or, 70, 18, 70], [-52, lilas, 75, 10, 86], [52, lilas, 75, 10, 86], [-26, violet, 80, 4, 98], [26, violet, 80, 4, 98], [0, lilas, 85, 0, 106]];
+    p.forEach(function (x, i) { couches.push(petale(i + 1, x[0], x[1], x[2], x[3], x[4])); });
+    return { v: "5.7.4", fr: 30, ip: 0, op: 150, w: 200, h: 200, nm: "lotus", ddd: 0, assets: [], layers: couches };
   }
 
   function monter(el) {
@@ -65,7 +66,7 @@ window.Lotus = (function () {
     chargerLottie().then(function (lottie) {
       if (detruit) return;
       anim = lottie.loadAnimation({ container: el, renderer: "svg", loop: false, autoplay: true, animationData: donnees() });
-      anim.addEventListener("complete", function () { anim.loop = true; anim.playSegments([100, 200], true); });
+      anim.addEventListener("complete", function () { anim.loop = true; anim.playSegments([75, 150], true); });
     }).catch(function () {});
     return function () { detruit = true; if (anim) anim.destroy(); };
   }
