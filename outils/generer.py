@@ -296,6 +296,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
 <script src="assets/boutique.js"></script>
 <script src="assets/installer.js"></script>
 <script src="assets/fleur-de-vie.js"></script>
+<script src="assets/lotus.js"></script>
 <script src="assets/scene3d.js"></script>
 <script src="assets/experience.js"></script>
 </body>
@@ -310,7 +311,7 @@ def recit_illu(n):
     if n == 4:  # soleil levant
         return '<svg viewBox="0 0 160 120"><path d="M20 90h120"/><path d="M45 90a35 35 0 0 1 70 0"/>' + ''.join(
             f'<line x1="{80+44*math.cos(math.radians(a)):.1f}" y1="{90-44*math.sin(math.radians(a)):.1f}" x2="{80+58*math.cos(math.radians(a)):.1f}" y2="{90-58*math.sin(math.radians(a)):.1f}"/>' for a in range(20,170,25)) + '<path d="M40 104h80M60 114h40"/></svg>'
-    return '<div class="recit__fleur" data-fleurvie></div>'
+    return '<div class="recit__fleur" data-lotus></div>'  # lotus décoratif (secondaire ; le symbole principal est la fleur de vie)
 
 RECIT = [
   ("Vous réservez", "Réservez en ligne un créneau le lundi ou le jeudi, ou écrivez-moi sur WhatsApp pour un autre jour. Dites-moi ce que vous traversez."),
@@ -737,7 +738,7 @@ contact = f'''
   <div class="conteneur">
     <div class="grille grille-2" style="align-items:start">
       <div>
-        <div class="recit__fleur" data-fleurvie style="width:140px;margin:-20px 0 10px" aria-hidden="true"></div>
+        <div class="recit__fleur" data-lotus style="width:140px;margin:-20px 0 10px" aria-hidden="true"></div>
         <h2 style="font-size:2rem" data-titre>Informations <em>pratiques</em></h2>
         <p data-r="monte">Vous préférez écrire&nbsp;? WhatsApp reste le moyen le plus simple pour me joindre.</p>
         <div class="actions" data-r="monte">{wa("Écrire sur WhatsApp")}</div>

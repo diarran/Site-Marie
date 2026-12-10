@@ -208,6 +208,7 @@
   if (reduit || !g || !ST) {
     const c = $1(".chargeur"); if (c) c.remove();
     $("[data-fleurvie]").forEach(el => window.FleurDeVie && FleurDeVie.monter(el));
+    $("[data-lotus]").forEach(el => window.Lotus && Lotus.monter(el));
     return;
   }
 
@@ -640,10 +641,11 @@
       let n = null;
       if (el.matches(".scene3d") && window.Scene3D) n = Scene3D.monter(el);
       else if (el.matches("[data-fleurvie]") && window.FleurDeVie) n = FleurDeVie.monter(el);
+      else if (el.matches("[data-lotus]") && window.Lotus) n = Lotus.monter(el);
       else if (el.matches(".etincelles")) n = etincelles(el);
       if (n) nettoyages.push(n);
     }), { rootMargin: "300px" });
-    $(".scene3d, [data-fleurvie], .etincelles", racine).forEach(el => differes.observe(el));
+    $(".scene3d, [data-fleurvie], [data-lotus], .etincelles", racine).forEach(el => differes.observe(el));
     nettoyages.push(() => differes.disconnect());
 
     if (window.Site) Site.initPage(racine);
