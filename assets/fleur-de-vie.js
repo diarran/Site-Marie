@@ -1,8 +1,8 @@
 /* ==========================================================================
-   Fleur de vie animée (Lottie) — Marie Eve ne veut pas de lotus — l'animation est décrite ici en données Lottie,
+   Fleur de vie animée (Lottie) — l'animation est décrite ici en données Lottie,
    puis jouée par lottie-web, chargé seulement quand on en a besoin.
    ========================================================================== */
-window.Lotus = (function () {
+window.FleurDeVie = (function () {
   var chargement = null;
   function chargerLottie() {
     if (window.lottie) return Promise.resolve(window.lottie);
@@ -59,8 +59,8 @@ window.Lotus = (function () {
   }
 
   function monter(el) {
-    if (!el || el.dataset.lotusMonte) return null;
-    el.dataset.lotusMonte = "1";
+    if (!el || el.dataset.fleurMonte) return null;
+    el.dataset.fleurMonte = "1";
     var anim = null, detruit = false;
     chargerLottie().then(function (lottie) {
       if (detruit) return;

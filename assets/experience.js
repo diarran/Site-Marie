@@ -207,7 +207,7 @@
   window.Experience = { notifier: notifier };
   if (reduit || !g || !ST) {
     const c = $1(".chargeur"); if (c) c.remove();
-    $("[data-lotus]").forEach(el => window.Lotus && Lotus.monter(el));
+    $("[data-fleurvie]").forEach(el => window.FleurDeVie && FleurDeVie.monter(el));
     return;
   }
 
@@ -639,11 +639,11 @@
       const el = e.target; differes.unobserve(el);
       let n = null;
       if (el.matches(".scene3d") && window.Scene3D) n = Scene3D.monter(el);
-      else if (el.matches("[data-lotus]") && window.Lotus) n = Lotus.monter(el);
+      else if (el.matches("[data-fleurvie]") && window.FleurDeVie) n = FleurDeVie.monter(el);
       else if (el.matches(".etincelles")) n = etincelles(el);
       if (n) nettoyages.push(n);
     }), { rootMargin: "300px" });
-    $(".scene3d, [data-lotus], .etincelles", racine).forEach(el => differes.observe(el));
+    $(".scene3d, [data-fleurvie], .etincelles", racine).forEach(el => differes.observe(el));
     nettoyages.push(() => differes.disconnect());
 
     if (window.Site) Site.initPage(racine);
@@ -777,7 +777,7 @@
   D.addEventListener("pointerover", e => { const a = e.target.closest("a[data-lien]"); if (a) recuperer(fichierDe(a.getAttribute("href"))).catch(() => {}); });
 
   /* ======================================================================
-     PRÉCHARGEUR : lotus, nom animé, compteur et barre synchronisés
+     PRÉCHARGEUR : fleur de vie, nom animé, compteur et barre synchronisés
      ====================================================================== */
   const chargeur = $1(".chargeur");
   const premiere = chargeur && !H.classList.contains("deja-vu");
@@ -785,7 +785,7 @@
 
   if (premiere) {
     lenis.stop();
-    if (window.Lotus) Lotus.monter($1(".chargeur__lotus", chargeur));
+    if (window.FleurDeVie) FleurDeVie.monter($1(".chargeur__fleur", chargeur));
     const nom = new SplitType($1(".chargeur__nom", chargeur), { types: "chars" });
     g.from(nom.chars, { yPercent: 110, opacity: 0, stagger: .06, duration: 1, ease: "expo.out", delay: .2 });
     g.from($1(".chargeur__metier", chargeur), { opacity: 0, letterSpacing: ".8em", duration: 1.4, delay: .5 });
@@ -802,7 +802,7 @@
       g.timeline()
         .to(compte, { v: 100, duration: .5, onUpdate: () => { num.textContent = Math.round(compte.v); g.set(barreC, { scaleX: compte.v / 100 }); } })
         .to(nom.chars, { yPercent: -110, opacity: 0, stagger: .03, duration: .6, ease: "expo.in" }, "+=.2")
-        .to([$1(".chargeur__lotus", chargeur), $1(".chargeur__metier", chargeur), num], { opacity: 0, y: -30, duration: .5 }, "<")
+        .to([$1(".chargeur__fleur", chargeur), $1(".chargeur__metier", chargeur), num], { opacity: 0, y: -30, duration: .5 }, "<")
         .to(chargeur, { clipPath: "inset(0 0 100% 0)", duration: 1.1, ease: "expo.inOut" }, "-=.2")
         .add(() => { chargeur.classList.add("fini"); lenis.start(); intro.play(); try { sessionStorage.setItem("me-vu", "1"); } catch (e) {} }, "-=.6")
         .set(chargeur, { display: "none" });
