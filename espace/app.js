@@ -10,7 +10,7 @@
   var SUPABASE_CLE = "sb_publishable_HyCL3GTVsMQD0-as9raqdQ_PKdpSQt7";
 
   var SOINS = [
-    "Soin énergétique", "Guidance médiumnique", "DTMA", "Nettoyage énergétique des lieux",
+    "Séance énergétique", "Guidance médiumnique", "DTMA", "Nettoyage énergétique des lieux",
     "Libération des karmas", "Déprogrammation de magie", "Hypnose régressive", "Reprogrammation cellulaire"
   ];
   var PRIX = function (soin) { return soin === "Déprogrammation de magie" ? 100 : 80; };
@@ -21,7 +21,7 @@
     { titre: "Proposer un créneau", texte: "Bonjour {prenom}, je peux vous recevoir le {date} à {heure}. Est-ce que cela vous convient ?\nMarie Eve" },
     { titre: "Confirmer le rendez-vous", texte: "Bonjour {prenom}, c’est noté pour votre séance ({soin}) le {date} à {heure}. La séance dure 1 h, tarif {prix}.\nÀ bientôt,\nMarie Eve" },
     { titre: "Rappel la veille", texte: "Bonjour {prenom}, petit rappel de notre rendez-vous demain, {date} à {heure}. En cas d’empêchement, merci de me prévenir.\nÀ demain,\nMarie Eve" },
-    { titre: "Tarifs et déroulé", texte: "Bonjour {prenom}, toutes mes séances durent 1 h et sont à 80 €, sauf la déprogrammation de magie à 100 €. Je reçois chez moi à Brunoy, et certains soins se font aussi en visio ou à distance.\nMarie Eve" },
+    { titre: "Tarifs et déroulé", texte: "Bonjour {prenom}, toutes mes séances durent 1 h et sont à 80 €, sauf la déprogrammation de magie à 100 €. Je reçois chez moi à Brunoy, et certaines prestations se font aussi en visio ou à distance.\nMarie Eve" },
     { titre: "Beaucoup de demandes", texte: "Bonjour {prenom}, merci pour votre patience. Je reçois beaucoup de messages en ce moment et je vous réponds personnellement dès que possible.\nMarie Eve" },
     { titre: "Après la séance", texte: "Bonjour {prenom}, merci pour votre confiance. Pensez à bien vous hydrater et à vous reposer dans les jours qui viennent. N’hésitez pas à me donner de vos nouvelles.\nMarie Eve" }
   ];
@@ -218,7 +218,7 @@
       '<p class="carte__nom">' + esc(nomRdv(r)) + "</p>" +
       '<p class="carte__sous"><span class="etiquette etiquette--site">Réservé sur le site</span></p></div></div>' +
       '<p class="carte__resa-quand">' + esc(dateLongue(r.debut)) + " à " + esc(hhmm(r.debut)) + "</p>" +
-      '<p class="carte__sous">' + esc(r.soin || "Soin à préciser") + " · " + esc(MODALITES[r.modalite]) + (c && c.telephone ? " · " + esc(telAffiche(c.telephone)) : "") + "</p>" +
+      '<p class="carte__sous">' + esc(r.soin || "Prestation à préciser") + " · " + esc(MODALITES[r.modalite]) + (c && c.telephone ? " · " + esc(telAffiche(c.telephone)) : "") + "</p>" +
       (r.notes ? '<p class="carte__msg">' + esc(r.notes) + "</p>" : "") +
       '<div class="carte__actions"><button class="btn btn--ok" data-action="valider-resa" data-id="' + r.id + '"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Confirmer</button>' +
       '<button class="btn" data-action="refuser-resa" data-id="' + r.id + '">Refuser</button></div></article>';
@@ -374,7 +374,7 @@
       '<label class="champ"><span>Numéro WhatsApp</span><input id="c-tel" type="tel" inputmode="tel" placeholder="06 12 34 56 78" value="' + esc(c ? c.telephone || "" : "") + '"></label>' +
       '<p class="aide" id="c-doublon" hidden></p>' +
       (c ? "" : '<div><p class="aide" style="margin-bottom:6px">Elle a écrit…</p><div class="choix" id="c-quand">' + Q.map(function (q, i) { return '<button type="button" class="' + (i === 0 ? "actif" : "") + '" data-j="' + q[0] + '">' + q[1] + "</button>"; }).join("") + "</div></div>") +
-      (c ? "" : '<label class="champ"><span>Ce qu’elle demande (facultatif)</span><textarea id="c-msg" placeholder="Ex. : veut un soin énergétique, dispo le samedi"></textarea></label>') +
+      (c ? "" : '<label class="champ"><span>Ce qu’elle demande (facultatif)</span><textarea id="c-msg" placeholder="Ex. : veut une séance énergétique, dispo le samedi"></textarea></label>') +
       '<button class="btn btn--plein btn--large" type="submit">' + (c ? "Enregistrer" : "Ajouter à « À répondre »") + "</button>" +
       (c ? "" : '<button class="btn btn--large" type="button" id="c-encore">Ajouter et en saisir une autre</button>') +
       "</form>",
@@ -478,7 +478,7 @@
       '<div class="feuille__entete"><div><p class="discret" style="text-transform:capitalize">' + esc(dateLongue(r.debut)) + "</p><h2>" + esc(hhmm(r.debut)) + " – " + esc(hhmm(fin)) + "</h2></div>" +
       '<button class="rond" data-action="editer-rdv" data-id="' + id + '" aria-label="Modifier"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div>' +
       (r.statut === "a_confirmer" ? '<div class="encart encart--resa"><p><b>Réservé sur le site</b>, en attente de votre confirmation.</p><div class="rangee"><button class="btn btn--ok" data-action="valider-resa" data-id="' + id + '">Confirmer</button><button class="btn" data-action="refuser-resa" data-id="' + id + '">Refuser</button></div></div>' : "") +
-      '<dl class="infos"><dt>Cliente</dt><dd>' + esc(nomRdv(r)) + "</dd><dt>Soin</dt><dd>" + esc(r.soin || "—") + "</dd><dt>Lieu</dt><dd>" + esc(MODALITES[r.modalite]) + "</dd><dt>Tarif</dt><dd>" + (r.prix != null ? r.prix + " €" : "—") + "</dd>" + (r.notes ? "<dt>Notes</dt><dd>" + esc(r.notes) + "</dd>" : "") + "</dl>" +
+      '<dl class="infos"><dt>Cliente</dt><dd>' + esc(nomRdv(r)) + "</dd><dt>Prestation</dt><dd>" + esc(r.soin || "—") + "</dd><dt>Lieu</dt><dd>" + esc(MODALITES[r.modalite]) + "</dd><dt>Tarif</dt><dd>" + (r.prix != null ? r.prix + " €" : "—") + "</dd>" + (r.notes ? "<dt>Notes</dt><dd>" + esc(r.notes) + "</dd>" : "") + "</dl>" +
       (c && c.telephone ? '<div class="rangee"><button class="btn btn--wa" data-action="rappel" data-id="' + id + '">Envoyer le rappel</button><button class="btn" data-action="confirmer" data-id="' + id + '">Confirmer</button></div>' +
         '<div class="rangee"><button class="btn" data-action="fiche" data-id="' + c.id + '">Fiche de ' + esc(c.prenom) + '</button><a class="btn" href="tel:' + esc(c.telephone.replace(/\s/g, "")) + '">Appeler</a></div>' : "") +
       '<button class="btn btn--danger" data-action="supprimer-rdv" data-id="' + id + '">Supprimer le rendez-vous</button>',
@@ -498,7 +498,7 @@
       '<label class="champ"><span>Cliente</span><select id="r-cliente"><option value="">— Nouvelle cliente —</option>' + opts + "</select></label>" +
       '<div class="ligne" id="r-nouvelle"><label class="champ"><span>Prénom *</span><input id="r-prenom" autocomplete="off" value="' + esc(r && !r.cliente_id ? r.nom_libre || "" : "") + '"></label><label class="champ"><span>Numéro</span><input id="r-tel" type="tel" inputmode="tel" placeholder="06…"></label></div>' +
       '<div class="ligne"><label class="champ"><span>Date</span><input type="date" id="r-date" required value="' + iso2input(base) + '"></label><label class="champ"><span>Heure</span><input type="time" id="r-heure" required step="300" value="' + hhmm(base) + '"></label></div>' +
-      '<label class="champ"><span>Soin</span><select id="r-soin"><option value="">Je ne sais pas encore</option>' + SOINS.map(function (s) { return "<option" + (r && r.soin === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
+      '<label class="champ"><span>Prestation</span><select id="r-soin"><option value="">Je ne sais pas encore</option>' + SOINS.map(function (s) { return "<option" + (r && r.soin === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select></label>" +
       '<div><p class="aide" style="margin-bottom:6px">Où ?</p><div class="choix" id="r-mod">' + Object.keys(MODALITES).map(function (k) { return '<button type="button" data-k="' + k + '" class="' + ((r ? r.modalite : "presentiel") === k ? "actif" : "") + '">' + MODALITES[k] + "</button>"; }).join("") + "</div></div>" +
       '<div class="ligne"><label class="champ"><span>Durée (min)</span><input type="number" id="r-duree" inputmode="numeric" min="5" step="5" value="' + (r ? r.duree_min : 60) + '"></label><label class="champ"><span>Tarif (€)</span><input type="number" id="r-prix" inputmode="numeric" min="0" value="' + (r && r.prix != null ? r.prix : 80) + '"></label></div>' +
       '<label class="champ"><span>Notes</span><textarea id="r-notes" style="min-height:70px">' + esc(r ? r.notes || "" : "") + "</textarea></label>" +
