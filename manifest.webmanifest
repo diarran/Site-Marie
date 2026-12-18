@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Marie Eve Lopez · Énergéticienne et médium",
   "short_name": "Marie Eve",
-  "description": "Soins énergétiques, guidance et voyance à Brunoy ou à distance. Rendez-vous sur WhatsApp.",
+  "description": "Séances énergétiques, guidance et voyance à Brunoy ou à distance. Rendez-vous sur WhatsApp.",
   "start_url": "/?source=appli",
   "scope": "/",
   "display": "standalone",
@@ -40,7 +40,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Les soins",
+      "name": "Les prestations",
       "url": "/soins.html",
       "icons": [
         {

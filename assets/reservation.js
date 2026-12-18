@@ -20,7 +20,7 @@ window.Reservation = (function () {
   function soinAffiche(sel) { return sel.value ? sel.options[sel.selectedIndex].text : ""; }
   /* Où chaque soin peut se faire (d'après Nj, déc. 2026). */
   var LIEUX = {
-    "Soin énergétique": ["presentiel", "visio", "distance"],
+    "Séance énergétique": ["presentiel", "visio", "distance"],
     "Guidance médiumnique": ["presentiel", "visio"],
     "DTMA": ["presentiel"],
     "Nettoyage énergétique des lieux": ["distance"],

@@ -36,11 +36,11 @@ ETOILE = icone('<path d="M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.
 
 # La boutique de formations n’est pas encore publique : la page existe (non référencée),
 # mais elle n’est liée que depuis l’espace privé de Marie Eve (/espace/).
-NAV = [("index.html","Accueil"),("soins.html","Les soins"),("a-propos.html","À propos"),("contact.html","Contact")]
+NAV = [("index.html","Accueil"),("soins.html","Les prestations"),("a-propos.html","À propos"),("contact.html","Contact")]
 
 SOINS = [
   # SOINS : d'après Nj (1er déc. 2026). (nom, durée, lieu, texte, points). Tarifs : 80 €, sauf déprogrammation de magie 100 €.
-  ("Soin énergétique", "1 h en présentiel ou en visio · à distance : 20 min d’échange, puis le soin", "À Brunoy, en visio ou à distance",
+  ("Séance énergétique", "1 h en présentiel ou en visio · à distance : 20 min d’échange, puis la séance", "À Brunoy, en visio ou à distance",
    "Je perçois votre état émotionnel, les chocs vécus, les blocages et les douleurs, puis je travaille à les apaiser et à rééquilibrer vos énergies. Rien à préparer : nous décidons ensemble, au moment de la séance, de ce qui est juste pour vous.",
    ["Échange sur ce que vous traversez", "Lecture de votre état énergétique et émotionnel", "Libération des blocages et apaisement", "Ce que j’ai perçu et conseils pour la suite"]),
   ("Guidance médiumnique", "1 h en présentiel ou en visio", "À Brunoy ou en visio",
@@ -52,10 +52,10 @@ SOINS = [
   ("Nettoyage énergétique des lieux", "Je travaille à distance", "À distance uniquement",
    "Un local ou un terrain peut garder des mémoires lourdes. Je nettoie les mémoires, les karmas et les magies qui l’encombrent, et je libère les âmes ou autres entités encore présentes, pour retrouver un lieu apaisé.",
    ["Nettoyage des mémoires du lieu", "Libération des karmas et des magies", "Libération des âmes et autres entités"]),
-  ("Libération des karmas", "1 h en présentiel · à distance : 20 min d’échange, puis le soin", "À Brunoy ou à distance",
+  ("Libération des karmas", "1 h en présentiel · à distance : 20 min d’échange, puis la séance", "À Brunoy ou à distance",
    "Certains schémas se répètent d’une vie ou d’une génération à l’autre. Je travaille à libérer les karmas personnels, familiaux et collectifs, ainsi que les liens karmiques qui vous attachent à une personne ou à un lieu.",
    ["Ce qui se répète dans votre vie", "Lecture des liens karmiques", "Libération et apaisement"]),
-  ("Déprogrammation de magie", "1 h en présentiel · à distance : 20 min d’échange, puis le soin", "À Brunoy ou à distance",
+  ("Déprogrammation de magie", "1 h en présentiel · à distance : 20 min d’échange, puis la séance", "À Brunoy ou à distance",
    "Vous avez le sentiment que tout se bloque sans raison, qu’on vous veut du mal, ou qu’un travail de magie pèse sur vous, votre famille ou votre maison ? Je recherche et je déprogramme ces travaux pour vous en libérer.",
    ["Écoute de ce que vous vivez et validation de vos symptômes", "Recherche des travaux de magie", "Déprogrammation et protection"]),
   ("Hypnose régressive", "1 h en présentiel", "À Brunoy uniquement",
@@ -85,14 +85,14 @@ def donnees_structurees(id_, fichier, titre, description, lang, url):
     entreprise = {
       "@type": "HealthAndBeautyBusiness", "@id": DOMAINE + "/#entreprise",
       "name": "Marie Eve Lopez", "alternateName": "Marie Eve Lopez — " + t(lang, "Énergéticienne et médium"),
-      "description": t(lang, "Soins énergétiques et guidance médiumnique à Brunoy (Essonne) et à distance. Rendez-vous sur WhatsApp avec Marie Eve Lopez."),
+      "description": t(lang, "Séances énergétiques et guidance médiumnique à Brunoy (Essonne) et à distance. Rendez-vous sur WhatsApp avec Marie Eve Lopez."),
       "url": accueil, "image": IMAGE_PARTAGE, "logo": DOMAINE + "/assets/icones/icone-512.png",
       "telephone": "+33663282830", "email": "contact@marieevelopez.com", "priceRange": "80 € – 100 €", "currenciesAccepted": "EUR",
       "address": {"@type": "PostalAddress", "addressLocality": "Brunoy", "postalCode": "91800", "addressRegion": "Île-de-France", "addressCountry": "FR"},
       "geo": {"@type": "GeoCoordinates", "latitude": 48.6979, "longitude": 2.5044},
       "areaServed": [{"@type": "City", "name": c} for c in COMMUNES] + [{"@type": "AdministrativeArea", "name": "Essonne"}, {"@type": "Country", "name": "France"}],
       "founder": {"@id": DOMAINE + "/#marie-eve"},
-      "hasOfferCatalog": {"@type": "OfferCatalog", "name": t(lang, "Les soins"), "itemListElement": [
+      "hasOfferCatalog": {"@type": "OfferCatalog", "name": t(lang, "Les prestations"), "itemListElement": [
         {"@type": "Offer", "price": "100" if "magie" in s[0] else "80", "priceCurrency": "EUR",
          "url": adresse("soins.html", lang) + f"#soin-{i+1}",
          "itemOffered": {"@type": "Service", "name": t(lang, s[0]), "description": t(lang, s[3]), "provider": {"@id": DOMAINE + "/#entreprise"}}}
@@ -267,7 +267,7 @@ if(sessionStorage.getItem("me-vu")==="1")d.classList.add("deja-vu");}}catch(e){{
     </div>
     <div class="pied__bas">
       <span>© <span id="annee">2026</span> Marie Eve Lopez · <a href="mentions-legales.html" data-lien>Mentions légales</a></span>
-      <span>Les soins énergétiques ne remplacent pas un avis ou un traitement médical.</span>
+      <span>Les séances énergétiques ne remplacent pas un avis ou un traitement médical.</span>
     </div>
   </div>
 </footer>
@@ -316,7 +316,7 @@ def recit_illu(n):
 RECIT = [
   ("Vous réservez", "Réservez en ligne un créneau le lundi ou le jeudi, ou écrivez-moi sur WhatsApp pour un autre jour. Dites-moi ce que vous traversez."),
   ("Ici ou à distance", "Vous venez me voir à Brunoy, ou la séance se fait à distance, sur photo ou par la voix. Vous n’avez rien à préparer."),
-  ("Le soin", "Je vous guide. Je perçois votre état émotionnel, les chocs, les blocages et les douleurs, et je travaille à les apaiser, à votre rythme."),
+  ("La séance", "Je vous guide. Je perçois votre état émotionnel, les chocs, les blocages et les douleurs, et je travaille à les apaiser, à votre rythme."),
   ("Et après", "Je vous partage ce que j’ai perçu et quelques conseils simples pour les jours qui suivent."),
 ]
 
@@ -361,7 +361,7 @@ accueil = f'''
       <p class="chapeau" data-r="monte">Je suis Marie Eve Lopez, médium depuis l’enfance et énergéticienne depuis 2010. Je vous reçois à Brunoy ou je vous accompagne à distance, où que vous soyez, pour apaiser les émotions, lever les blocages et retrouver de l’élan.</p>
       <div class="actions" data-r="monte">
         {wa()}
-        <a class="lien-fleche" href="soins.html" data-lien data-curseur="Voir">Découvrir les soins</a>
+        <a class="lien-fleche" href="soins.html" data-lien data-curseur="Voir">Découvrir les prestations</a>
       </div>
       <p class="lieu" data-r="fondu">À Brunoy et à distance, partout dans le monde</p>
     </div>
@@ -379,7 +379,7 @@ accueil = f'''
   </div>
 </section>
 
-<section class="intentions fond-anime" aria-label="Ce que les soins vous apportent" data-repere="Bienfaits">
+<section class="intentions fond-anime" aria-label="Ce que les séances vous apportent" data-repere="Bienfaits">
   <div class="conteneur">
     <ul>
       <li data-r="descend" data-relief><div class="neumo">{SOLEIL}</div><strong>Apaiser</strong><p>Relâcher le stress et les tensions accumulées.</p></li>
@@ -436,15 +436,15 @@ accueil = f'''
 
 <div class="titre-glisse" aria-hidden="true" data-glisse="-1">Énergie · <em>Équilibre</em> · Lumière · <em>Sérénité</em> ·</div>
 
-<section class="section section--sable" data-repere="Les soins">
+<section class="section section--sable" data-repere="Les prestations">
   <div class="conteneur">
     <div class="entete-section">
-      <span class="surtitre" data-r="masque">Les soins</span>
+      <span class="surtitre" data-r="masque">Les prestations</span>
       <h2 data-titre>Mes <em>accompagnements</em></h2>
     </div>
     <div class="grille grille-2">{cartes_soins}
     </div>
-    <div class="actions" data-r="zoom"><a class="bouton bouton--clair" href="soins.html" data-lien data-aimant data-curseur="Voir"><span class="roule"><span>Voir le détail des soins</span><span>Voir le détail des soins</span></span></a></div>
+    <div class="actions" data-r="zoom"><a class="bouton bouton--clair" href="soins.html" data-lien data-aimant data-curseur="Voir"><span class="roule"><span>Voir le détail des prestations</span><span>Voir le détail des prestations</span></span></a></div>
   </div>
 </section>
 
@@ -498,7 +498,7 @@ def bloc_soin(i, s):
           <dt>Lieu</dt><dd>{lieu}</dd>
           <dt>Tarif</dt><dd>{'100 €' if 'magie' in nom else '80 €'}</dd>
         </dl>
-        {wa("Réserver ce soin", soin=nom, curseur="Réserver")}
+        {wa("Réserver cette prestation", soin=nom, curseur="Réserver")}
       </aside>
     </article>'''
 
@@ -509,28 +509,28 @@ FAQ = [
   ("Où ont lieu les séances ?", "Je vous reçois chez moi, à Brunoy. Je ne me déplace pas à domicile. Si vous ne pouvez pas venir, la séance peut se faire à distance."),
   ("Recevez-vous les enfants ?", "Oui. Pour les enfants de moins de 7 ans, les séances se font uniquement à distance. À partir de 7 ans, en présence à Brunoy ou à distance."),
   ("Comment prendre rendez-vous ?", "Je reçois du lundi au samedi, sur rendez-vous. Le lundi et le jeudi, vous pouvez réserver directement un créneau libre sur la page Contact. Pour un autre jour, indiquez vos disponibilités sur la même page ou écrivez-moi sur WhatsApp : chaque bouton « Prendre rendez-vous » ouvre la conversation avec un message déjà prêt, et je vous propose un rendez-vous."),
-  ("Les soins remplacent-ils un suivi médical ?", "Non. Mon accompagnement est complémentaire, y compris pendant un parcours de PMA ou après une opération. Ne modifiez jamais un traitement sans l’avis de votre médecin."),
+  ("Les séances remplacent-elles un suivi médical ?", "Non. Mon accompagnement est complémentaire, y compris pendant un parcours de PMA ou après une opération. Ne modifiez jamais un traitement sans l’avis de votre médecin."),
 ]
 faq = "".join(f'<details data-r="monte"><summary data-curseur="Ouvrir">{q}<span class="plus" aria-hidden="true"></span></summary><div class="faq__corps"><p>{r}</p></div></details>' for q,r in FAQ)
 
 soins = f'''
-<section class="ouverture ouverture--page" data-repere="Les soins">
+<section class="ouverture ouverture--page" data-repere="Les prestations">
   <canvas class="scene3d" aria-hidden="true" data-cristal-droite></canvas>
   <div class="halo halo--1" aria-hidden="true"></div><div class="halo halo--2" aria-hidden="true"></div>
   <div class="conteneur">
-    <span class="surtitre" data-r="masque">Les soins</span>
-    <h1 class="titre-xxl" data-xxl><span class="ligne">Des soins</span><span class="ligne"><em class="degrade-anime">sur mesure</em>,</span><span class="ligne">ici ou à distance</span></h1>
-    <p class="chapeau" data-r="monte">Chaque séance s’adapte à ce que vous vivez au moment où nous nous voyons, à Brunoy ou à distance. Les durées sont indicatives et nous choisissons ensemble le soin le plus juste.</p>
+    <span class="surtitre" data-r="masque">Les prestations</span>
+    <h1 class="titre-xxl" data-xxl><span class="ligne">Des séances</span><span class="ligne"><em class="degrade-anime">sur mesure</em>,</span><span class="ligne">ici ou à distance</span></h1>
+    <p class="chapeau" data-r="monte">Chaque séance s’adapte à ce que vous vivez au moment où nous nous voyons, à Brunoy ou à distance. Les durées sont indicatives et nous choisissons ensemble la prestation la plus juste.</p>
   </div>
 </section>
 
-{defile(["Soin énergétique","Voyance","DTMA","Hypnose régressive","Reprogrammation cellulaire","Nettoyage des lieux","Karmas","Magie","À distance"])}
+{defile(["Séance énergétique","Voyance","DTMA","Hypnose régressive","Reprogrammation cellulaire","Nettoyage des lieux","Karmas","Magie","À distance"])}
 
 <section class="section" style="padding-top:60px" data-repere="Le détail">
   <div class="conteneur pile">{"".join(bloc_soin(i,s) for i,s in enumerate(SOINS))}
   </div>
   <div class="conteneur">
-    <p class="avertissement" data-r="gauche">Les soins énergétiques sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
+    <p class="avertissement" data-r="gauche">Les séances énergétiques sont un accompagnement complémentaire. Elles ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
   </div>
 </section>
 
@@ -546,8 +546,8 @@ soins = f'''
   <div class="rayons" aria-hidden="true"></div>
   <canvas class="etincelles" aria-hidden="true"></canvas>
   <div class="conteneur etroit">
-    <h2 data-titre>Vous hésitez entre <em>deux soins&nbsp;?</em></h2>
-    <p class="chapeau" data-r="monte">Décrivez-moi simplement ce que vous ressentez, je vous orienterai vers le soin le plus adapté.</p>
+    <h2 data-titre>Vous hésitez entre <em>deux prestations&nbsp;?</em></h2>
+    <p class="chapeau" data-r="monte">Décrivez-moi simplement ce que vous ressentez, je vous orienterai vers la prestation la plus adaptée.</p>
     <div class="actions" data-r="zoom">{wa("Me demander conseil sur WhatsApp")}</div>
   </div>
 </section>
@@ -590,7 +590,7 @@ apropos = f'''
     <div class="grille grille-2">
       <div>
         <span class="surtitre" data-r="masque">Ici et ailleurs</span>
-        <h2 data-titre>Le soin <em>sans frontières</em></h2>
+        <h2 data-titre>L’accompagnement <em>sans frontières</em></h2>
         <p data-r="monte">Je reçois à Brunoy, et j’accompagne aussi à distance des personnes en Amérique latine, en Europe de l’Est, aux États-Unis ou en Afrique. Une photo ou la voix suffisent pour percevoir l’état émotionnel, les chocs et les blocages. La plupart de mes clients viennent par le bouche-à-oreille.</p>
       </div>
       <!-- >>> FORMATIONS : d'après l'entretien ; organismes et années à compléter si elle le souhaite -->
@@ -666,9 +666,9 @@ contact = f'''
       </div>
 
       <form class="formulaire resa__panneau" data-resa-panneau="creneau" novalidate>
-        <div class="resa__etape"><span class="resa__num">1</span><h3>Le soin</h3></div>
+        <div class="resa__etape"><span class="resa__num">1</span><h3>La prestation</h3></div>
         <div class="champs-2">
-          <div class="champ"><label for="r-soin">Soin souhaité</label>
+          <div class="champ"><label for="r-soin">Prestation souhaitée</label>
             <select id="r-soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
           <div class="champ"><span class="champ__titre">Où ?</span>
             <div class="pastilles" data-resa-modalite role="radiogroup" aria-label="Lieu de la séance">
@@ -712,7 +712,7 @@ contact = f'''
         </div>
         <div class="champs-2">
           <div class="champ champ--flottant"><input id="d-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required placeholder=" "><label for="d-tel">Téléphone (WhatsApp de préférence) *</label><i class="champ__ligne"></i>{OK}<div class="msg">Indiquez un numéro valide.</div></div>
-          <div class="champ"><label for="d-soin">Soin souhaité</label>
+          <div class="champ"><label for="d-soin">Prestation souhaitée</label>
             <select id="d-soin" name="soin"><option value="">Je ne sais pas encore</option>{options}</select><i class="champ__ligne"></i></div>
         </div>
         <div class="champ"><span class="champ__titre">Mes disponibilités</span>
@@ -753,7 +753,7 @@ contact = f'''
         <li data-r="droite"><strong>Réponse</strong>Je vous réponds personnellement, au plus vite</li>
       </ul>
     </div>
-    <p class="avertissement" data-r="gauche" style="margin-top:40px">Les soins énergétiques ne remplacent pas un suivi médical. En cas d’urgence, appelez le 15.</p>
+    <p class="avertissement" data-r="gauche" style="margin-top:40px">Les séances énergétiques ne remplacent pas un suivi médical. En cas d’urgence, appelez le 15.</p>
   </div>
 </section>
 '''
@@ -763,7 +763,7 @@ contact = f'''
 #     Aucun paiement n'est branché : le panier explique que la boutique ouvre bientôt.
 FORMATIONS = [
   ("Les bases de l’énergie", "Comprendre et ressentir son corps énergétique", "Débuter", 8, "3 h 10", 120, "aube",
-   ["Qu’est-ce que l’énergie ?", "Les chakras et les corps subtils", "Apprendre à ressentir", "Ancrage et centrage", "Premier auto-soin guidé", "Questions fréquentes"]),
+   ["Qu’est-ce que l’énergie ?", "Les chakras et les corps subtils", "Apprendre à ressentir", "Ancrage et centrage", "Premier exercice guidé", "Questions fréquentes"]),
   ("Se protéger au quotidien", "Nettoyer son énergie et garder sa bulle", "Tous niveaux", 5, "1 h 25", 49, "lavande",
    ["Reconnaître une fatigue énergétique", "Le nettoyage du matin", "La bulle de protection", "Après une journée difficile", "Rituel du soir"]),
   ("Harmoniser sa maison", "Purifier les lieux où l’on vit", "Tous niveaux", 4, "1 h 05", 39, "or",
@@ -801,7 +801,7 @@ formations = f'''
   <div class="conteneur">
     <span class="surtitre" data-r="masque">Boutique · Formations vidéo</span>
     <h1 class="titre-xxl" data-xxl><span class="ligne">Apprendre</span><span class="ligne"><em class="degrade-anime">chez vous</em>,</span><span class="ligne">à votre rythme</span></h1>
-    <p class="chapeau" data-r="monte">Des formations en vidéo pour prendre soin de votre énergie au quotidien, transmises avec la même douceur qu’en séance. À regarder quand vous voulez, autant de fois que vous le souhaitez.</p>
+    <p class="chapeau" data-r="monte">Des formations en vidéo pour entretenir votre énergie au quotidien, transmises avec la même douceur qu’en séance. À regarder quand vous voulez, autant de fois que vous le souhaitez.</p>
     <p class="bientot" data-r="monte"><i aria-hidden="true"></i>La boutique ouvre bientôt</p>
   </div>
 </section>
@@ -874,11 +874,11 @@ mentions = f'''
     <h2>Hébergement</h2>
     <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis. vercel.com</p>
     <h2>Données personnelles</h2>
-    <p>Lorsque vous réservez un créneau, indiquez vos disponibilités ou laissez vos coordonnées avant d’ouvrir WhatsApp, votre prénom, votre nom, votre numéro de téléphone, le soin souhaité, le créneau choisi ou vos disponibilités et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
+    <p>Lorsque vous réservez un créneau, indiquez vos disponibilités ou laissez vos coordonnées avant d’ouvrir WhatsApp, votre prénom, votre nom, votre numéro de téléphone, la prestation souhaitée, le créneau choisi ou vos disponibilités et votre message sont transmis à Marie Eve Lopez, qui les conserve dans un espace privé et protégé pour suivre votre demande et organiser vos rendez-vous. Ces informations ne sont ni vendues ni partagées. Elles sont hébergées dans l’Union européenne par Supabase (serveurs à Paris) et conservées le temps de votre suivi, puis au plus trois ans après le dernier contact.</p>
     <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos informations en écrivant à Marie Eve Lopez sur WhatsApp ou à <a href="mailto:contact@marieevelopez.com" data-lien>contact@marieevelopez.com</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
     <p>Les boutons WhatsApp ouvrent ensuite WhatsApp avec votre message prêt à envoyer ; les échanges sur WhatsApp sont soumis aux conditions de ce service. Aucun cookie de suivi ni outil de mesure d’audience n’est utilisé.</p>
     <h2>Avertissement</h2>
-    <p>Les soins énergétiques et la guidance proposés sont un accompagnement complémentaire. Ils ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
+    <p>Les séances énergétiques et la guidance proposées sont un accompagnement complémentaire. Elles ne remplacent en aucun cas un diagnostic, un avis ou un traitement médical. Ne modifiez jamais un traitement en cours sans l’avis de votre médecin.</p>
     <h2>Musique</h2>
     <p>Musique d’ambiance : « Harpe de cristal 02 », Anne-Laure Glannaz. Elle démarre doucement dès votre premier geste sur la page ; vous pouvez la couper à tout moment avec le bouton « Musique » ou dans le menu.</p>
     <h2>Propriété intellectuelle</h2>
@@ -888,10 +888,10 @@ mentions = f'''
 '''
 
 pages = [
-  ("accueil","index.html","Marie Eve Lopez — Énergéticienne et médium à Brunoy","Marie Eve Lopez, énergéticienne et médium à Brunoy (91) : soin énergétique, voyance, DTMA, hypnose. À Brunoy ou à distance, 80 €. Rendez-vous sur WhatsApp.",accueil),
-  ("soins","soins.html","Marie Eve Lopez — Soins énergétiques et voyance à Brunoy","Soin énergétique, guidance, DTMA, hypnose régressive, nettoyage des lieux, karmas, déprogrammation de magie : à Brunoy (Essonne) ou à distance, dès 80 €.",soins),
+  ("accueil","index.html","Marie Eve Lopez — Énergéticienne et médium à Brunoy","Marie Eve Lopez, énergéticienne et médium à Brunoy (91) : séance énergétique, voyance, DTMA, hypnose. À Brunoy ou à distance, 80 €. Rendez-vous sur WhatsApp.",accueil),
+  ("soins","soins.html","Marie Eve Lopez — Séances énergétiques et voyance à Brunoy","Séance énergétique, guidance, DTMA, hypnose régressive, nettoyage des lieux, karmas, déprogrammation de magie : à Brunoy (Essonne) ou à distance, dès 80 €.",soins),
   ("apropos","a-propos.html","Marie Eve Lopez — Parcours d’une médium et énergéticienne","Médium depuis l’enfance, énergéticienne depuis 2010 et formatrice New Paradigm MDT : le parcours de Marie Eve Lopez, qui reçoit à Brunoy (Essonne).",apropos),
-  ("formations","formations.html","Marie Eve Lopez — Formations vidéo","Formations en vidéo pour prendre soin de votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
+  ("formations","formations.html","Marie Eve Lopez — Formations vidéo","Formations en vidéo pour entretenir votre énergie au quotidien, par Marie Eve Lopez, énergéticienne et médium à Brunoy. Ouverture prochaine.",formations),
   ("mentions","mentions-legales.html","Marie Eve Lopez — Mentions légales","Mentions légales du site de Marie Eve Lopez, énergéticienne et médium à Brunoy.",mentions),
   ("contact","contact.html","Marie Eve Lopez — Rendez-vous à Brunoy ou à distance","Réservez une séance à Brunoy (Essonne) ou à distance, du lundi au samedi sur rendez-vous : créneaux en ligne le lundi et le jeudi, ou sur WhatsApp au 06 63 28 28 30.",contact),
 ]
