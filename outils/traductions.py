@@ -170,7 +170,7 @@ PHRASES = [
 ("l’année où je me suis installée à mon compte", "the year I set up my own practice", "el año en que me establecí por mi cuenta", "o ano em que abri meu próprio consultório"),
 ("ans", "years", "años", "anos"),
 ("à former des praticiens en énergie", "training energy practitioners", "formando a terapeutas energéticos", "formando terapeutas energéticos"),
-("soins", "treatments", "tratamientos", "tratamentos"),
+("prestations", "services", "servicios", "serviços"),
 ("proposés en présentiel &amp; à distance", "offered in person &amp; remotely", "en persona y a distancia", "presenciais e a distância"),
 ("à faire pour vous : la séance peut se faire à distance", "to travel: your session can take place remotely", "de viaje para usted: la sesión puede hacerse a distancia", "de viagem para você: a sessão pode ser feita a distância"),
 ("Énergie ·", "Energy ·", "Energía ·", "Energia ·"),
