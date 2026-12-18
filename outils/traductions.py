@@ -171,7 +171,7 @@ PHRASES = [
 ("ans", "years", "años", "anos"),
 ("à former des praticiens en énergie", "training energy practitioners", "formando a terapeutas energéticos", "formando terapeutas energéticos"),
 ("prestations", "services", "servicios", "serviços"),
-("proposés en présentiel &amp; à distance", "offered in person &amp; remotely", "en persona y a distancia", "presenciais e a distância"),
+("proposées en présentiel &amp; à distance", "offered in person &amp; remotely", "en persona y a distancia", "presenciais e a distância"),
 ("à faire pour vous : la séance peut se faire à distance", "to travel: your session can take place remotely", "de viaje para usted: la sesión puede hacerse a distancia", "de viagem para você: a sessão pode ser feita a distância"),
 ("Énergie ·", "Energy ·", "Energía ·", "Energia ·"),
 ("Équilibre", "Balance", "Equilibrio", "Equilíbrio"),
